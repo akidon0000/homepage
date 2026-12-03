@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>アクセシビリティ - あきどん (@akidon0000)</title>
+<link rel="stylesheet" href="common.css">
+<style>
+/* 「色の札とカード」の型（wiki-design）。色はこのページだけのパレット（ADR 0007）。 */
+.ln{position:sticky;top:44px;z-index:20;height:52px;background:rgb(22,22,23)}
+.ln .w{height:100%;display:flex;align-items:center;justify-content:space-between}
+.ln h1{font-size:21px;line-height:1.14;font-weight:600;color:#fff;letter-spacing:.01em}
+.ln .pill{font-size:12px;padding:4px 11px}
+.w{max-width:980px;margin:0 auto;padding:0 22px}
+
+main.deck{background:#d9d6cc;padding-bottom:110px}
+.col{max-width:779px;margin:0 auto;padding:0 22px}
+
+/* 冒頭 */
+.top{text-align:center;padding:84px 0 0}
+.top .eb{font-size:12px;color:rgba(0,0,0,.72)}
+.top h2{font-size:80px;line-height:1.09;font-weight:600;letter-spacing:-.015em;margin-top:10px}
+.top .pic{height:440px;margin:56px auto 0;border-radius:30px;background-size:cover;background-position:center}
+.top p{font-size:21px;line-height:1.52;font-weight:600;max-width:600px;margin:56px auto 0}
+
+/* 分野ごとの色のカードと、白いカード */
+.cat{margin-top:120px}
+.label{border-radius:30px;height:240px;display:flex;align-items:flex-end;padding:40px 48px}
+.label span{font-size:80px;line-height:1.09;font-weight:700}
+.label small{display:block;font-size:17px;font-weight:600;margin-bottom:6px}
+.blue{background:#3295c9;color:#fff}
+.yellow{background:#fcad00;color:#1d1d1f}
+.green{background:#50be3d;color:#1d1d1f}
+.red{background:#f26d5f;color:#1d1d1f}
+.card{position:relative;margin-top:24px;background:#fff;border-radius:30px;min-height:420px;padding:50px 48px 90px;display:grid;grid-template-columns:1.35fr 1fr;gap:32px;align-items:start}
+.card h3{font-size:40px;line-height:1.15;font-weight:700}
+.card .k{font-size:17px;font-weight:600;color:#6e6e73;margin-bottom:12px}
+.card .sum{font-size:17px;line-height:1.47;color:#1d1d1f;align-self:end}
+.open{position:absolute;right:24px;bottom:24px;width:36px;height:36px;border-radius:50%;background:#1d1d1f;color:#fff;display:grid;place-items:center;transition:background .2s}
+.open:hover{background:#424245}
+.open svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+
+/* 詳しい説明（＋で開く） */
+dialog{margin:auto;border:0;border-radius:30px;padding:0;max-width:735px;width:calc(100% - 40px);max-height:calc(100% - 80px);color:#1d1d1f;background:#fff}
+dialog::backdrop{background:rgba(0,0,0,.48);backdrop-filter:blur(10px)}
+dialog .in{padding:64px 56px 56px}
+dialog .k{font-size:17px;font-weight:600;color:#6e6e73}
+dialog h2{font-size:40px;line-height:1.1;font-weight:700;margin-top:8px}
+dialog p,dialog li{font-size:17px;line-height:1.6}
+dialog p{margin-top:20px}
+dialog ul{margin-top:16px;padding-left:1.2em}
+dialog li+li{margin-top:8px}
+dialog .close{position:absolute;right:20px;top:20px;width:36px;height:36px;border-radius:50%;background:#e8e8ed;display:grid;place-items:center}
+dialog .close svg{width:12px;height:12px;fill:none;stroke:#1d1d1f;stroke-width:2;stroke-linecap:round}
+pre{margin-top:24px;background:#f5f5f7;border-radius:18px;padding:20px 22px;overflow-x:auto}
+code{font-family:ui-monospace,Menlo,monospace;font-size:13px;line-height:1.6;color:#1d1d1f}
+
+/* 取り組み */
+.work{margin-top:140px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.work h2{font-size:40px;line-height:1.15;font-weight:700}
+.work p{font-size:17px;line-height:1.6}
+.work .links{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:16px}
+.work .links a{color:#06c}.work .links a:hover{text-decoration:underline}
+.work .item+.item{margin-top:32px}
+.work h3{font-size:21px;font-weight:600;margin-bottom:6px}
+
+/* よくある質問 */
+.faq{background:#fff;padding:110px 0 120px}
+.faq h2{font-size:56px;line-height:1.09;font-weight:700;padding-bottom:32px}
+.faq details{border-top:1px solid #d2d2d7;padding:24px 0}
+.faq details:last-child{border-bottom:1px solid #d2d2d7}
+.faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;font-size:21px;font-weight:600;cursor:pointer}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";font-size:32px;font-weight:400;color:#86868b;line-height:1;transition:transform .2s}
+.faq details[open] summary:after{transform:rotate(45deg)}
+.faq details p{font-size:17px;line-height:1.6;margin-top:14px;max-width:640px}
+
+@media(max-width:734px){
+  .top h2{font-size:48px}.top .pic{height:300px}.top p{font-size:17px}
+  .label{height:180px;padding:30px}.label span{font-size:48px}
+  .card{grid-template-columns:1fr;padding:40px 30px 90px;min-height:0}.card h3{font-size:32px}
+  .work{grid-template-columns:1fr}.work h2,.faq h2{font-size:40px}
+  dialog .in{padding:56px 26px 40px}dialog h2{font-size:28px}
+}
+@media(prefers-reduced-motion:reduce){.faq summary:after{transition:none}}
+</style>
+</head>
+<body>
+<!-- chrome:top -->
+<nav class="gn" aria-label="サイト"><ul>
+  <li><a class="mark" href="index.html">akidon0000</a></li>
+  <li class="opt"><a href="accessibility.html" aria-current="page">アクセシビリティ</a></li>
+  <li class="opt"><a href="talks.html">発表と記事</a></li>
+  <li class="opt"><a href="community.html">コミュニティ活動</a></li>
+  <li class="opt"><a href="tools.html">道具づくり</a></li>
+  <li class="opt"><a href="tokumemo.html">トクメモ＋</a></li>
+  <li><button class="ic" type="button" aria-label="検索" aria-expanded="false" aria-controls="fly-search"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="6.8" cy="6.8" r="5.3"/><path d="M10.7 10.7 15 15"/></svg></button></li>
+  <li><button class="ic" type="button" aria-label="コーヒーを1杯おごる" aria-expanded="false" aria-controls="fly-coffee"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6h9.5v4.2A3.8 3.8 0 0 1 7.7 14H5.8A3.8 3.8 0 0 1 2 10.2Z"/><path d="M11.5 7.2h1a1.9 1.9 0 0 1 0 3.8h-1.3"/><path d="M5 1.5v2M8.2 1.5v2"/></svg></button></li>
+</ul></nav>
+<div class="fly" id="fly-search" role="dialog" aria-label="検索" aria-hidden="true"><div class="in">
+  <label class="q"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="m15.5 15.5 6 6"/></svg><span class="sr">サイトの中を検索</span><input id="q" type="search" placeholder="akidon0000 を検索" autocomplete="off"></label>
+  <div class="label" id="search-label">クイックリンク</div>
+  <ul id="search-results" aria-labelledby="search-label"></ul>
+</div></div>
+<div class="fly" id="fly-coffee" role="dialog" aria-label="コーヒーを1杯おごる" aria-hidden="true"><div class="in">
+  <h2>コーヒーを1杯。</h2>
+  <p>役に立ったものがあれば、コーヒーを1杯おごってもらえるとうれしいです。いただいた支援は、道具や記事を作り続けるために使います。</p>
+  <a class="pill" href="https://github.com/sponsors/akidon0000" target="_blank" rel="noopener">GitHub Sponsors で支援する</a>
+</div></div>
+<div class="curtain"></div>
+<!-- /chrome:top -->
+
+<div class="ln"><div class="w">
+  <h1>アクセシビリティ</h1>
+  <a class="pill" href="https://github.com/akidon0000/iosdc2026-pamphlet" target="_blank" rel="noopener">記事の全文</a>
+</div></div>
+
+<main class="deck">
+<div class="col">
+  <section class="top">
+    <div class="eb">アクセシビリティ</div>
+    <h2>誰でも、<br>たどり着ける。</h2>
+    <div class="pic" role="img" aria-label="机に置かれたスマートフォン（サンプルの写真）" style="background-image:url(https://picsum.photos/id/160/1600/900)"></div>
+    <p>画面を見ずに使う人、大きな文字で読む人、細かいタップが難しい人。どんな状況でも必要な情報にたどり着けるように作るための要点を、分野ごとにまとめました。</p>
+  </section>
+
+  <section class="cat" aria-labelledby="c-vision">
+    <div class="label blue"><span id="c-vision"><small>Vision</small>視覚</span></div>
+    <div class="card"><div><div class="k">Dynamic Type</div><h3>大きな文字でも、<br>崩さない。</h3></div><p class="sum">横に収まらなければ縦に積む。文字だけでなく、アイコンや余白も一緒に大きくする。</p>
+      <button class="open" type="button" data-open="d-type" aria-label="大きな文字でも、崩さない。の詳細"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 2v10M2 7h10"/></svg></button></div>
+    <div class="card"><div><div class="k">VoiceOver</div><h3>画面を見ずに、<br>迷わない。</h3></div><p class="sum">ばらばらの要素はひとつにまとめ、結論から読ませる。状態が変わったら、変わった後を伝える。</p>
+      <button class="open" type="button" data-open="d-vo" aria-label="画面を見ずに、迷わない。の詳細"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 2v10M2 7h10"/></svg></button></div>
+    <div class="card"><div><div class="k">色とコントラスト</div><h3>色だけに、<br>頼らない。</h3></div><p class="sum">コントラスト比は実測する。状態は色に加えて、形や触覚でも伝える。</p>
+      <button class="open" type="button" data-open="d-color" aria-label="色だけに、頼らない。の詳細"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 2v10M2 7h10"/></svg></button></div>
+  </section>
+
+  <section class="cat" aria-labelledby="c-mobility">
+    <div class="label yellow"><span id="c-mobility"><small>Mobility</small>身体機能</span></div>
+    <div class="card"><div><div class="k">タップ領域と操作</div><h3>押せる大きさを、<br>44pt。</h3></div><p class="sum">見た目が小さくても当たり判定は 44pt 四方。ジェスチャーには必ず代わりの操作を用意する。</p>
+      <button class="open" type="button" data-open="d-tap" aria-label="押せる大きさを、44pt。の詳細"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 2v10M2 7h10"/></svg></button></div>
+  </section>
+
+  <section class="cat" aria-labelledby="c-cognitive">
+    <div class="label green"><span id="c-cognitive"><small>Cognitive</small>認知</span></div>
+    <div class="card"><div><div class="k">一貫性と動き</div><h3>同じことは、<br>同じ言葉で。</h3></div><p class="sum">同じ操作には同じ言葉を使う。勝手に消える表示を作らず、動きを減らす設定に従う。</p>
+      <button class="open" type="button" data-open="d-cog" aria-label="同じことは、同じ言葉で。の詳細"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 2v10M2 7h10"/></svg></button></div>
+  </section>
+
+  <section class="cat" aria-labelledby="c-hearing">
+    <div class="label red"><span id="c-hearing"><small>Hearing &amp; Speech</small>聴覚と発話</span></div>
+    <div class="card"><div><div class="k">触覚</div><h3>音には、<br>触覚を添えて。</h3></div><p class="sum">切り替えの成否は音だけで伝えず、触覚のフィードバックを添える。</p>
+      <button class="open" type="button" data-open="d-haptic" aria-label="音には、触覚を添えて。の詳細"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 2v10M2 7h10"/></svg></button></div>
+    <div class="card"><div><div class="k">Voice Control</div><h3>言いそうな言葉を、<br>全部。</h3></div><p class="sum">表示と違う言い方でも呼び出せるよう、言い換えの候補をまとめて登録する。</p>
+      <button class="open" type="button" data-open="d-voice" aria-label="言いそうな言葉を、全部。の詳細"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 2v10M2 7h10"/></svg></button></div>
+  </section>
+
+  <section class="work" aria-labelledby="work-title">
+    <h2 id="work-title">実際のアプリで、<br>試しました。</h2>
+    <div>
+      <div class="item" id="iosdevuk">
+        <h3>iOSDevUK 2026</h3>
+        <p>Accessibility Challenge で、架空のカンファレンスアプリ MythConf を題材に、ここにまとめた要点を一つずつ実装しました。</p>
+        <div class="links"><a class="more" href="https://speakerdeck.com/akidon0000/iosdevuk-my-award-winning-scheme-for-accessibility" target="_blank" rel="noopener">発表資料</a><a class="more" href="https://github.com/akidon0000/iosdevuk-accessibility-challenge" target="_blank" rel="noopener">コード</a></div>
+      </div>
+      <div class="item" id="axsimulator">
+        <h3>AXSimulator</h3>
+        <p>iOS シミュレーターの画面に、VoiceOver の読み上げ順と読み上げる文、警告を重ねて見せる Mac のアプリ。確かめる手間を減らすために作りました。</p>
+        <div class="links"><a class="more" href="https://github.com/akidon0000/ax-simulator" target="_blank" rel="noopener">GitHub</a></div>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<section class="faq" aria-labelledby="faq-title"><div class="col">
+  <h2 id="faq-title">もっと知りたいですか？</h2>
+  <details><summary>アクセシビリティとは何ですか？</summary><p>誰もが、どんな状況でも、必要な情報にたどり着けることです。一部の人のための特別な機能ではなく、すべての人の使いやすさにつながる実装の品質だと考えています。</p></details>
+  <details><summary>どこから始めればいいですか？</summary><p>まず自分のアプリで VoiceOver をオンにし、文字サイズを最大まで上げて、端から端まで触ってみてください。つまずいた所が、最初に直す所です。</p></details>
+  <details><summary>どうやって確かめますか？</summary><p>コントラストやラベルは Xcode の Accessibility Inspector で実測します。読み上げの順番は AXSimulator で並べて見て、最後は実機の VoiceOver で確かめます。</p></details>
+  <details><summary>いま取り組む理由はありますか？</summary><p>AI が利用者の代わりに画面を読み取って操作するとき、VoiceOver と同じアクセシビリティの情報を手がかりにします。正しく伝える実装の価値は、これから増していきます。</p></details>
+</div></section>
+
+<dialog id="d-type" aria-labelledby="d-type-h"><div class="in">
+  <button class="close" type="button" aria-label="閉じる"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2 2 8 8M10 2l-8 8"/></svg></button>
+  <div class="k">Vision · Dynamic Type</div><h2 id="d-type-h">大きな文字でも、崩さない。</h2>
+  <ul><li>横に収まらなければ縦に積む。<code>ViewThatFits</code> は収まる最初の候補を選ぶので、はみ出した瞬間に切り替わる。</li><li>アイコンの大きさ、余白、タップ領域は <code>@ScaledMetric</code> で文字と一緒に大きくする。</li><li>行数を固定しているときは、アクセシビリティのサイズで行数を増やし、情報が欠けないようにする。</li><li>タブバーのように大きくできない所は、長押しで拡大表示する Large Content Viewer を使う。</li></ul>
+<pre><code>ViewThatFits(in: .horizontal) {
+    HStack { timeLabel; Spacer(); locationLink }
+    VStack(alignment: .leading) { timeLabel; locationLink }
+}
+
+@ScaledMetric private var tapButtonSize: CGFloat = 44</code></pre>
+</div></dialog>
+
+<dialog id="d-vo" aria-labelledby="d-vo-h"><div class="in">
+  <button class="close" type="button" aria-label="閉じる"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2 2 8 8M10 2l-8 8"/></svg></button>
+  <div class="k">Vision · VoiceOver</div><h2 id="d-vo-h">画面を見ずに、迷わない。</h2>
+  <ul><li>1 件を表すカードは、要素ごとに読ませず、ひとつの文にまとめる。</li><li>読み上げは結論から。順番は <code>accessibilitySortPriority</code> で決める。</li><li>URL はそのまま読ませず、「GitHub」のように種類を先に伝える。</li><li>お気に入りのような切り替えは、状態ではなく「押したら何が起きるか」をラベルにする。</li><li>操作しづらい地図は、地図アプリを開く 1 つのボタンとして見せる。</li></ul>
+<pre><code>.accessibilityLabel("\(kind), \(title), by \(speakers), at \(location)")
+.accessibilitySortPriority(1)
+
+.accessibilityLabel(isFavourite ? "Remove session from favourites" : "Favourite")</code></pre>
+</div></dialog>
+
+<dialog id="d-color" aria-labelledby="d-color-h"><div class="in">
+  <button class="close" type="button" aria-label="閉じる"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2 2 8 8M10 2l-8 8"/></svg></button>
+  <div class="k">Vision · 色とコントラスト</div><h2 id="d-color-h">色だけに、頼らない。</h2>
+  <ul><li>コントラスト比はコンパイルでは気づけないので、Accessibility Inspector で実測する。目安は WCAG の AA（本文 4.5:1）。</li><li>システムの色でも安心しない。白い背景の <code>.secondary</code> は約 3.44:1 で、本文の基準に届かない。</li><li>状態は色に加えて、形の変化や触覚でも伝える。</li></ul>
+  <p>このページの分野ごとのカードも、背景の色は変えずに、白い文字で基準に届かない所だけ文字を黒にしています。</p>
+</div></dialog>
+
+<dialog id="d-tap" aria-labelledby="d-tap-h"><div class="in">
+  <button class="close" type="button" aria-label="閉じる"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2 2 8 8M10 2l-8 8"/></svg></button>
+  <div class="k">Mobility · タップ領域と操作</div><h2 id="d-tap-h">押せる大きさを、44pt。</h2>
+  <ul><li>アイコンが小さくても、当たり判定は 44pt 四方を確保し、透明な部分まで反応させる。文字サイズの拡大にも合わせる。</li><li>スワイプなどのジェスチャーだけでしかできない操作を作らない。日付の切り替えはピッカーとスワイプの両方で。</li><li>Full Keyboard Access で、キーボードだけで端から端まで操作できるようにする。</li></ul>
+</div></dialog>
+
+<dialog id="d-cog" aria-labelledby="d-cog-h"><div class="in">
+  <button class="close" type="button" aria-label="閉じる"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2 2 8 8M10 2l-8 8"/></svg></button>
+  <div class="k">Cognitive · 一貫性と動き</div><h2 id="d-cog-h">同じことは、同じ言葉で。</h2>
+  <ul><li>同じ操作には同じ言葉を使い、表記もそろえる。</li><li>件数は「1 session」「3 sessions」のように、単数と複数を読み分ける。</li><li>動きを減らす設定がオンなら、アニメーションを止めて静かに見せる。</li><li>シートやバナーを勝手に消さず、利用者の操作で閉じる。</li></ul>
+</div></dialog>
+
+<dialog id="d-haptic" aria-labelledby="d-haptic-h"><div class="in">
+  <button class="close" type="button" aria-label="閉じる"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2 2 8 8M10 2l-8 8"/></svg></button>
+  <div class="k">Hearing · 触覚</div><h2 id="d-haptic-h">音には、触覚を添えて。</h2>
+  <p>お気に入りの切り替えのように成否を伝えたい所では、触覚のフィードバックを添えます。音が聞こえない環境でも、切り替わったことが伝わります。</p>
+<pre><code>.sensoryFeedback(.success, trigger: isFavourite)</code></pre>
+</div></dialog>
+
+<dialog id="d-voice" aria-labelledby="d-voice-h"><div class="in">
+  <button class="close" type="button" aria-label="閉じる"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2 2 8 8M10 2l-8 8"/></svg></button>
+  <div class="k">Speech · Voice Control</div><h2 id="d-voice-h">言いそうな言葉を、全部。</h2>
+  <p>Voice Control は、表示されている文字と同じ言葉でしか呼び出せません。綴りの違いや言い換えも、候補としてまとめて登録しておきます。</p>
+<pre><code>.accessibilityInputLabels([
+    "Favourite", "Favorite", "Star", "Bookmark", "Save"
+])</code></pre>
+</div></dialog>
+
+<!-- chrome:footer -->
+<footer><div class="in">
+  <div class="note">写真はサンプルです。</div>
+  <div class="dir">
+    <div><h4>取り組み</h4><a href="accessibility.html" aria-current="page">アクセシビリティ</a><a href="community.html">コミュニティ活動</a><a href="tokumemo.html">トクメモ＋</a></div>
+    <div><h4>作ったもの</h4><a href="tools.html">道具づくり</a><a href="localllm.html">LocalLLMChat</a></div>
+    <div><h4>発表と記事</h4><a href="talks.html">発表と記事</a><a href="https://speakerdeck.com/akidon0000">Speaker Deck</a><a href="https://qiita.com/akidon0000">Qiita</a></div>
+    <div><h4>つながる</h4><a href="about.html">プロフィール</a><a href="https://github.com/akidon0000">GitHub</a><a class="x" href="https://x.com/akidon0000" aria-label="X"><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a><a href="https://github.com/sponsors/akidon0000">GitHub Sponsors</a></div>
+  </div>
+  <div class="legal">
+    <span class="copy">Copyright © 2026 akidon0000.</span>
+    <span class="legal-links"><a href="https://github.com/akidon0000/homepage/blob/main/LICENSE" target="_blank" rel="noopener">ライセンス</a><a href="https://github.com/akidon0000/homepage" target="_blank" rel="noopener">ソースコード</a></span>
+    <span class="locale">日本</span>
+  </div>
+</div></footer>
+<script src="common.js"></script>
+<!-- /chrome:footer -->
+<script>
+// ＋で詳しい説明を開く。閉じたら押したボタンへフォーカスを戻す（dialog の標準の動き）。
+for (const b of document.querySelectorAll("[data-open]")) {
+  const d = document.getElementById(b.dataset.open);
+  b.addEventListener("click", () => d.showModal());
+}
+for (const d of document.querySelectorAll("dialog")) {
+  d.querySelector(".close").addEventListener("click", () => d.close());
+  d.addEventListener("click", (e) => { if (e.target === d) d.close(); });
+}
+</script>
+</body>
+</html>

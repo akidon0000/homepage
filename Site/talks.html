@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>発表と記事 - あきどん (@akidon0000)</title>
+<link rel="stylesheet" href="common.css">
+<style>
+/* 「お知らせの一覧」の型（wiki-design）。 */
+main.news{background:#f5f5f7;padding:56px 0 110px}
+.col{max-width:692px;margin:0 auto;padding:0 22px}
+.news h2{font-size:28px;line-height:1.18;font-weight:700}
+.news .lead{font-size:17px;line-height:1.47;color:#6e6e73;margin-top:8px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:28px}
+.card{background:#fff;border-radius:24px;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .3s,transform .3s}
+.card:hover{box-shadow:2px 4px 12px rgba(0,0,0,.08);transform:scale(1.01)}
+.card .pic{aspect-ratio:16/9;background-size:cover;background-position:center}
+.card .body{padding:22px 24px 26px;display:flex;flex-direction:column;flex:1}
+.card .cat{font-size:12px;line-height:1.42;font-weight:700;color:#6e6e73}
+.card h3{font-size:21px;line-height:1.24;font-weight:700;margin-top:6px}
+.card .where{font-size:14px;line-height:1.36;font-weight:600;color:#6e6e73;margin-top:auto;padding-top:16px}
+.card.wide{grid-column:1/-1}
+.card.wide .pic{aspect-ratio:2/1}
+.card.wide h3{font-size:28px;line-height:1.14}
+.more-links{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:36px;font-size:17px}
+.more-links a{color:#06c}.more-links a:hover{text-decoration:underline}
+@media(max-width:734px){.cards{grid-template-columns:1fr}.card.wide h3{font-size:21px}}
+</style>
+</head>
+<body>
+<!-- chrome:top -->
+<nav class="gn" aria-label="サイト"><ul>
+  <li><a class="mark" href="index.html">akidon0000</a></li>
+  <li class="opt"><a href="accessibility.html">アクセシビリティ</a></li>
+  <li class="opt"><a href="talks.html" aria-current="page">発表と記事</a></li>
+  <li class="opt"><a href="community.html">コミュニティ活動</a></li>
+  <li class="opt"><a href="tools.html">道具づくり</a></li>
+  <li class="opt"><a href="tokumemo.html">トクメモ＋</a></li>
+  <li><button class="ic" type="button" aria-label="検索" aria-expanded="false" aria-controls="fly-search"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="6.8" cy="6.8" r="5.3"/><path d="M10.7 10.7 15 15"/></svg></button></li>
+  <li><button class="ic" type="button" aria-label="コーヒーを1杯おごる" aria-expanded="false" aria-controls="fly-coffee"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6h9.5v4.2A3.8 3.8 0 0 1 7.7 14H5.8A3.8 3.8 0 0 1 2 10.2Z"/><path d="M11.5 7.2h1a1.9 1.9 0 0 1 0 3.8h-1.3"/><path d="M5 1.5v2M8.2 1.5v2"/></svg></button></li>
+</ul></nav>
+<div class="fly" id="fly-search" role="dialog" aria-label="検索" aria-hidden="true"><div class="in">
+  <label class="q"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="m15.5 15.5 6 6"/></svg><span class="sr">サイトの中を検索</span><input id="q" type="search" placeholder="akidon0000 を検索" autocomplete="off"></label>
+  <div class="label" id="search-label">クイックリンク</div>
+  <ul id="search-results" aria-labelledby="search-label"></ul>
+</div></div>
+<div class="fly" id="fly-coffee" role="dialog" aria-label="コーヒーを1杯おごる" aria-hidden="true"><div class="in">
+  <h2>コーヒーを1杯。</h2>
+  <p>役に立ったものがあれば、コーヒーを1杯おごってもらえるとうれしいです。いただいた支援は、道具や記事を作り続けるために使います。</p>
+  <a class="pill" href="https://github.com/sponsors/akidon0000" target="_blank" rel="noopener">GitHub Sponsors で支援する</a>
+</div></div>
+<div class="curtain"></div>
+<!-- /chrome:top -->
+
+<div class="lnl"><div class="w">
+  <h1 class="title">発表と記事</h1>
+  <a href="https://speakerdeck.com/akidon0000" target="_blank" rel="noopener">Speaker Deck</a>
+  <a href="https://qiita.com/akidon0000" target="_blank" rel="noopener">Qiita</a>
+</div></div>
+
+<main class="news"><div class="col">
+  <h2>最近の発表と記事</h2>
+  <p class="lead">勉強会やカンファレンスで話したこと、書いたことから。</p>
+  <div class="cards">
+    <a class="card wide" href="https://github.com/akidon0000/iosdc2026-pamphlet" target="_blank" rel="noopener">
+      <div class="pic" style="background-image:url(https://picsum.photos/id/486/1400/700)"></div>
+      <div class="body"><span class="cat">記事</span><h3>明日から使えるアクセシビリティ実装ガイド</h3><span class="where">iOSDC Japan 2026 パンフレット</span></div></a>
+    <a class="card" href="https://speakerdeck.com/akidon0000/iosdevuk-my-award-winning-scheme-for-accessibility" target="_blank" rel="noopener">
+      <div class="pic" style="background-image:url(https://picsum.photos/id/160/800/450)"></div>
+      <div class="body"><span class="cat">登壇</span><h3>Accessibility Challenge での取り組み</h3><span class="where">iOSDevUK 2026</span></div></a>
+    <a class="card" href="https://qiita.com/akidon0000/items/740a1c17fd6b74112d85" target="_blank" rel="noopener">
+      <div class="pic" style="background-image:url(https://picsum.photos/id/366/800/450)"></div>
+      <div class="body"><span class="cat">記事</span><h3>Server Side Swift で自宅写真サーバーを作る</h3><span class="where">Qiita · 2026年1月5日</span></div></a>
+    <a class="card" href="https://github.com/akidon0000/iosdc2025-pamphlet" target="_blank" rel="noopener">
+      <div class="pic" style="background-image:url(https://picsum.photos/id/24/800/450)"></div>
+      <div class="body"><span class="cat">記事</span><h3>トクメモ＋を作って、手放した話</h3><span class="where">iOSDC Japan 2025 パンフレット</span></div></a>
+    <a class="card" href="https://speakerdeck.com/akidon0000/nagoya-swift-1" target="_blank" rel="noopener">
+      <div class="pic" style="background-image:url(https://picsum.photos/id/180/800/450)"></div>
+      <div class="body"><span class="cat">登壇</span><h3>個人開発の学生アプリが企業譲渡されるまで</h3><span class="where">Nagoya.swift</span></div></a>
+    <a class="card" href="https://www.youtube.com/watch?v=Ehb4Gmug7Yw" target="_blank" rel="noopener">
+      <div class="pic" style="background-image:url(https://picsum.photos/id/250/800/450)"></div>
+      <div class="body"><span class="cat">登壇</span><h3>iPhoneSimulator に目を生やす</h3><span class="where">Kanagawa.swift · 2024年11月3日</span></div></a>
+    <a class="card" href="https://speakerdeck.com/akidon0000/nazedehuorutogaqing-se-tint-colornoli-you-nipo-ru" target="_blank" rel="noopener">
+      <div class="pic" style="background-image:url(https://picsum.photos/id/403/800/450)"></div>
+      <div class="body"><span class="cat">登壇</span><h3>Tint Color が青色である理由に迫る</h3><span class="where">iOSDC Japan 2024 ルーキーズ LT</span></div></a>
+  </div>
+  <div class="more-links"><a class="more" href="https://speakerdeck.com/akidon0000" target="_blank" rel="noopener">すべての登壇資料</a><a class="more" href="https://qiita.com/akidon0000" target="_blank" rel="noopener">すべての記事</a></div>
+</div></main>
+
+<!-- chrome:footer -->
+<footer><div class="in">
+  <div class="note">写真はサンプルです。</div>
+  <div class="dir">
+    <div><h4>取り組み</h4><a href="accessibility.html">アクセシビリティ</a><a href="community.html">コミュニティ活動</a><a href="tokumemo.html">トクメモ＋</a></div>
+    <div><h4>作ったもの</h4><a href="tools.html">道具づくり</a><a href="localllm.html">LocalLLMChat</a></div>
+    <div><h4>発表と記事</h4><a href="talks.html" aria-current="page">発表と記事</a><a href="https://speakerdeck.com/akidon0000">Speaker Deck</a><a href="https://qiita.com/akidon0000">Qiita</a></div>
+    <div><h4>つながる</h4><a href="about.html">プロフィール</a><a href="https://github.com/akidon0000">GitHub</a><a class="x" href="https://x.com/akidon0000" aria-label="X"><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a><a href="https://github.com/sponsors/akidon0000">GitHub Sponsors</a></div>
+  </div>
+  <div class="legal">
+    <span class="copy">Copyright © 2026 akidon0000.</span>
+    <span class="legal-links"><a href="https://github.com/akidon0000/homepage/blob/main/LICENSE" target="_blank" rel="noopener">ライセンス</a><a href="https://github.com/akidon0000/homepage" target="_blank" rel="noopener">ソースコード</a></span>
+    <span class="locale">日本</span>
+  </div>
+</div></footer>
+<script src="common.js"></script>
+<!-- /chrome:footer -->
+</body>
+</html>

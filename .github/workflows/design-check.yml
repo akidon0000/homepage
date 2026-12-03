@@ -1,0 +1,23 @@
+name: design-check
+
+# Site/ がデザインの決まり（ADR 0004、wiki-design スキル）を守っているかを、PR と main への push で確かめる。
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.9"
+      - name: 検査そのもののテスト
+        run: make test
+      - name: デザインの決まりを確かめる
+        run: make check

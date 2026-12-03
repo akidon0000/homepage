@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dan Akiyama / あきどん (@akidon0000)</title>
+<link rel="stylesheet" href="common.css">
+<style>
+.hero{position:relative;height:692px;margin-bottom:12px;text-align:center;overflow:hidden;background:var(--bg)}
+.hero .copy{position:relative;z-index:2;padding-top:52px}
+.hero h2{font-size:56px;line-height:1.07;font-weight:600}
+.hero h3{font-size:28px;line-height:1.14;font-weight:400;margin-top:6px}
+.pill.ico{display:inline-flex;align-items:center;justify-content:center;padding-left:16px;padding-right:16px}
+.pill.ico svg{width:15px;height:15px;fill:currentColor}
+.img{position:absolute;inset:0;background-size:cover;background-position:center 70%;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.img:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--bg) 0%,var(--bg) 30%,transparent 62%)}
+.hero:hover .img,.tile:hover .img{transform:scale(1.02)}
+
+/* トップのタイル: 名前の上にアイコン。下で、note と X に載せた写真のカードを右へ流す（ADR 0008、0010）。
+   カードの形は「流れるカード」の型（wiki-design）: 正方形の写真と、同じ写真を反転してぼかした帯に、日付とイベント名か場所を載せる。 */
+.hero.me{height:auto;padding-bottom:28px}
+.me .avatar{display:block;width:80px;height:80px;margin:0 auto 14px;border-radius:50%;object-fit:cover}
+.me h2 span{display:inline-block}
+.me .strip{position:relative;margin-top:48px;overflow:hidden}
+.me .track{display:flex;gap:20px;width:max-content;animation:drift 90s linear infinite}
+.me .strip:hover .track,.me .strip:focus-within .track,.me .strip.paused .track{animation-play-state:paused}
+.me .card{position:relative;display:block;width:260px;flex:none;border-radius:18px;overflow:hidden;text-align:center}
+.me .card .pic{display:block;width:260px;height:260px;background:var(--img) center/cover}
+.me .card .chin{position:relative;display:flex;align-items:center;justify-content:center;height:84px;overflow:hidden;color:#fff}
+.me .card .cap{position:relative;z-index:1;display:flex;flex-direction:column;gap:3px}
+.me .card time{font-size:12px;line-height:1.33;color:rgba(255,255,255,.8);font-variant-numeric:tabular-nums}
+.me .card .where{font-size:17px;line-height:1.24;font-weight:600}
+.me .card .chin:before{content:"";position:absolute;left:0;right:0;top:-50px;height:260px;background:var(--img) center/cover;transform:scaleY(-1);filter:blur(30px) saturate(2)}
+.me .card .chin:after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.28)}
+.me .card .hov{position:absolute;left:0;right:0;top:0;height:260px;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.4);opacity:0;transition:opacity .3s}
+.me .card .hov span{background:#fff;color:#1d1d1f;font-size:14px;font-weight:600;border-radius:980px;padding:10px 20px}
+.me .card:hover .hov,.me .card:focus-visible .hov{opacity:1}
+.me .card:focus-visible{outline:2px solid #0071e3;outline-offset:2px}
+.me .ctrl{display:flex;justify-content:flex-end;max-width:1200px;margin:16px auto 0;padding:0 22px}
+.me .ctrl button{width:36px;height:36px;border-radius:50%;border:0;background:rgba(0,0,0,.08);color:#1d1d1f;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.me .ctrl button:hover{background:rgba(0,0,0,.14)}
+.me .ctrl svg{width:12px;height:12px;fill:currentColor}
+.me .ctrl .play{display:none}.me .strip.paused+.ctrl .play{display:block}.me .strip.paused+.ctrl .pause{display:none}
+@keyframes drift{from{transform:translateX(calc(-50% - 10px))}to{transform:translateX(0)}}
+@media(prefers-reduced-motion:reduce){.me .track{animation:none}.me .ctrl{display:none}}
+
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 12px 12px}
+.tile{position:relative;height:580px;overflow:hidden;text-align:center;background:var(--bg)}
+.tile .copy{position:relative;z-index:2;padding-top:52px}
+.tile h2{font-size:40px;line-height:1.1;font-weight:600}
+.tile h3{font-size:21px;line-height:1.19;font-weight:400;margin-top:6px}
+.tile .btns{margin-top:16px}
+.tile .pill{font-size:14px;padding:8px 15px}
+
+@media(max-width:734px){
+  .hero{height:600px}.hero h2{font-size:40px}.hero h3{font-size:21px}
+  .me .card,.me .card .pic{width:200px}.me .card .pic,.me .card .hov{height:200px}.me .card .chin{height:88px}  .grid{grid-template-columns:1fr;padding:0 0 12px}.tile{height:500px}.tile h2{font-size:32px}.tile h3{font-size:19px}
+}
+</style>
+</head>
+<body>
+<!-- chrome:top -->
+<nav class="gn" aria-label="サイト"><ul>
+  <li><a class="mark" href="index.html">akidon0000</a></li>
+  <li class="opt"><a href="accessibility.html">アクセシビリティ</a></li>
+  <li class="opt"><a href="talks.html">発表と記事</a></li>
+  <li class="opt"><a href="community.html">コミュニティ活動</a></li>
+  <li class="opt"><a href="tools.html">道具づくり</a></li>
+  <li class="opt"><a href="tokumemo.html">トクメモ＋</a></li>
+  <li><button class="ic" type="button" aria-label="検索" aria-expanded="false" aria-controls="fly-search"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="6.8" cy="6.8" r="5.3"/><path d="M10.7 10.7 15 15"/></svg></button></li>
+  <li><button class="ic" type="button" aria-label="コーヒーを1杯おごる" aria-expanded="false" aria-controls="fly-coffee"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6h9.5v4.2A3.8 3.8 0 0 1 7.7 14H5.8A3.8 3.8 0 0 1 2 10.2Z"/><path d="M11.5 7.2h1a1.9 1.9 0 0 1 0 3.8h-1.3"/><path d="M5 1.5v2M8.2 1.5v2"/></svg></button></li>
+</ul></nav>
+<div class="fly" id="fly-search" role="dialog" aria-label="検索" aria-hidden="true"><div class="in">
+  <label class="q"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="m15.5 15.5 6 6"/></svg><span class="sr">サイトの中を検索</span><input id="q" type="search" placeholder="akidon0000 を検索" autocomplete="off"></label>
+  <div class="label" id="search-label">クイックリンク</div>
+  <ul id="search-results" aria-labelledby="search-label"></ul>
+</div></div>
+<div class="fly" id="fly-coffee" role="dialog" aria-label="コーヒーを1杯おごる" aria-hidden="true"><div class="in">
+  <h2>コーヒーを1杯。</h2>
+  <p>役に立ったものがあれば、コーヒーを1杯おごってもらえるとうれしいです。いただいた支援は、道具や記事を作り続けるために使います。</p>
+  <a class="pill" href="https://github.com/sponsors/akidon0000" target="_blank" rel="noopener">GitHub Sponsors で支援する</a>
+</div></div>
+<div class="curtain"></div>
+<!-- /chrome:top -->
+
+<div class="ribbon">iOSDC Japan 2026 のパンフレットに記事を書きました。 <a class="more" href="https://github.com/akidon0000/iosdc2026-pamphlet" target="_blank" rel="noopener">読む</a></div>
+
+<main>
+<section class="hero me" style="--bg:#fff">
+  <div class="copy">
+    <img class="avatar" src="https://github.com/akidon0000.png?size=240" alt="あきどんのアイコン">
+    <h2><span>Dan Akiyama</span> <span>/ あきどん</span></h2>
+    <h3>Software Engineer<br>Sansan, Inc.</h3>
+    <div class="btns"><a class="pill" href="about.html">プロフィール</a><a class="pill o" href="https://github.com/akidon0000" target="_blank" rel="noopener">GitHub</a><a class="pill o ico" href="https://x.com/akidon0000" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a></div>
+  </div>
+  <div class="strip" role="group" aria-label="note と X に載せた写真"><div class="track"><a class="card" aria-label="iOSDevUK 2026、2026/09/09（X の投稿）" href="https://x.com/akidon0000/status/2097648588796874901" target="_blank" rel="noopener" style="--img:url('https://pbs.twimg.com/media/HRxYROcaQAA8t_J?format=jpg&amp;name=medium')"><span class="pic"></span><span class="hov"><span>X で見る</span></span><span class="chin"><span class="cap"><time datetime="2026-09-09">2026/09/09</time><span class="where">iOSDevUK 2026</span></span></span></a><a class="card" aria-label="沖縄へ向かう機内、2025/11/20（note の記事）" href="https://note.com/akidon0000/n/n40c0c54c05a1" target="_blank" rel="noopener" style="--img:url('https://assets.st-note.com/img/1764119857-fcxKITFsyDBA1UE9o8C7u2XP.jpg?width=600')"><span class="pic"></span><span class="hov"><span>note で読む</span></span><span class="chin"><span class="cap"><time datetime="2025-11-20">2025/11/20</time><span class="where">沖縄へ向かう機内</span></span></span></a><a class="card" aria-label="大英博物館、2026/09/06（X の投稿）" href="https://x.com/akidon0000/status/2096611513058439485" target="_blank" rel="noopener" style="--img:url('https://pbs.twimg.com/media/HRipDYtbYAECwfT?format=jpg&amp;name=medium')"><span class="pic"></span><span class="hov"><span>X で見る</span></span><span class="chin"><span class="cap"><time datetime="2026-09-06">2026/09/06</time><span class="where">大英博物館</span></span></span></a><a class="card" aria-label="ロンドン、2026/09/06（X の投稿）" href="https://x.com/akidon0000/status/2096610816959058092" target="_blank" rel="noopener" style="--img:url('https://pbs.twimg.com/media/HRiobDKakAANE-Q?format=jpg&amp;name=medium')"><span class="pic"></span><span class="hov"><span>X で見る</span></span><span class="chin"><span class="cap"><time datetime="2026-09-06">2026/09/06</time><span class="where">ロンドン</span></span></span></a><a class="card" aria-label="BANTA CAFE、2025/11/20（note の記事）" href="https://note.com/akidon0000/n/n40c0c54c05a1" target="_blank" rel="noopener" style="--img:url('https://assets.st-note.com/img/1764120199-ieCSzqPpQW1h4Hmf8nXKkM6N.jpg?width=600')"><span class="pic"></span><span class="hov"><span>note で読む</span></span><span class="chin"><span class="cap"><time datetime="2025-11-20">2025/11/20</time><span class="where">BANTA CAFE</span></span></span></a><a class="card" aria-label="extension DC 2026、2026/08/04（X の投稿）" href="https://x.com/akidon0000/status/2084430458792869999" target="_blank" rel="noopener" style="--img:url('https://pbs.twimg.com/media/HO1iWmOawAAYoEY?format=png&amp;name=medium')"><span class="pic"></span><span class="hov"><span>X で見る</span></span><span class="chin"><span class="cap"><time datetime="2026-08-04">2026/08/04</time><span class="where">extension DC 2026</span></span></span></a><a class="card" aria-label="Sakura.swift #1、2026/04/11（X の投稿）" href="https://x.com/akidon0000/status/2042897582184370415" target="_blank" rel="noopener" style="--img:url('https://pbs.twimg.com/media/HFnUhVoakAQL1rQ?format=jpg&amp;name=medium')"><span class="pic"></span><span class="hov"><span>X で見る</span></span><span class="chin"><span class="cap"><time datetime="2026-04-11">2026/04/11</time><span class="where">Sakura.swift #1</span></span></span></a><a class="card" aria-label="Okinawa.swift、2025/11/22（note の記事）" href="https://note.com/akidon0000/n/n40c0c54c05a1" target="_blank" rel="noopener" style="--img:url('https://assets.st-note.com/img/1764380227-ftwd4FVpxX51e7q60TRWbu3U.jpg?width=600')"><span class="pic"></span><span class="hov"><span>note で読む</span></span><span class="chin"><span class="cap"><time datetime="2025-11-22">2025/11/22</time><span class="where">Okinawa.swift</span></span></span></a><a class="card" aria-label="シンガポール、2026/01/20（X の投稿）" href="https://x.com/akidon0000/status/2013531465896861942" target="_blank" rel="noopener" style="--img:url('https://pbs.twimg.com/media/G_GALi0XAAAaEeC?format=jpg&amp;name=medium')"><span class="pic"></span><span class="hov"><span>X で見る</span></span><span class="chin"><span class="cap"><time datetime="2026-01-20">2026/01/20</time><span class="where">シンガポール</span></span></span></a><a class="card" aria-label="神山、2024/03/03（X の投稿）" href="https://x.com/akidon0000/status/1764259509877571812" target="_blank" rel="noopener" style="--img:url('https://pbs.twimg.com/media/GHvoqzIaUAAIorG?format=jpg&amp;name=medium')"><span class="pic"></span><span class="hov"><span>X で見る</span></span><span class="chin"><span class="cap"><time datetime="2024-03-03">2024/03/03</time><span class="where">神山</span></span></span></a><a class="card" aria-label="ガンガラーの谷、2025/11/25（note の記事）" href="https://note.com/akidon0000/n/n40c0c54c05a1" target="_blank" rel="noopener" style="--img:url('https://assets.st-note.com/img/1764672599-sNS6TwvCRqnW2B0kJgKLYxdX.jpg?width=600')"><span class="pic"></span><span class="hov"><span>note で読む</span></span><span class="chin"><span class="cap"><time datetime="2025-11-25">2025/11/25</time><span class="where">ガンガラーの谷</span></span></span></a><a class="card" aria-label="iOSDC Japan 2023、2023/09/02（X の投稿）" href="https://x.com/akidon0000/status/1697786317298631145" target="_blank" rel="noopener" style="--img:url('https://pbs.twimg.com/media/F4-_pR2bwAAfzYF?format=jpg&amp;name=medium')"><span class="pic"></span><span class="hov"><span>X で見る</span></span><span class="chin"><span class="cap"><time datetime="2023-09-02">2023/09/02</time><span class="where">iOSDC Japan 2023</span></span></span></a><a class="card" href="https://x.com/akidon0000/status/2097648588796874901" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1" style="--img:url('https://pbs.twimg.com/media/HRxYROcaQAA8t_J?format=jpg&amp;name=medium')"><span class="pic"></span><span class="hov"><span>X で見る</span></span><span class="chin"><span class="cap"><time datetime="2026-09-09">2026/09/09</time><span class="where">iOSDevUK 2026</span></span></span></a><a class="card" href="https://note.com/akidon0000/n/n40c0c54c05a1" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1" style="--img:url('https://assets.st-note.com/img/1764119857-fcxKITFsyDBA1UE9o8C7u2XP.jpg?width=600')"><span class="pic"></span><span class="hov"><span>note で読む</span></span><span class="chin"><span class="cap"><time datetime="2025-11-20">2025/11/20</time><span class="where">沖縄へ向かう機内</span></span></span></a><a class="card" href="https://x.com/akidon0000/status/2096611513058439485" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1" style="--img:url('https://pbs.twimg.com/media/HRipDYtbYAECwfT?format=jpg&amp;name=medium')"><span class="pic"></span><span class="hov"><span>X で見る</span></span><span class="chin"><span class="cap"><time datetime="2026-09-06">2026/09/06</time><span class="where">大英博物館</span></span></span></a><a class="card" href="https://x.com/akidon0000/status/2096610816959058092" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1" style="--img:url('https://pbs.twimg.com/media/HRiobDKakAANE-Q?format=jpg&amp;name=medium')"><span class="pic"></span><span class="hov"><span>X で見る</span></span><span class="chin"><span class="cap"><time datetime="2026-09-06">2026/09/06</time><span class="where">ロンドン</span></span></span></a><a class="card" href="https://note.com/akidon0000/n/n40c0c54c05a1" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1" style="--img:url('https://assets.st-note.com/img/1764120199-ieCSzqPpQW1h4Hmf8nXKkM6N.jpg?width=600')"><span class="pic"></span><span class="hov"><span>note で読む</span></span><span class="chin"><span class="cap"><time datetime="2025-11-20">2025/11/20</time><span class="where">BANTA CAFE</span></span></span></a><a class="card" href="https://x.com/akidon0000/status/2084430458792869999" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1" style="--img:url('https://pbs.twimg.com/media/HO1iWmOawAAYoEY?format=png&amp;name=medium')"><span class="pic"></span><span class="hov"><span>X で見る</span></span><span class="chin"><span class="cap"><time datetime="2026-08-04">2026/08/04</time><span class="where">extension DC 2026</span></span></span></a><a class="card" href="https://x.com/akidon0000/status/2042897582184370415" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1" style="--img:url('https://pbs.twimg.com/media/HFnUhVoakAQL1rQ?format=jpg&amp;name=medium')"><span class="pic"></span><span class="hov"><span>X で見る</span></span><span class="chin"><span class="cap"><time datetime="2026-04-11">2026/04/11</time><span class="where">Sakura.swift #1</span></span></span></a><a class="card" href="https://note.com/akidon0000/n/n40c0c54c05a1" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1" style="--img:url('https://assets.st-note.com/img/1764380227-ftwd4FVpxX51e7q60TRWbu3U.jpg?width=600')"><span class="pic"></span><span class="hov"><span>note で読む</span></span><span class="chin"><span class="cap"><time datetime="2025-11-22">2025/11/22</time><span class="where">Okinawa.swift</span></span></span></a><a class="card" href="https://x.com/akidon0000/status/2013531465896861942" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1" style="--img:url('https://pbs.twimg.com/media/G_GALi0XAAAaEeC?format=jpg&amp;name=medium')"><span class="pic"></span><span class="hov"><span>X で見る</span></span><span class="chin"><span class="cap"><time datetime="2026-01-20">2026/01/20</time><span class="where">シンガポール</span></span></span></a><a class="card" href="https://x.com/akidon0000/status/1764259509877571812" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1" style="--img:url('https://pbs.twimg.com/media/GHvoqzIaUAAIorG?format=jpg&amp;name=medium')"><span class="pic"></span><span class="hov"><span>X で見る</span></span><span class="chin"><span class="cap"><time datetime="2024-03-03">2024/03/03</time><span class="where">神山</span></span></span></a><a class="card" href="https://note.com/akidon0000/n/n40c0c54c05a1" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1" style="--img:url('https://assets.st-note.com/img/1764672599-sNS6TwvCRqnW2B0kJgKLYxdX.jpg?width=600')"><span class="pic"></span><span class="hov"><span>note で読む</span></span><span class="chin"><span class="cap"><time datetime="2025-11-25">2025/11/25</time><span class="where">ガンガラーの谷</span></span></span></a><a class="card" href="https://x.com/akidon0000/status/1697786317298631145" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1" style="--img:url('https://pbs.twimg.com/media/F4-_pR2bwAAfzYF?format=jpg&amp;name=medium')"><span class="pic"></span><span class="hov"><span>X で見る</span></span><span class="chin"><span class="cap"><time datetime="2023-09-02">2023/09/02</time><span class="where">iOSDC Japan 2023</span></span></span></a></div></div>
+  <div class="ctrl"><button type="button" aria-label="写真の流れを一時停止" data-marquee-toggle><svg class="pause" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="1" width="3" height="10" rx="1"/><rect x="7" y="1" width="3" height="10" rx="1"/></svg><svg class="play" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.5v9a.5.5 0 0 0 .76.43l7.2-4.5a.5.5 0 0 0 0-.86l-7.2-4.5A.5.5 0 0 0 3 1.5Z"/></svg></button></div>
+</section>
+
+<section class="hero dark" id="a11y" style="--bg:#000">
+  <div class="img" style="background-image:url(https://picsum.photos/id/42/2000/1300);filter:brightness(.85)"></div>
+  <div class="copy">
+    <h2>アクセシビリティ</h2>
+    <h3>誰でも使えるアプリを目指して。</h3>
+    <div class="btns"><a class="pill" href="accessibility.html">記事を読む</a></div>
+  </div>
+</section>
+
+<section class="grid" id="works">
+  <div class="tile dark" style="--bg:#1d1d1f">
+    <div class="img" style="background-image:url(https://picsum.photos/id/1/1400/1200)"></div>
+    <div class="copy"><h2>発表と記事</h2><h3>勉強会で話したことや、書いたこと。</h3>
+      <div class="btns"><a class="pill" href="talks.html">詳しく見る</a></div></div>
+  </div>
+  <div class="tile" style="--bg:#fff">
+    <div class="img" style="background-image:url(https://picsum.photos/id/513/1400/1200)"></div>
+    <div class="copy"><h2>コミュニティ活動</h2><h3>勉強会を開いたり、話したり。</h3>
+      <div class="btns"><a class="pill" href="community.html">詳しく見る</a></div></div>
+  </div>
+  <div class="tile" style="--bg:#f5f5f7">
+    <div class="img" style="background-image:url(https://picsum.photos/id/24/1400/1200)"></div>
+    <div class="copy"><h2>トクメモ＋</h2><h3>学生のころに作った、徳島大学生の7割が使うアプリ。</h3>
+      <div class="btns"><a class="pill" href="tokumemo.html">詳しく見る</a></div></div>
+  </div>
+  <div class="tile dark" style="--bg:#000">
+    <div class="img" style="background-image:url(https://picsum.photos/id/26/1400/1200)"></div>
+    <div class="copy"><h2>道具づくり</h2><h3>開発の手間を、少し減らす。</h3>
+      <div class="btns"><a class="pill" href="tools.html">詳しく見る</a></div></div>
+  </div>
+</section>
+
+<section class="hero" id="localllm" style="--bg:#f5f5f7">
+  <div class="img" style="background-image:url(https://picsum.photos/id/60/2000/1300)"></div>
+  <div class="copy">
+    <h2>LocalLLMChat</h2>
+    <h3>端末の中だけで動く、AI とのチャット。</h3>
+    <div class="btns"><a class="pill" href="localllm.html">詳しく見る</a></div>
+  </div>
+</section>
+</main>
+
+<!-- chrome:footer -->
+<footer><div class="in">
+  <div class="note">写真はサンプルです。</div>
+  <div class="dir">
+    <div><h4>取り組み</h4><a href="accessibility.html">アクセシビリティ</a><a href="community.html">コミュニティ活動</a><a href="tokumemo.html">トクメモ＋</a></div>
+    <div><h4>作ったもの</h4><a href="tools.html">道具づくり</a><a href="localllm.html">LocalLLMChat</a></div>
+    <div><h4>発表と記事</h4><a href="talks.html">発表と記事</a><a href="https://speakerdeck.com/akidon0000">Speaker Deck</a><a href="https://qiita.com/akidon0000">Qiita</a></div>
+    <div><h4>つながる</h4><a href="about.html">プロフィール</a><a href="https://github.com/akidon0000">GitHub</a><a class="x" href="https://x.com/akidon0000" aria-label="X"><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a><a href="https://github.com/sponsors/akidon0000">GitHub Sponsors</a></div>
+  </div>
+  <div class="legal">
+    <span class="copy">Copyright © 2026 akidon0000.</span>
+    <span class="legal-links"><a href="https://github.com/akidon0000/homepage/blob/main/LICENSE" target="_blank" rel="noopener">ライセンス</a><a href="https://github.com/akidon0000/homepage" target="_blank" rel="noopener">ソースコード</a></span>
+    <span class="locale">日本</span>
+  </div>
+</div></footer>
+<script src="common.js"></script>
+<!-- /chrome:footer -->
+</body>
+</html>
