@@ -2,25 +2,27 @@
 (() => {
   // 検索の対象。ページや作品を足したら、ここにも足す。
   const ITEMS = [
-    { title: "アクセシビリティ", kind: "取り組み", url: "accessibility.html", words: "a11y voiceover dynamic type iosdevuk" },
+    { title: "アクセシビリティ", kind: "ページ", url: "accessibility.html", words: "a11y voiceover dynamic type iosdevuk" },
+    { title: "発表と記事", kind: "ページ", url: "talks.html", words: "登壇 記事 スライド talk" },
+    { title: "コミュニティ活動", kind: "ページ", url: "community.html", words: "イベント 勉強会 connpass 運営 登壇" },
+    { title: "道具づくり", kind: "ページ", url: "tools.html", words: "oss ツール cli tool" },
+    { title: "トクメモ＋", kind: "ページ", url: "tokumemo.html", words: "tokumemo 徳島大学 大学 譲渡" },
     { title: "AXSimulator", kind: "道具", url: "accessibility.html#axsimulator", words: "ax-simulator voiceover シミュレーター" },
     { title: "iOSDevUK Accessibility Challenge", kind: "取り組み", url: "accessibility.html#iosdevuk", words: "mythconf コンペ" },
-    { title: "トクメモ＋", kind: "取り組み", url: "index.html#tokumemo", words: "tokumemo 徳島大学 大学" },
-    { title: "iSimCameraTool", kind: "作ったもの", url: "https://github.com/akidon0000/iSimCameraTool", words: "カメラ simulator homebrew" },
-    { title: "XprojGen", kind: "作ったもの", url: "https://github.com/akidon0000/XprojGen", words: "xcode プロジェクト mint" },
-    { title: "LocalLLMChat", kind: "作ったもの", url: "https://github.com/akidon0000/LocalLLMChat", words: "llm mlx チャット" },
+    { title: "iSimCameraTool", kind: "道具", url: "tools.html", words: "カメラ simulator homebrew" },
+    { title: "XprojGen", kind: "道具", url: "tools.html", words: "xcode プロジェクト mint" },
+    { title: "LocalLLMChat", kind: "作ったもの", url: "index.html#localllm", words: "llm mlx チャット ai" },
     { title: "アクセシビリティ実装ガイド", kind: "記事", url: "https://github.com/akidon0000/iosdc2026-pamphlet", words: "iosdc 2026 パンフレット" },
     { title: "トクメモ＋を作って、手放した話", kind: "記事", url: "https://github.com/akidon0000/iosdc2025-pamphlet", words: "iosdc 2025 パンフレット" },
-    { title: "コミュニティ", kind: "運営と登壇", url: "index.html#community", words: "イベント 勉強会 connpass 運営 登壇" },
-    { title: "extension DC", kind: "運営", url: "https://extension-dc.connpass.com/", words: "イベント swift" },
-    { title: "Kanagawa.swift、TamaRiver.swift", kind: "運営", url: "https://japan-region-swift.connpass.com/", words: "勉強会 地域 region" },
-    { title: "iOS・Swift しわしわ輪読会", kind: "運営", url: "https://ios-swift-reading-circle.connpass.com/", words: "輪読会 オンライン" },
-    { title: "神山.swift", kind: "運営と登壇", url: "https://kamiyama-swift.connpass.com/event/319105/", words: "kamiyama 合宿" },
+    { title: "extension DC", kind: "運営", url: "community.html#organize", words: "イベント swift" },
+    { title: "Kanagawa.swift、TamaRiver.swift", kind: "運営", url: "community.html#organize", words: "勉強会 地域 region" },
+    { title: "iOS・Swift しわしわ輪読会", kind: "運営", url: "community.html#organize", words: "輪読会 オンライン" },
+    { title: "神山.swift", kind: "運営と登壇", url: "community.html#talk", words: "kamiyama 合宿" },
     { title: "Speaker Deck", kind: "発表", url: "https://speakerdeck.com/akidon0000", words: "スライド 登壇" },
     { title: "Qiita", kind: "記事", url: "https://qiita.com/akidon0000", words: "記事" },
     { title: "GitHub", kind: "つながる", url: "https://github.com/akidon0000", words: "コード" },
   ];
-  const QUICK = ["アクセシビリティ", "iSimCameraTool", "Speaker Deck", "GitHub"];
+  const QUICK = ["アクセシビリティ", "発表と記事", "コミュニティ活動", "道具づくり"];
 
   const nav = document.querySelector(".gn");
   const curtain = document.querySelector(".curtain");

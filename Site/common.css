@@ -36,6 +36,13 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .curtain{position:fixed;inset:44px 0 0;z-index:28;background:rgba(0,0,0,.24);backdrop-filter:blur(20px);opacity:0;visibility:hidden;transition:opacity .32s,visibility 0s .32s}
 .curtain.open{opacity:1;visibility:visible;transition:opacity .32s}
 
+/* 下層ページの白いページナビ（Newsroom、Today at Apple の作り） */
+.lnl{position:sticky;top:44px;z-index:20;height:52px;background:rgba(255,255,255,.8);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(0,0,0,.16)}
+.lnl .w{max-width:980px;margin:0 auto;padding:0 22px;height:100%;display:flex;align-items:center;gap:24px}
+.lnl .title{margin:0;font-size:21px;line-height:1.14;font-weight:600;color:#1d1d1f;margin-right:auto;letter-spacing:.01em}
+.lnl a{font-size:12px;color:#1d1d1f;opacity:.88}.lnl a:hover{opacity:1;color:#06c}
+.lnl a[aria-current]{opacity:1;color:#1d1d1f;border-bottom:1px solid #1d1d1f;padding-bottom:2px}
+
 /* お知らせ帯、リンクの矢印、ボタン */
 .ribbon{background:#f5f5f7;text-align:center;font-size:14px;padding:15px 22px}
 .ribbon a{color:#06c}.ribbon a:hover{text-decoration:underline}

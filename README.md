@@ -6,7 +6,8 @@
 
 ```bash
 make serve   # http://localhost:8765
-make check   # デザインの決まりを守っているか確かめる
+make sync    # ナビとフッターを index.html から全ページへ写す
+make check   # デザインの決まりと、ナビとフッターのずれを確かめる
 ```
 
 ## デザインの決まり
