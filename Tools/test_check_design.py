@@ -109,6 +109,15 @@ class CheckDesignTest(unittest.TestCase):
         cards = "".join('<a class="ev" href="#"><h3>勉強会</h3></a>' for _ in range(7))
         self.assertCaught(BASE.replace("</footer>", "</footer>" + cards), "コミュニティのカード")
 
+    def test_page_palette_only_on_its_page(self):
+        wallet = BASE.replace("color:#1d1d1f", "color:#1d1d1f;background:#3295c9")
+        self.assertEqual([m for _, _, m in cd.check_css("accessibility.html", wallet)], [])
+        self.assertTrue(any("パレットにない色" in m for _, _, m in cd.check_css("index.html", wallet)))
+
+    def test_monospace_for_code(self):
+        css = "code{font-family:ui-monospace,Menlo,monospace}"
+        self.assertEqual(cd.check_css("common.css", css), [])
+
     def test_urls_are_not_text(self):
         # リンク先の URL に含まれる語（award-winning など）は文言として数えない
         self.assertEqual(run(BASE.replace('href="#a11y"', 'href="https://example.com/award-winning-100%"')), [])

@@ -23,6 +23,15 @@ PALETTE = {
     "#06c", "#0066cc", "#2997ff",  # リンク（明るい面 / 暗い面）
 }
 
+# apple.com の特定のページを再現するページだけが使える色（ADR 0007）。キーはファイル名。
+PAGE_PALETTES = {
+    # apple.com/jp/wallet/ の地と、分野ごとのカードの色
+    "accessibility.html": {"#d9d6cc", "#3295c9", "#fcad00", "#50be3d", "#f26d5f"},
+}
+
+# font-family はシステムフォントだけ。コードを見せる所だけ、システムの等幅フォントを使ってよい。
+FONT_PREFIXES = ("-apple-system", "ui-monospace")
+
 BANNED_CSS = [
     (r"background-clip\s*:\s*text", "グラデーション文字（background-clip: text）は使わない"),
     (r"@keyframes|\banimation\s*:", "常に動くアニメーションは使わない（hover の transition だけにする）"),
@@ -83,15 +92,15 @@ def check_css(path: str, src: str) -> List[Violation]:
     segments = [(0, src)] if path.endswith(".css") else css_segments(src)
     for start, css in segments:
         for m in re.finditer(r"#[0-9a-fA-F]{3,8}\b", css):
-            if m.group(0).lower() not in PALETTE:
+            if m.group(0).lower() not in PALETTE | PAGE_PALETTES.get(Path(path).name, set()):
                 out.append((path, line_of(src, start + m.start()), f"パレットにない色 {m.group(0)}"))
         for m in re.finditer(r"rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)", css):
             r, g, b = (int(x) for x in m.groups())
             if max(r, g, b) - min(r, g, b) > 2:
                 out.append((path, line_of(src, start + m.start()), f"無彩色でない rgb {m.group(0)})"))
         for m in re.finditer(r"font-family\s*:\s*([^;}\"]+)", css):
-            if not m.group(1).strip().startswith("-apple-system"):
-                out.append((path, line_of(src, start + m.start()), "font-family は -apple-system から始める"))
+            if not m.group(1).strip().startswith(FONT_PREFIXES):
+                out.append((path, line_of(src, start + m.start()), "font-family は -apple-system（コードは ui-monospace）から始める"))
         for m in re.finditer(r"(?:linear|radial|conic)-gradient\(([^;}]*)", css):
             if re.search(r"#[0-9a-fA-F]{3,8}|rgba?\(", m.group(1)):
                 out.append((path, line_of(src, start + m.start()),
