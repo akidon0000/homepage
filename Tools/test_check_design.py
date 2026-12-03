@@ -10,7 +10,7 @@ import check_design as cd
 ROOT = Path(__file__).resolve().parent.parent
 
 BASE = """<!doctype html><html><head><style>
-body{font-family:-apple-system,sans-serif;color:#1d1d1f;background:#fff}
+body{font-family:system-ui,sans-serif;color:#1d1d1f;background:#fff}
 .img:after{background:linear-gradient(180deg,var(--bg) 0%,transparent 62%)}
 .gn{background:rgba(22,22,23,.8)}
 </style></head><body>
@@ -52,7 +52,7 @@ class CheckDesignTest(unittest.TestCase):
         self.assertCaught(BASE.replace("rgba(22,22,23,.8)", "rgba(255,90,40,.8)"), "無彩色でない")
 
     def test_font(self):
-        self.assertCaught(BASE.replace("-apple-system,sans-serif", "'Noto Serif JP',serif"), "font-family")
+        self.assertCaught(BASE.replace("system-ui,sans-serif", "'Noto Serif JP',serif"), "font-family")
 
     def test_gradient_text(self):
         self.assertCaught(BASE.replace("</style>", ".g{-webkit-background-clip:text;background-clip:text}</style>"),
@@ -100,14 +100,36 @@ class CheckDesignTest(unittest.TestCase):
     def test_missing_structure(self):
         self.assertCaught(BASE.replace('class="grid"', 'class="list"'), "2 列のタイル")
 
-    def test_apple_name(self):
-        self.assertCaught(BASE.replace("iOS アプリを作っています。", "Apple 公式のページです。"), "Apple の名前")
+    # 社名そのものをリポジトリに書かないため、文字コードから組み立てる（ADR 0011）。
+    NAME = "".join(map(chr, [65, 112, 112, 108, 101]))
+    CDN = "".join(map(chr, [109, 122, 115, 116, 97, 116, 105, 99]))
 
-    def test_apple_logo_glyph(self):
-        self.assertCaught(BASE.replace("akidon0000</a>", "</a>").replace('<a href="#a11y">アクセシビリティ', '<a href="#a11y">'), "ロゴ文字")
+    def test_brand_name_in_text(self):
+        self.assertCaught(BASE.replace("iOS アプリを作っています。", f"{self.NAME} 公式のページです。"), "手本にした会社の名前")
 
-    def test_apple_assets(self):
-        self.assertCaught(BASE.replace("</style>", ".x{background:url(https://www.apple.com/v/home/a.jpg)}</style>"), "apple.com の画像")
+    def test_brand_name_in_font_and_comment(self):
+        self.assertCaught(BASE.replace("system-ui,sans-serif", f"-{self.NAME.lower()}-system,sans-serif"), "手本にした会社の名前")
+        self.assertCaught(BASE.replace("</style>", f"/* {self.NAME.lower()}.com に倣う */</style>"), "手本にした会社の名前")
+
+    def test_brand_assets(self):
+        self.assertCaught(BASE.replace("</style>", f".x{{background:url(https://is1-ssl.{self.CDN}.com/a.jpg)}}</style>"), "手本にした会社の名前")
+
+    def test_logo_glyph(self):
+        self.assertCaught(BASE.replace("akidon0000</a>", "\uf8ff</a>").replace('<a href="#a11y">アクセシビリティ', '<a href="#a11y">\uf8ff'), "ロゴ文字")
+
+    def test_repo_has_no_brand_name(self):
+        # Site だけでなく、ドキュメントやスキルにも社名を書かない（ADR 0011）
+        skip = {".git", "apm_modules", ".claude", ".agents", ".cursor", ".codex"}
+        hits = []
+        for f in ROOT.rglob("*"):
+            if not f.is_file() or set(f.relative_to(ROOT).parts) & skip or f.name == "apm.lock.yaml":
+                continue
+            try:
+                text = f.read_text(encoding="utf-8")
+            except (UnicodeDecodeError, OSError):
+                continue
+            hits += [f"{f.relative_to(ROOT)}: {w}" for _, w in cd.banned_words(text + " " + str(f.relative_to(ROOT)))]
+        self.assertEqual(hits, [])
 
     def test_font_face(self):
         self.assertCaught(BASE.replace("</style>", "@font-face{font-family:x;src:url(sf.woff2)}</style>"), "フォントファイル")
@@ -130,9 +152,9 @@ class CheckDesignTest(unittest.TestCase):
         self.assertCaught(BASE.replace("</footer>", "</footer>" + cards), "コミュニティのカード")
 
     def test_page_palette_only_on_its_page(self):
-        wallet = BASE.replace("color:#1d1d1f", "color:#1d1d1f;background:#3295c9")
-        self.assertEqual([m for _, _, m in cd.check_css("accessibility.html", wallet)], [])
-        self.assertTrue(any("パレットにない色" in m for _, _, m in cd.check_css("index.html", wallet)))
+        paletted = BASE.replace("color:#1d1d1f", "color:#1d1d1f;background:#3295c9")
+        self.assertEqual([m for _, _, m in cd.check_css("accessibility.html", paletted)], [])
+        self.assertTrue(any("パレットにない色" in m for _, _, m in cd.check_css("index.html", paletted)))
 
     def test_monospace_for_code(self):
         css = "code{font-family:ui-monospace,Menlo,monospace}"
