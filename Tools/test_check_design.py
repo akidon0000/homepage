@@ -85,6 +85,21 @@ class CheckDesignTest(unittest.TestCase):
     def test_missing_structure(self):
         self.assertCaught(BASE.replace('class="grid"', 'class="list"'), "2 列のタイル")
 
+    def test_apple_name(self):
+        self.assertCaught(BASE.replace("iOS アプリを作っています。", "Apple 公式のページです。"), "Apple の名前")
+
+    def test_apple_logo_glyph(self):
+        self.assertCaught(BASE.replace("akidon0000</a>", "</a>").replace('<a href="#a11y">アクセシビリティ', '<a href="#a11y">'), "ロゴ文字")
+
+    def test_apple_assets(self):
+        self.assertCaught(BASE.replace("</style>", ".x{background:url(https://www.apple.com/v/home/a.jpg)}</style>"), "apple.com の画像")
+
+    def test_font_face(self):
+        self.assertCaught(BASE.replace("</style>", "@font-face{font-family:x;src:url(sf.woff2)}</style>"), "フォントファイル")
+
+    def test_copyright_owner(self):
+        self.assertCaught(BASE.replace("</footer>", "<p>Copyright © 2026 Someone Inc.</p></footer>"), "コピーライト")
+
     def test_urls_are_not_text(self):
         # リンク先の URL に含まれる語（award-winning など）は文言として数えない
         self.assertEqual(run(BASE.replace('href="#a11y"', 'href="https://example.com/award-winning-100%"')), [])

@@ -28,6 +28,15 @@ BANNED_CSS = [
     (r"@keyframes|\banimation\s*:", "常に動くアニメーションは使わない（hover の transition だけにする）"),
     (r"text-stroke", "袋文字（text-stroke）は使わない"),
     (r"<marquee", "流れる文字は使わない"),
+    (r"@font-face", "フォントファイルを埋め込まない（SF Pro は配布できない。システムフォントを使う。ADR 0005）"),
+]
+
+# 法的な線引き（ADR 0005）: Apple の名前、ロゴ、素材を使わない。
+APPLE_ASSET = re.compile(r"(?:src|href)=\"[^\"]*(?:apple\.com|cdn-apple\.com|mzstatic\.com)[^\"]*\.(?:png|jpe?g|svg|webp|gif|woff2?|ttf|otf|css|js)\""
+                         r"|url\([^)]*(?:apple\.com|cdn-apple\.com|mzstatic\.com)", re.I)
+APPLE_TEXT = [
+    (re.compile(r"\bApple\b"), "Apple の名前を文言に出さない（公式のページと誤認させない）"),
+    (re.compile(""), "Apple のロゴ文字（U+F8FF）を使わない"),
 ]
 
 # 文言の決まり: 自信満々に見える言い方と、数字の誇示をしない。
@@ -88,6 +97,8 @@ def check_css(path: str, src: str) -> List[Violation]:
     for pat, msg in BANNED_CSS:
         for m in re.finditer(pat, src, re.I):
             out.append((path, line_of(src, m.start()), msg))
+    for m in APPLE_ASSET.finditer(src):
+        out.append((path, line_of(src, m.start()), "apple.com の画像・フォント・CSS・JS を読み込まない（ADR 0005）"))
     return out
 
 
@@ -161,6 +172,11 @@ def check_text(path: str, src: str) -> List[Violation]:
                 out.append((path, line, f"{msg}: {text[:40]}"))
         if EMOJI.search(text):
             out.append((path, line, f"絵文字は使わない: {text[:40]}"))
+        for pat, msg in APPLE_TEXT:
+            if pat.search(text):
+                out.append((path, line, f"{msg}: {text[:40]}"))
+        if "Copyright" in text and "akidon0000" not in text:
+            out.append((path, line, f"コピーライトは自分の名前（akidon0000）で書く: {text[:40]}"))
     for tag, line, text in p.heading:
         if len(text) > HEADING_LIMIT[tag]:
             out.append((path, line, f"<{tag}> が {len(text)} 文字（上限 {HEADING_LIMIT[tag]}）: {text}"))

@@ -21,7 +21,8 @@ apple.com（https://www.apple.com/jp/）のトップページの作りに倣う�
 | 全幅のタイル | 高さ 692px。面の色は白・黒・`#f5f5f7` を交互に。見出し 56px、副題 28px、その下にボタン 2 つ。写真は下半分に置き、上を面の色へ溶かす。class は `hero` |
 | 2 列のタイル | 高さ 580px、間は 12px。見出し 40px、副題 21px、ボタン 1〜2 つ。class は `grid` と `tile` |
 | ボタン | 角が丸い（`border-radius:980px`）。塗りは `#0071e3`、もう一方は枠線だけ。class は `pill` |
-| フッター | `#f5f5f7` の地に 12px。注記、4 列のサイトマップ（class は `dir`）、コピーライト |
+| フッター | `#f5f5f7` の地に 12px。文字は `rgba(0,0,0,.56)`、リンクは `rgba(0,0,0,.72)`。注記、4 列のサイトマップ（class は `dir`）、法務の行 |
+| 法務の行 | 上に 1px の `#d2d2d7`。左から「Copyright © 年 akidon0000.」、リンク（ライセンス、ソースコード）、右端に「日本」。リンクの間は幅 1px・高さ 10px の `rgba(0,0,0,.48)` の縦線。class は `legal` |
 
 ### 色とフォント
 
@@ -33,7 +34,17 @@ apple.com（https://www.apple.com/jp/）のトップページの作りに倣う�
 | ボタンとリンク | `#0071e3`、`#0077ed`（hover）、`#06c`、`#2997ff`（暗い面） |
 | フォント | `-apple-system, BlinkMacSystemFont, "SF Pro Text", "Hiragino Sans", "Noto Sans JP", sans-serif` だけ |
 
-rgb を使うときは無彩色（灰色）だけにする。
+rgb を使うときは無彩色（灰色）だけにする。フッターの文字には apple.com と同じ黒の透明度（`.56`、`.72`、`.48`）を使う。
+
+## 法的な線引き
+
+理由は [ADR 0005](../../../Docs/adr/0005-borrow-layout-not-apple-assets.md) にある。
+
+- 借りてよいのは、構成、配色、文字の大きさ、余白といった作法だけ。HTML と CSS は自分で書く。
+- 使わない: Apple の名前とロゴ（ロゴ文字 U+F8FF を含む）、apple.com の文章、写真、アイコン、フォントファイル、コード。
+- コピーライトは「Copyright © 年 akidon0000.」と自分の名前で書く。`All rights reserved` は書かない（リポジトリは Apache 2.0）。
+- 個人のサイトに要らない項目（販売条件、利用規約など）は、apple.com にあっても置かない。プライバシーポリシーは、閲覧者の情報を集める仕組みを入れるときに置く。
+- Apple のロゴが目立つ写真は使わない。
 
 ### 使わない装飾
 
@@ -64,6 +75,6 @@ make check   # Tools/check_design.py で決まりを確かめる
 make serve   # http://localhost:8765 で見た目を確かめる
 ```
 
-`make check` が見るのは、パレットの外の色、フォント、使わない装飾、必要な部品（`gn`、`hero`、`grid`、`tile`、`pill`、`dir`）、使わない言葉、見出しとお知らせ帯の文字数。言い回しの控えめさまでは判定しきれないので、文言を変えたら上の「文言」を読み直して自分で確かめる。
+`make check` が見るのは、パレットの外の色、フォント、使わない装飾、必要な部品（`gn`、`hero`、`grid`、`tile`、`pill`、`dir`）、使わない言葉、見出しとお知らせ帯の文字数、法的な線引き（Apple の名前とロゴ文字、apple.com の素材の読み込み、フォントの埋め込み、コピーライトの名前）。言い回しの控えめさまでは判定しきれないので、文言を変えたら上の「文言」を読み直して自分で確かめる。
 
 検査そのものを直したら `make test` も流す。PR と `main` への push では、GitHub Actions（`.github/workflows/design-check.yml`）が両方を流す。

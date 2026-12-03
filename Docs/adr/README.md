@@ -15,6 +15,7 @@
 | 0002 | 判断は Docs/adr/ に、手順は wiki-* スキルに置く | Accepted | 判断と手順の置き場を分け、記録と PR のスキルを入れる | [0002-keep-decisions-in-adr-and-procedures-in-skills.md](0002-keep-decisions-in-adr-and-procedures-in-skills.md) |
 | 0003 | 直下のフォルダは大文字で始まるキャメルケースにする | Accepted | `Docs`、`Tools` など。`.` で始まるフォルダは対象外 | [0003-name-folders-in-upper-camel-case.md](0003-name-folders-in-upper-camel-case.md) |
 | 0004 | 見た目は apple.com の作法に倣い、文言は控えめに短く書く | Accepted | ナビ、全幅と 2 列のタイル、青い丸ボタン。数字や受賞で誇示しない。`Tools/check_design.py` で確かめる | [0004-follow-apple-com-layout-with-modest-copy.md](0004-follow-apple-com-layout-with-modest-copy.md) |
+| 0005 | apple.com から借りるのは構成と配色だけにし、名前・ロゴ・素材・コードは使わない | Accepted | コピーライトは自分の名前。フォントは埋め込まない。個人のサイトに要らない法務の項目は置かない | [0005-borrow-layout-not-apple-assets.md](0005-borrow-layout-not-apple-assets.md) |
 
 ### 状態
 
