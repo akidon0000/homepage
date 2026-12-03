@@ -23,41 +23,21 @@
 .tile .btns{margin-top:16px}
 .tile .pill{font-size:14px;padding:8px 15px}
 
-/* コミュニティ: 厳選した運営と登壇を、横に流れる小さなカードで控えめに見せる */
-.comm{padding:84px 0 96px}
-.comm .head{max-width:980px;margin:0 auto;padding:0 22px}
-.comm h2{font-size:40px;line-height:1.1;font-weight:600}
-.comm .head p{font-size:21px;line-height:1.38;color:#6e6e73;margin-top:8px}
-.rail{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 max(22px,calc((100vw - 980px)/2 + 22px));padding:32px max(22px,calc((100vw - 980px)/2 + 22px)) 12px;scrollbar-width:none}
-.rail::-webkit-scrollbar{display:none}
-.ev{flex:0 0 300px;min-height:236px;background:#f5f5f7;border-radius:18px;padding:28px 28px 26px;display:flex;flex-direction:column;scroll-snap-align:start;transition:transform .3s,box-shadow .3s}
-.ev:hover{transform:scale(1.01);box-shadow:2px 4px 12px rgba(0,0,0,.08)}
-.ev .k{font-size:12px;font-weight:600;color:#6e6e73}
-.ev h3{font-size:21px;line-height:1.24;font-weight:600;margin-top:8px}
-.ev p{font-size:14px;line-height:1.43;color:#424245;margin-top:8px}
-.ev .go{margin-top:auto;padding-top:16px;font-size:14px;color:#06c}
-.comm .foot{max-width:980px;margin:14px auto 0;padding:0 22px;display:flex;align-items:center;gap:28px;font-size:17px}
-.comm .foot a{color:#06c}.comm .foot a:hover{text-decoration:underline}
-.paddles{margin-left:auto;display:flex;gap:16px}
-.paddles button{width:36px;height:36px;border-radius:50%;background:#e8e8ed;color:#1d1d1f;display:grid;place-items:center;transition:opacity .2s}
-.paddles button:disabled{opacity:.42;cursor:default}
-.paddles svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-
 @media(max-width:734px){
-  .comm h2{font-size:32px}.comm .head p{font-size:17px}.ev{flex-basis:260px}.paddles{display:none}
   .hero{height:600px}.hero h2{font-size:40px}.hero h3{font-size:21px}
   .grid{grid-template-columns:1fr;padding:0 0 12px}.tile{height:500px}.tile h2{font-size:32px}.tile h3{font-size:19px}
 }
 </style>
 </head>
 <body>
+<!-- chrome:top -->
 <nav class="gn" aria-label="サイト"><ul>
   <li><a class="mark" href="index.html">akidon0000</a></li>
   <li class="opt"><a href="accessibility.html">アクセシビリティ</a></li>
-  <li class="opt"><a href="#works">作ったもの</a></li>
-  <li class="opt"><a href="#community">コミュニティ</a></li>
-  <li class="opt"><a href="#tokumemo">トクメモ＋</a></li>
-  <li class="opt"><a href="https://github.com/akidon0000" target="_blank" rel="noopener">GitHub</a></li>
+  <li class="opt"><a href="talks.html">発表と記事</a></li>
+  <li class="opt"><a href="community.html">コミュニティ活動</a></li>
+  <li class="opt"><a href="tools.html">道具づくり</a></li>
+  <li class="opt"><a href="tokumemo.html">トクメモ＋</a></li>
   <li><button class="ic" type="button" aria-label="検索" aria-expanded="false" aria-controls="fly-search"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="6.8" cy="6.8" r="5.3"/><path d="M10.7 10.7 15 15"/></svg></button></li>
   <li><button class="ic" type="button" aria-label="コーヒーを1杯おごる" aria-expanded="false" aria-controls="fly-coffee"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6h9.5v4.2A3.8 3.8 0 0 1 7.7 14H5.8A3.8 3.8 0 0 1 2 10.2Z"/><path d="M11.5 7.2h1a1.9 1.9 0 0 1 0 3.8h-1.3"/><path d="M5 1.5v2M8.2 1.5v2"/></svg></button></li>
 </ul></nav>
@@ -72,6 +52,7 @@
   <a class="pill" href="https://github.com/sponsors/akidon0000" target="_blank" rel="noopener">GitHub Sponsors で支援する</a>
 </div></div>
 <div class="curtain"></div>
+<!-- /chrome:top -->
 
 <div class="ribbon">iOSDC Japan 2026 のパンフレットに記事を書きました。 <a class="more" href="https://github.com/akidon0000/iosdc2026-pamphlet" target="_blank" rel="noopener">読む</a></div>
 
@@ -96,67 +77,45 @@
 </section>
 
 <section class="grid" id="works">
-  <div class="tile dark" style="--bg:#000">
-    <div class="img" style="background-image:url(https://picsum.photos/id/26/1400/1200)"></div>
-    <div class="copy"><h2>iSimCameraTool</h2><h3>シミュレーターに、Mac のカメラを。</h3>
-      <div class="btns"><a class="pill" href="https://github.com/akidon0000/iSimCameraTool" target="_blank" rel="noopener">詳しく見る</a></div></div>
-  </div>
-  <div class="tile" style="--bg:#fff">
-    <div class="img" style="background-image:url(https://picsum.photos/id/36/1400/1200)"></div>
-    <div class="copy"><h2>XprojGen</h2><h3>Xcode プロジェクトを、すぐに。</h3>
-      <div class="btns"><a class="pill" href="https://github.com/akidon0000/XprojGen" target="_blank" rel="noopener">詳しく見る</a></div></div>
-  </div>
-  <div class="tile" style="--bg:#f5f5f7">
-    <div class="img" style="background-image:url(https://picsum.photos/id/60/1400/1200)"></div>
-    <div class="copy"><h2>LocalLLMChat</h2><h3>端末の中だけで動くチャット。</h3>
-      <div class="btns"><a class="pill" href="https://github.com/akidon0000/LocalLLMChat" target="_blank" rel="noopener">詳しく見る</a></div></div>
-  </div>
-  <div class="tile dark" id="talks" style="--bg:#1d1d1f">
+  <div class="tile dark" style="--bg:#1d1d1f">
     <div class="img" style="background-image:url(https://picsum.photos/id/1/1400/1200)"></div>
     <div class="copy"><h2>発表と記事</h2><h3>勉強会で話したことや、書いたこと。</h3>
-      <div class="btns"><a class="pill" href="https://speakerdeck.com/akidon0000" target="_blank" rel="noopener">Speaker Deck</a><a class="pill o" href="https://qiita.com/akidon0000" target="_blank" rel="noopener">Qiita</a></div></div>
+      <div class="btns"><a class="pill" href="talks.html">詳しく見る</a></div></div>
+  </div>
+  <div class="tile" style="--bg:#f5f5f7">
+    <div class="img" style="background-image:url(https://picsum.photos/id/24/1400/1200)"></div>
+    <div class="copy"><h2>トクメモ＋</h2><h3>学生のころに作った、大学生向けのアプリ。</h3>
+      <div class="btns"><a class="pill" href="tokumemo.html">詳しく見る</a></div></div>
+  </div>
+  <div class="tile" style="--bg:#fff">
+    <div class="img" style="background-image:url(https://picsum.photos/id/513/1400/1200)"></div>
+    <div class="copy"><h2>コミュニティ活動</h2><h3>勉強会を開いたり、話したり。</h3>
+      <div class="btns"><a class="pill" href="community.html">詳しく見る</a></div></div>
+  </div>
+  <div class="tile dark" style="--bg:#000">
+    <div class="img" style="background-image:url(https://picsum.photos/id/26/1400/1200)"></div>
+    <div class="copy"><h2>道具づくり</h2><h3>開発の手間を、少し減らす。</h3>
+      <div class="btns"><a class="pill" href="tools.html">詳しく見る</a></div></div>
   </div>
 </section>
 
-<section class="comm" id="community" aria-labelledby="community-title">
-  <div class="head">
-    <h2 id="community-title">コミュニティ</h2>
-    <p>勉強会の運営や登壇を、いくつか。</p>
-  </div>
-  <div class="rail" id="rail" tabindex="0" aria-label="運営と登壇（横にスクロール）">
-    <a class="ev" href="https://extension-dc.connpass.com/" target="_blank" rel="noopener"><span class="k">運営 · 2025–2026</span><h3>extension DC</h3><p>Swift が好きな人たちのイベント。各社の会場を借りて、数日にわたって開いています。</p><span class="go more">connpass</span></a>
-    <a class="ev" href="https://speakerdeck.com/akidon0000/iosdevuk-my-award-winning-scheme-for-accessibility" target="_blank" rel="noopener"><span class="k">登壇 · 2026</span><h3>iOSDevUK</h3><p>Accessibility Challenge で取り組んだ実装について話しました。</p><span class="go more">発表資料</span></a>
-    <a class="ev" href="https://japan-region-swift.connpass.com/" target="_blank" rel="noopener"><span class="k">運営 · 2025–2026</span><h3>Kanagawa.swift、TamaRiver.swift</h3><p>地域ごとに開く、小さな Swift の勉強会。</p><span class="go more">connpass</span></a>
-    <a class="ev" href="https://love-swift.connpass.com/event/355976/" target="_blank" rel="noopener"><span class="k">登壇 · 2025</span><h3>WWDC25 セッション要約会</h3><p>WWDC のセッションを持ち寄って、要点を紹介し合う会。</p><span class="go more">connpass</span></a>
-    <a class="ev" href="https://ios-swift-reading-circle.connpass.com/" target="_blank" rel="noopener"><span class="k">運営 · 2024–</span><h3>iOS・Swift しわしわ輪読会</h3><p>オンラインで、技術書を少しずつ読み進めています。</p><span class="go more">connpass</span></a>
-    <a class="ev" href="https://kamiyama-swift.connpass.com/event/319105/" target="_blank" rel="noopener"><span class="k">運営と登壇 · 2024</span><h3>神山.swift</h3><p>泊まりがけで開いた Swift の勉強会。</p><span class="go more">connpass</span></a>
-  </div>
-  <div class="foot">
-    <a class="more" href="https://connpass.com/user/akidon0000/open/" target="_blank" rel="noopener">ほかのイベント</a>
-    <a class="more" href="https://speakerdeck.com/akidon0000" target="_blank" rel="noopener">ほかの登壇</a>
-    <div class="paddles">
-      <button type="button" data-dir="-1" aria-label="前のカード"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M9 2 4 7l5 5"/></svg></button>
-      <button type="button" data-dir="1" aria-label="次のカード"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="m5 2 5 5-5 5"/></svg></button>
-    </div>
-  </div>
-</section>
-
-<section class="hero" id="tokumemo" style="--bg:#f5f5f7">
-  <div class="img" style="background-image:url(https://picsum.photos/id/24/2000/1300)"></div>
+<section class="hero" id="localllm" style="--bg:#f5f5f7">
+  <div class="img" style="background-image:url(https://picsum.photos/id/60/2000/1300)"></div>
   <div class="copy">
-    <h2>トクメモ＋</h2>
-    <h3>学生のころに作った、大学生向けのアプリ。</h3>
-    <div class="btns"><a class="pill" href="https://qiita.com/akidon0000/items/5dab4e425796d6e32f8a" target="_blank" rel="noopener">経緯を読む</a><a class="pill o" href="https://github.com/akidon0000/iosdc2025-pamphlet" target="_blank" rel="noopener">iOSDC 2025 の記事</a></div>
+    <h2>LocalLLMChat</h2>
+    <h3>端末の中だけで動く、AI とのチャット。</h3>
+    <div class="btns"><a class="pill" href="https://github.com/akidon0000/LocalLLMChat" target="_blank" rel="noopener">詳しく見る</a></div>
   </div>
 </section>
 </main>
 
+<!-- chrome:footer -->
 <footer><div class="in">
   <div class="note">写真はサンプルです。</div>
   <div class="dir">
-    <div><h4>取り組み</h4><a href="accessibility.html">アクセシビリティ</a><a href="#tokumemo">トクメモ＋</a></div>
-    <div><h4>作ったもの</h4><a href="https://github.com/akidon0000/iSimCameraTool">iSimCameraTool</a><a href="https://github.com/akidon0000/XprojGen">XprojGen</a><a href="https://github.com/akidon0000/LocalLLMChat">LocalLLMChat</a></div>
-    <div><h4>発表と記事</h4><a href="#community">コミュニティ</a><a href="https://speakerdeck.com/akidon0000">Speaker Deck</a><a href="https://qiita.com/akidon0000">Qiita</a></div>
+    <div><h4>取り組み</h4><a href="accessibility.html">アクセシビリティ</a><a href="community.html">コミュニティ活動</a><a href="tokumemo.html">トクメモ＋</a></div>
+    <div><h4>作ったもの</h4><a href="tools.html">道具づくり</a><a href="https://github.com/akidon0000/LocalLLMChat">LocalLLMChat</a></div>
+    <div><h4>発表と記事</h4><a href="talks.html">発表と記事</a><a href="https://speakerdeck.com/akidon0000">Speaker Deck</a><a href="https://qiita.com/akidon0000">Qiita</a></div>
     <div><h4>つながる</h4><a href="https://github.com/akidon0000">GitHub</a><a href="https://x.com/akidon0000">X</a><a href="https://github.com/sponsors/akidon0000">GitHub Sponsors</a></div>
   </div>
   <div class="legal">
@@ -166,21 +125,6 @@
   </div>
 </div></footer>
 <script src="common.js"></script>
-<script>
-// コミュニティのカードを、左右のボタンで 1 枚ずつ送る
-(() => {
-  const rail = document.getElementById("rail");
-  const [prev, next] = document.querySelectorAll(".paddles button");
-  const step = () => rail.querySelector(".ev").getBoundingClientRect().width + 20;
-  const update = () => {
-    prev.disabled = rail.scrollLeft <= 2;
-    next.disabled = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 2;
-  };
-  for (const b of [prev, next]) b.addEventListener("click", () => rail.scrollBy({ left: step() * Number(b.dataset.dir), behavior: "smooth" }));
-  rail.addEventListener("scroll", update, { passive: true });
-  addEventListener("resize", update);
-  update();
-})();
-</script>
+<!-- /chrome:footer -->
 </body>
 </html>

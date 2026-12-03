@@ -35,7 +35,7 @@ Git と PR の流れをまとめる。判断の理由は `Docs/adr/` にある�
 
 | 変更した所 | 流すもの |
 |---|---|
-| `Site/` | `make check`（デザインの決まりを確かめる。`wiki-design` スキル） |
+| `Site/` | ナビかフッターを直したら `make sync`。そのあと `make check`（デザインの決まりと、全ページのナビとフッターがそろっているかを確かめる。`wiki-design` スキル） |
 | `Tools/` | `make test` と `make check` |
 | `.apm/skills/` | `apm install` と `apm audit --ci`（`wiki-repo` の「スキルを足す・変える」） |
 
