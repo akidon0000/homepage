@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>10 Build &amp; Run - akidon labs</title>
+<style>
+html,body{margin:0;height:100%;background:#2b2b2e;color:#d7dae0;font-family:system-ui,"Hiragino Sans",sans-serif;overflow:hidden}
+.ide{display:grid;grid-template-rows:44px 1fr;height:100%}
+.tool{display:flex;align-items:center;gap:14px;padding:0 16px;background:#38383b;border-bottom:1px solid #1e1e20}
+.run{width:30px;height:30px;border-radius:8px;border:0;background:#4a4a4e;color:#fff;cursor:pointer;display:grid;place-items:center}
+.run:hover{background:#5a5a5f}.run svg{width:14px;height:14px;fill:currentColor}
+.status{flex:1;max-width:520px;margin:0 auto;background:#2b2b2e;border-radius:8px;height:28px;display:flex;align-items:center;padding:0 12px;font-size:13px;color:#a7a9ae;position:relative;overflow:hidden}
+.status .p{position:absolute;left:0;bottom:0;height:2px;background:#5dd8ff;width:0;transition:width .2s}
+.back{color:#8e8e93;font-size:12px;text-decoration:none}
+.body{display:grid;grid-template-columns:1fr 420px;min-height:0}
+.log{font:13px/1.7 ui-monospace,Menlo,monospace;padding:18px 22px;overflow-y:auto;white-space:pre-wrap}
+.log .ok{color:#a1e88b}.log .w{color:#f2c14e}.log .dim{color:#7f8c98}
+.sim{background:#1e1e20;display:grid;place-items:center}
+.dev{width:300px;height:620px;background:#000;border-radius:48px;padding:10px;box-shadow:0 0 0 2px #3a3a3e}
+.scr{height:100%;border-radius:38px;background:#000;overflow:hidden;position:relative}
+.boot,.appv{position:absolute;inset:0;transition:opacity .5s}
+.boot{display:grid;place-items:center;color:#555;font-size:13px}
+.appv{opacity:0;background:#f2f2f7;color:#111;overflow-y:auto}
+.appv.on{opacity:1}
+.nav{padding:52px 18px 8px;font-size:30px;font-weight:700}
+.sec{margin:12px 14px;background:#fff;border-radius:12px;overflow:hidden}
+.sec h3{margin:0;padding:12px 14px 4px;font-size:12px;color:#8e8e93;font-weight:600}
+.cell{padding:11px 14px;border-top:1px solid #eee;font-size:15px;display:flex;justify-content:space-between;gap:10px}
+.cell:first-of-type{border-top:0}.cell span:last-child{color:#8e8e93;text-align:right}
+.hint{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:14px;color:#8e8e93;text-align:center}
+@media(max-width:820px){.body{grid-template-columns:1fr}.sim{display:none}}
+</style>
+</head>
+<body>
+<div class="ide">
+  <div class="tool">
+    <a class="back" href="index.html">← 一覧</a>
+    <button class="run" id="run" aria-label="ビルドして実行"><svg viewBox="0 0 12 12"><path d="M3 1.5v9l7.5-4.5z"/></svg></button>
+    <div class="status" id="status"><span id="st">Akidon ▸ 準備完了</span><span class="p" id="prog"></span></div>
+  </div>
+  <div class="body">
+    <div class="log" id="log" aria-live="polite"><span class="dim">▶ を押すと、あきどんをビルドして起動します。</span></div>
+    <div class="sim"><div class="dev"><div class="scr"><div class="boot" id="boot">シミュレーター</div><div class="appv" id="app"></div></div></div></div>
+  </div>
+</div>
+<script src="data.js"></script>
+<script>
+const A = window.AKIDON, $ = (id) => document.getElementById(id);
+const steps = [
+  ["dim", "Resolving package graph"],
+  ["", "Fetching Tokushima University (chemistry)"],
+  ["", "Compiling TokumemoPlus.swift"],
+  ["", "Compiling Community.swift  (extension DC, Kanagawa.swift, TamaRiver.swift)"],
+  ["", "Compiling Accessibility.swift"],
+  ["w", "warning: 'perfect' is unavailable; use 'better' instead"],
+  ["", "Compiling Talks.swift  (iOSDevUK 2026, iOSDC Japan)"],
+  ["", "Compiling Staff.swift  (iOSDC Japan 2023–2025, try! Swift Tokyo 2026–2027)"],
+  ["", "Linking Akidon"],
+  ["", "Signing Akidon.app"],
+  ["ok", "Build Succeeded"],
+  ["dim", "Launching on Simulator…"],
+];
+let running = false;
+$("run").onclick = async () => {
+  if (running) return; running = true; $("log").innerHTML = ""; $("app").classList.remove("on"); $("boot").style.opacity = 1;
+  const fast = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  for (const [i, [c, t]] of steps.entries()) {
+    $("st").textContent = `Akidon ▸ ${t.replace(/\s+\(.*/, "")}`; $("prog").style.width = ((i + 1) / steps.length * 100) + "%";
+    const line = document.createElement("div"); line.className = c; line.textContent = (c === "ok" ? "✓ " : c === "w" ? "⚠ " : "  ") + t; $("log").append(line);
+    await new Promise(r => setTimeout(r, fast ? 60 : 260 + Math.random() * 260));
+  }
+  $("st").textContent = "Akidon ▸ 実行中"; $("boot").style.opacity = 0; showApp(); running = false;
+};
+function showApp() {
+  const cells = (rows) => rows.map(([a, b]) => `<div class="cell"><span>${a}</span><span>${b ?? ""}</span></div>`).join("");
+  $("app").innerHTML = `<div class="nav">${A.handle}</div>
+    <div class="sec"><h3>プロフィール</h3>${cells([["名前", A.name], ["aka", A.aka], ["仕事", A.role], ["会社", A.org]])}</div>
+    <div class="sec"><h3>スタッフ</h3>${cells(A.staff.slice().reverse().map(s => [`${s.event} ${s.year}`, s.role]))}</div>
+    <div class="sec"><h3>作ったもの</h3>${cells(A.tools.map(t => [t.name, ""]))}</div>
+    <div class="sec"><h3>つながる</h3>${cells([["GitHub", A.id], ["X", A.id]])}</div>`;
+  $("app").classList.add("on");
+}
+</script>
+</body>
+</html>

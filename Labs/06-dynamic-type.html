@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>06 文字の大きさ - akidon labs</title>
+<style>
+:root{--s:1}
+html,body{margin:0;background:#fff;color:#111;font-family:system-ui,"Hiragino Sans",sans-serif}
+.bar{position:sticky;top:0;z-index:2;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid #e5e5ea;padding:14px 24px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.bar .a{font-size:13px}.bar .A{font-size:26px;font-weight:600}
+.bar input{flex:1;min-width:180px;accent-color:#111}
+.bar .lbl{font:600 13px ui-monospace,Menlo,monospace;background:#111;color:#fff;border-radius:8px;padding:4px 10px;min-width:70px;text-align:center}
+.back{color:#8e8e93;font-size:13px;text-decoration:none}
+main{max-width:980px;margin:0 auto;padding:calc(40px*var(--s)) 24px 120px}
+h1{font-size:calc(44px*var(--s));line-height:1.1;margin:0}
+.lead{font-size:calc(17px*var(--s));line-height:1.5;color:#3a3a3c;margin-top:calc(12px*var(--s));max-width:40em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(calc(220px*var(--s)),1fr));gap:16px;margin-top:calc(32px*var(--s))}
+.card{background:#f2f2f7;border-radius:18px;padding:calc(18px*var(--s))}
+.card .k{font-size:calc(12px*var(--s));color:#6e6e73;font-weight:600}
+.card h2{font-size:calc(20px*var(--s));line-height:1.2;margin:6px 0 0}
+.card p{font-size:calc(15px*var(--s));line-height:1.45;margin:6px 0 0;color:#3a3a3c}
+.row{display:flex;gap:12px;align-items:center;margin-top:calc(28px*var(--s));flex-wrap:wrap}
+.row.stack{flex-direction:column;align-items:stretch}
+.btn{font-size:calc(17px*var(--s));background:#111;color:#fff;border-radius:99px;padding:calc(10px*var(--s)) calc(20px*var(--s));text-decoration:none;text-align:center}
+.btn.o{background:none;color:#111;border:2px solid #111}
+.note{margin-top:40px;font-size:13px;color:#8e8e93;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="bar">
+  <a class="back" href="index.html">← 一覧</a>
+  <span class="a" aria-hidden="true">あ</span>
+  <input type="range" id="size" min="0" max="11" value="3" aria-label="文字の大きさ">
+  <span class="A" aria-hidden="true">あ</span>
+  <span class="lbl" id="lbl" aria-live="polite">Large</span>
+</div>
+<main>
+  <h1 id="name"></h1>
+  <p class="lead">文字を大きくしても、読めて、押せるように。iPhone の「文字サイズ」の 12 段階で、このページの文字を変えられます。大きくするほど、カードは 1 列に、ボタンは縦に並びます。</p>
+  <div class="grid" id="grid"></div>
+  <div class="row" id="row"><a class="btn" href="../Site/accessibility.html">アクセシビリティ</a><a class="btn o" href="https://github.com/akidon0000">GitHub</a></div>
+  <p class="note">段階の名前と倍率は、iOS の本文の文字（17pt）が各段階で何 pt になるかを元にした目安です。</p>
+</main>
+<script src="data.js"></script>
+<script>
+const A = window.AKIDON;
+document.getElementById("name").textContent = `${A.handle} は、${A.org} で iOS アプリを作っています。`;
+document.getElementById("grid").innerHTML = [
+  ...A.tools.map(t => ({ k: "作ったもの", h: t.name, p: t.text })),
+  ...A.staff.slice(-2).map(s => ({ k: `${s.year} 年`, h: s.event, p: s.role })),
+].map(c => `<div class="card"><div class="k">${c.k}</div><h2>${c.h}</h2><p>${c.p}</p></div>`).join("");
+// 本文 17pt が各段階で何 pt になるか（目安）
+const steps = [["xSmall",14],["Small",15],["Medium",16],["Large",17],["xLarge",19],["xxLarge",21],["xxxLarge",23],["AX1",28],["AX2",33],["AX3",40],["AX4",47],["AX5",53]];
+const input = document.getElementById("size"), lbl = document.getElementById("lbl"), row = document.getElementById("row");
+function apply() {
+  const [name, pt] = steps[input.value]; const s = pt / 17;
+  document.documentElement.style.setProperty("--s", s);
+  lbl.textContent = name; input.setAttribute("aria-valuetext", `${name}、本文 ${pt} ポイント`);
+  row.classList.toggle("stack", input.value >= 7);
+}
+input.addEventListener("input", apply); apply();
+</script>
+</body>
+</html>

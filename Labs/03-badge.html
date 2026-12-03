@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>03 スタッフ証 - akidon labs</title>
+<style>
+html,body{margin:0;height:100%;background:#eceae4;font-family:system-ui,"Hiragino Sans",sans-serif;overflow:hidden;touch-action:none}
+canvas{display:block}
+.note{position:fixed;left:28px;bottom:24px;color:#6b665c;font-size:14px;line-height:1.6}
+.note b{color:#2b2925}
+.back{position:fixed;left:28px;top:20px;color:#6b665c;font-size:13px;text-decoration:none}
+</style>
+</head>
+<body>
+<a class="back" href="index.html">← 一覧</a>
+<canvas id="c" aria-label="ストラップで吊るしたスタッフ証。ドラッグで揺らし、ダブルクリックで裏返す" role="img"></canvas>
+<p class="note"><b>引っぱって揺らす。</b>ダブルクリックで裏返すと、これまでのスタッフ歴。</p>
+<script src="data.js"></script>
+<script>
+const A = window.AKIDON;
+const cv = document.getElementById("c"), ctx = cv.getContext("2d");
+let W, H, dpr = Math.min(devicePixelRatio, 2);
+function size() { W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + "px"; cv.style.height = H + "px"; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+size(); addEventListener("resize", size);
+
+// ストラップは点をつないだひも（ベルレ積分）。最後の点にカードの上端が付く。
+const N = 14, SEG = 18;
+const pts = Array.from({ length: N }, (_, i) => ({ x: W / 2, y: 0 + i * SEG, px: W / 2 - (i ? 3 : 0), py: i * SEG }));
+const card = { w: 260, h: 380, angle: 0, av: 0, flip: 0, back: false };
+let drag = null;
+
+function step() {
+  const g = 0.6;
+  for (let i = 1; i < N; i++) {
+    const p = pts[i]; const vx = (p.x - p.px) * 0.99, vy = (p.y - p.py) * 0.99;
+    p.px = p.x; p.py = p.y; p.x += vx; p.y += vy + g;
+  }
+  if (drag) { const p = pts[N - 1]; p.x = drag.x; p.y = drag.y; }
+  for (let k = 0; k < 12; k++) {
+    pts[0].x = W / 2; pts[0].y = -4;
+    for (let i = 1; i < N; i++) {
+      const a = pts[i - 1], b = pts[i]; const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 1, diff = (d - SEG) / d;
+      if (i > 1) { a.x += dx * diff * 0.5; a.y += dy * diff * 0.5; b.x -= dx * diff * 0.5; b.y -= dy * diff * 0.5; }
+      else { b.x -= dx * diff; b.y -= dy * diff; }
+    }
+  }
+  // カードはひもの最後の 2 点の向きに少し遅れてついていく
+  const a = pts[N - 2], b = pts[N - 1];
+  const target = Math.atan2(b.x - a.x, b.y - a.y) * -1;
+  card.av += (target - card.angle) * 0.08; card.av *= 0.86; card.angle += card.av;
+  card.flip += ((card.back ? 1 : 0) - card.flip) * 0.12;
+}
+
+function rr(x, y, w, h, r) { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); }
+function front(w, h) {
+  rr(-w / 2, 0, w, h, 18); ctx.fillStyle = "#fbfaf7"; ctx.fill();
+  ctx.fillStyle = "#1f1d1a"; rr(-w / 2, 0, w, 86, [18, 18, 0, 0]); ctx.fill();
+  ctx.fillStyle = "#f2c14e"; ctx.font = "700 13px system-ui"; ctx.textAlign = "left";
+  ctx.fillText("STAFF", -w / 2 + 22, 40);
+  ctx.fillStyle = "#fff"; ctx.font = "700 20px system-ui"; ctx.fillText("try! Swift Tokyo 2027", -w / 2 + 22, 66);
+  // 顔の代わりの丸
+  ctx.fillStyle = "#e7e3da"; ctx.beginPath(); ctx.arc(0, 160, 52, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = "#1f1d1a"; ctx.font = "700 40px system-ui"; ctx.textAlign = "center"; ctx.fillText("あ", 0, 175);
+  ctx.font = "700 26px system-ui"; ctx.fillText(A.handle, 0, 255);
+  ctx.fillStyle = "#6b665c"; ctx.font = "15px system-ui"; ctx.fillText(A.name, 0, 282);
+  ctx.fillStyle = "#1f1d1a"; rr(-70, 306, 140, 34, 17); ctx.fill();
+  ctx.fillStyle = "#f2c14e"; ctx.font = "700 15px system-ui"; ctx.fillText("オーガナイザー", 0, 328);
+}
+function backSide(w, h) {
+  rr(-w / 2, 0, w, h, 18); ctx.fillStyle = "#1f1d1a"; ctx.fill();
+  ctx.textAlign = "left"; ctx.fillStyle = "#f2c14e"; ctx.font = "700 13px system-ui"; ctx.fillText("STAFF HISTORY", -w / 2 + 22, 44);
+  A.staff.slice().reverse().forEach((s, i) => {
+    const y = 92 + i * 54;
+    ctx.fillStyle = "#8a857b"; ctx.font = "13px system-ui"; ctx.fillText(String(s.year), -w / 2 + 22, y);
+    ctx.fillStyle = "#fff"; ctx.font = "700 17px system-ui"; ctx.fillText(s.event, -w / 2 + 70, y);
+    ctx.fillStyle = "#c9c4b8"; ctx.font = "14px system-ui"; ctx.fillText(s.role, -w / 2 + 70, y + 20);
+  });
+  ctx.fillStyle = "#8a857b"; ctx.font = "12px system-ui"; ctx.fillText(A.id, -w / 2 + 22, h - 22);
+}
+
+function draw() {
+  ctx.clearRect(0, 0, W, H);
+  // ひも
+  ctx.lineCap = "round"; ctx.lineJoin = "round";
+  ctx.strokeStyle = "#1f1d1a"; ctx.lineWidth = 14; ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)); ctx.stroke();
+  ctx.strokeStyle = "#f2c14e"; ctx.lineWidth = 2; ctx.setLineDash([6, 8]); ctx.stroke(); ctx.setLineDash([]);
+  const end = pts[N - 1];
+  ctx.save(); ctx.translate(end.x, end.y); ctx.rotate(card.angle);
+  ctx.fillStyle = "#9a958a"; rr(-14, -6, 28, 22, 6); ctx.fill(); // 金具
+  ctx.translate(0, 14);
+  const sx = Math.cos(card.flip * Math.PI); ctx.scale(Math.max(Math.abs(sx), 0.02), 1);
+  ctx.shadowColor = "rgba(0,0,0,.18)"; ctx.shadowBlur = 30; ctx.shadowOffsetY = 18;
+  (sx > 0 ? front : backSide)(card.w, card.h);
+  ctx.restore();
+}
+
+function pos(e) { const t = e.touches ? e.touches[0] : e; return { x: t.clientX, y: t.clientY }; }
+function onCard(p) { const e = pts[N - 1]; return Math.abs(p.x - e.x) < card.w / 2 + 20 && p.y > e.y - 20 && p.y < e.y + card.h + 20; }
+cv.addEventListener("pointerdown", (e) => { const p = pos(e); if (onCard(p)) { drag = p; cv.setPointerCapture(e.pointerId); } });
+cv.addEventListener("pointermove", (e) => { if (drag) drag = pos(e); });
+cv.addEventListener("pointerup", () => { drag = null; });
+cv.addEventListener("dblclick", () => { card.back = !card.back; });
+addEventListener("keydown", (e) => { if (e.key === " " || e.key === "Enter") card.back = !card.back; });
+// 最初にひと揺れ
+pts[N - 1].px -= 40;
+(function loop() { step(); draw(); requestAnimationFrame(loop); })();
+</script>
+</body>
+</html>

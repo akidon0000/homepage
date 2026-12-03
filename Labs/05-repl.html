@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>05 swift repl - akidon labs</title>
+<style>
+html,body{margin:0;height:100%;background:#1e1f22;color:#d7dae0;font:15px/1.6 ui-monospace,Menlo,monospace}
+.term{max-width:880px;margin:0 auto;padding:40px 24px 120px;white-space:pre-wrap;word-break:break-word}
+.k{color:#fc5fa3}.t{color:#5dd8ff}.s{color:#fc6a5d}.n{color:#d0bf69}.c{color:#7f8c98}.p{color:#a1e88b}.dim{color:#7f8c98}
+.line{display:flex;gap:8px}.prompt{color:#a1e88b;flex:none}
+input{flex:1;background:transparent;border:0;outline:0;color:#d7dae0;font:inherit;caret-color:#a1e88b}
+.chips{position:fixed;left:0;right:0;bottom:0;background:#1e1f22ee;border-top:1px solid #2c2e33;padding:12px 24px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chips button{font:13px ui-monospace,Menlo,monospace;background:#2c2e33;color:#d7dae0;border:1px solid #3a3d44;border-radius:8px;padding:6px 10px;cursor:pointer}
+.chips button:hover{border-color:#5dd8ff}
+.back{position:fixed;right:20px;top:14px;color:#7f8c98;font-size:12px;text-decoration:none}
+</style>
+</head>
+<body>
+<a class="back" href="index.html">← 一覧</a>
+<div class="term" id="term" aria-live="polite"></div>
+<div class="chips" id="chips" aria-label="試せる入力"></div>
+<script src="data.js"></script>
+<script>
+const A = window.AKIDON, term = document.getElementById("term");
+const esc = (s) => String(s).replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]);
+const str = (s) => `<span class="s">"${esc(s)}"</span>`;
+let r = 0;
+const out = (type, body) => `<span class="dim">$R${r++}: </span><span class="t">${type}</span> = ${body}`;
+const cmds = {
+  "akidon": () => out("Engineer", `{\n  name = ${str(A.name)}\n  aka = ${str(A.aka)}\n  handle = ${str(A.handle)}\n  role = ${str(A.role)}\n  company = ${str(A.org)}\n}`),
+  "akidon.talks": () => out(`[Talk]`, `[\n${A.talks.map(t => `  Talk(year: <span class="n">${t.year}</span>, title: ${str(t.title)}, at: ${str(t.where)})`).join(",\n")}\n]`),
+  "akidon.staff": () => out(`[Staff]`, `[\n${A.staff.map(s => `  .${s.role === "オーガナイザー" ? "organizer" : s.role === "コアスタッフ" ? "core" : "dayOf"}(${str(s.event)}, <span class="n">${s.year}</span>)`).join(",\n")}\n]`),
+  "akidon.tools": () => out(`[Tool]`, `[\n${A.tools.map(t => `  ${str(t.name)}: ${str(t.text)}`).join(",\n")}\n]`),
+  "akidon.community": () => out(`Set&lt;String&gt;`, `[${A.community.map(str).join(", ")}]`),
+  "akidon.timeline.count": () => out("Int", `<span class="n">${A.timeline.length}</span>`),
+  "akidon.isAccessible": () => out("Bool", `<span class="k">true</span> <span class="c">// 目指しているところ</span>`),
+  "akidon.contact()": () => { setTimeout(() => window.open(A.links.x, "_blank", "noopener"), 400); return out("URL", str(A.links.x)); },
+  "help": () => `<span class="c">// 使えるもの: ${Object.keys(cmds).filter(k => k !== "help" && k !== ":quit").join("  ")}\n// Tab で補完、↑↓ で履歴、:quit で終わる</span>`,
+  ":quit": () => { setTimeout(() => location.href = "index.html", 500); return `<span class="c">// また来てください</span>`; },
+};
+let hist = [], hi = 0, n = 1;
+function promptLine() {
+  const line = document.createElement("div"); line.className = "line";
+  line.innerHTML = `<span class="prompt">  ${n}&gt;</span><input aria-label="Swift の式を入力" autocomplete="off" spellcheck="false">`;
+  term.append(line); const inp = line.querySelector("input"); inp.focus();
+  inp.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") run(inp);
+    if (e.key === "Tab") { e.preventDefault(); const m = Object.keys(cmds).filter(k => k.startsWith(inp.value)); if (m.length === 1) inp.value = m[0]; else if (m.length) print(`<span class="c">${m.join("  ")}</span>`); }
+    if (e.key === "ArrowUp") { hi = Math.max(0, hi - 1); inp.value = hist[hi] || ""; e.preventDefault(); }
+    if (e.key === "ArrowDown") { hi = Math.min(hist.length, hi + 1); inp.value = hist[hi] || ""; e.preventDefault(); }
+  });
+}
+function print(html) { const d = document.createElement("div"); d.innerHTML = html; term.append(d); scrollTo(0, document.body.scrollHeight); }
+function run(inp) {
+  const v = inp.value.trim(); inp.disabled = true; inp.replaceWith(Object.assign(document.createElement("span"), { textContent: v }));
+  if (v) { hist.push(v); hi = hist.length; }
+  const f = cmds[v];
+  if (v) print(f ? f() : `<span class="s">error: cannot find '${esc(v)}' in scope</span>\n<span class="c">// help で一覧を出せます</span>`);
+  n++; promptLine();
+}
+function type(v) { const inp = term.querySelector("input:not([disabled])"); inp.value = v; run(inp); }
+print(`<span class="c">Welcome to akidon's Swift REPL.\nType help for assistance.</span>\n`);
+promptLine();
+["akidon", "akidon.talks", "akidon.staff", "akidon.tools", "akidon.isAccessible", "akidon.contact()", "help"].forEach(c => {
+  const b = document.createElement("button"); b.textContent = c; b.onclick = () => type(c); document.getElementById("chips").append(b);
+});
+document.addEventListener("click", (e) => { if (e.target === document.body || e.target === term) term.querySelector("input:not([disabled])")?.focus(); });
+</script>
+</body>
+</html>

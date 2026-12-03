@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>04 あきどん線 - akidon labs</title>
+<style>
+html,body{margin:0;background:#f4f1ea;color:#1d1b18;font-family:system-ui,"Hiragino Sans",sans-serif}
+.scene{height:600vh}
+.stage{position:sticky;top:0;height:100vh;overflow:hidden}
+.sky{position:absolute;inset:0;background:linear-gradient(#f4f1ea 0%,#efe8da 70%)}
+.title{position:absolute;left:32px;top:28px}
+.title h1{margin:0;font-size:30px}.title p{margin:6px 0 0;color:#776f62;font-size:14px}
+.back{position:absolute;right:28px;top:30px;color:#776f62;font-size:13px;text-decoration:none}
+.world{position:absolute;left:0;bottom:120px;height:420px;will-change:transform}
+.rail{position:absolute;left:0;bottom:0;height:10px;background:repeating-linear-gradient(90deg,#3a352e 0 26px,transparent 26px 40px),#8b8172;background-size:40px 4px,auto;background-repeat:repeat-x;background-position:0 6px,0 0}
+.station{position:absolute;bottom:10px;width:300px}
+.platform{height:22px;background:#cfc6b4;border-top:4px solid #f2c14e}
+.sign{position:absolute;bottom:170px;left:20px;width:260px;background:#fff;border-radius:6px;box-shadow:0 2px 0 #d8d0c0;overflow:hidden}
+.sign .bar{height:10px;background:var(--c)}
+.sign .yr{font-size:13px;color:#776f62;padding:12px 16px 0}
+.sign .nm{font-size:24px;font-weight:700;padding:2px 16px 0}
+.sign .tx{font-size:14px;line-height:1.55;color:#4a443b;padding:8px 16px 16px}
+.pole{position:absolute;bottom:22px;left:144px;width:6px;height:148px;background:#8b8172}
+.train{position:fixed;left:50%;bottom:130px;transform:translateX(-50%);width:300px;height:96px;z-index:3}
+.train .car{position:absolute;inset:0;background:#fbfaf7;border-radius:30px 18px 10px 10px;border:3px solid #1d1b18}
+.train .line{position:absolute;left:0;right:0;top:56px;height:10px;background:#f2c14e}
+.train .win{position:absolute;top:16px;height:30px;width:44px;background:#9fb7c9;border-radius:6px;border:2px solid #1d1b18}
+.train .wheel{position:absolute;bottom:-14px;width:28px;height:28px;border-radius:50%;background:#1d1b18}
+.train .dest{position:absolute;left:14px;top:-34px;font-size:12px;background:#1d1b18;color:#f2c14e;padding:4px 10px;border-radius:4px;white-space:nowrap}
+.now{position:absolute;right:32px;bottom:40px;font-size:13px;color:#776f62}
+@media(prefers-reduced-motion:reduce){.world{transition:none}}
+</style>
+</head>
+<body>
+<div class="scene" id="scene">
+  <div class="stage">
+    <div class="sky"></div>
+    <div class="title"><h1>あきどん線</h1><p>スクロールすると、電車が次の駅へ進みます。</p></div>
+    <a class="back" href="index.html">← 一覧</a>
+    <div class="world" id="world"><div class="rail" id="rail"></div></div>
+    <div class="train" aria-hidden="true"><div class="car"></div><div class="line"></div>
+      <div class="win" style="left:30px"></div><div class="win" style="left:92px"></div><div class="win" style="left:154px"></div><div class="win" style="left:216px"></div>
+      <div class="wheel" style="left:40px"></div><div class="wheel" style="left:90px"></div><div class="wheel" style="left:190px"></div><div class="wheel" style="left:240px"></div>
+      <div class="dest" id="dest">次は 学生のころ</div></div>
+    <div class="now" id="now"></div>
+  </div>
+</div>
+<script src="data.js"></script>
+<script>
+const T = window.AKIDON.timeline, world = document.getElementById("world"), rail = document.getElementById("rail");
+const GAP = 520, colors = ["#7fb069", "#5b8def", "#e4572e", "#f2c14e", "#9b5de5", "#1d1b18"];
+const width = GAP * (T.length - 1) + innerWidth;
+world.style.width = rail.style.width = width + "px";
+T.forEach((t, i) => {
+  const s = document.createElement("div"); s.className = "station"; s.style.left = (innerWidth / 2 - 150 + GAP * i) + "px";
+  s.innerHTML = `<div class="pole"></div><div class="sign" style="--c:${colors[i % colors.length]}"><div class="bar"></div><div class="yr">${t.year}</div><div class="nm">${t.title}</div><div class="tx">${t.text}</div></div><div class="platform"></div>`;
+  world.append(s);
+});
+const dest = document.getElementById("dest"), now = document.getElementById("now");
+function update() {
+  const max = document.getElementById("scene").offsetHeight - innerHeight;
+  const p = Math.min(1, Math.max(0, scrollY / max));
+  const x = p * GAP * (T.length - 1);
+  world.style.transform = `translateX(${-x}px)`;
+  const i = Math.round(p * (T.length - 1)), next = Math.min(T.length - 1, Math.ceil(p * (T.length - 1) + 0.001));
+  const at = Math.abs(p * (T.length - 1) - i) < 0.08;
+  dest.textContent = at ? `${T[i].title} に着きました` : `次は ${T[next].title}`;
+  now.textContent = `${i + 1} / ${T.length} 駅`;
+}
+addEventListener("scroll", update, { passive: true }); update();
+</script>
+</body>
+</html>

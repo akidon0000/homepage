@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>09 粒の名札 - akidon labs</title>
+<style>
+html,body{margin:0;height:100%;background:#0b0b0f;color:#e6e6ea;font-family:system-ui,"Hiragino Sans",sans-serif;overflow:hidden}
+canvas{display:block}
+.words{position:fixed;left:50%;bottom:32px;transform:translateX(-50%);display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.words button{font:inherit;font-size:14px;color:#e6e6ea;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:99px;padding:8px 14px;cursor:pointer}
+.words button[aria-pressed="true"]{background:#e6e6ea;color:#0b0b0f}
+.cap{position:fixed;left:28px;top:24px}.cap h1{margin:0;font-size:24px}.cap p{margin:6px 0 0;font-size:13px;color:#8a8a94}
+.back{position:fixed;right:24px;top:24px;color:#8a8a94;font-size:13px;text-decoration:none}
+</style>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.170.0/build/three.module.js"}}</script>
+</head>
+<body>
+<div class="cap"><h1>粒の名札</h1><p>マウスを近づけると粒が逃げます。下の言葉を押すと形が変わります。</p></div>
+<a class="back" href="index.html">← 一覧</a>
+<div class="words" id="words"></div>
+<script type="module">
+import * as THREE from "three";
+const WORDS = ["あきどん", "Swift", "a11y", "iOSDC", "try! Swift", "Sansan"];
+const COUNT = 6000;
+const renderer = new THREE.WebGLRenderer({ antialias: true }); renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setSize(innerWidth, innerHeight);
+document.body.prepend(renderer.domElement);
+const scene = new THREE.Scene(); const camera = new THREE.PerspectiveCamera(45, innerWidth / innerHeight, 1, 2000); camera.position.z = 600;
+
+// 文字をキャンバスに描き、塗られた画素から粒の行き先を取る
+function targets(word) {
+  const c = document.createElement("canvas"), w = 900, h = 260; c.width = w; c.height = h; const g = c.getContext("2d");
+  g.fillStyle = "#fff"; g.textAlign = "center"; g.textBaseline = "middle";
+  let size = 200; g.font = `800 ${size}px system-ui, "Hiragino Sans", sans-serif`;
+  while (g.measureText(word).width > w * 0.92) { size -= 10; g.font = `800 ${size}px system-ui, "Hiragino Sans", sans-serif`; }
+  g.fillText(word, w / 2, h / 2);
+  const d = g.getImageData(0, 0, w, h).data, pts = [];
+  for (let y = 0; y < h; y += 3) for (let x = 0; x < w; x += 3) if (d[(y * w + x) * 4 + 3] > 128) pts.push([x - w / 2, h / 2 - y]);
+  const out = new Float32Array(COUNT * 3);
+  for (let i = 0; i < COUNT; i++) { const p = pts[Math.floor(Math.random() * pts.length)]; out[i * 3] = p[0] * 0.8; out[i * 3 + 1] = p[1] * 0.8; out[i * 3 + 2] = (Math.random() - 0.5) * 30; }
+  return out;
+}
+const pos = new Float32Array(COUNT * 3), vel = new Float32Array(COUNT * 3), col = new Float32Array(COUNT * 3);
+for (let i = 0; i < COUNT * 3; i++) pos[i] = (Math.random() - 0.5) * 1600;
+const palette = [new THREE.Color(0xf2c14e), new THREE.Color(0x5dd8ff), new THREE.Color(0xfc5fa3), new THREE.Color(0xe6e6ea)];
+for (let i = 0; i < COUNT; i++) { const c = palette[i % 4]; col.set([c.r, c.g, c.b], i * 3); }
+const geo = new THREE.BufferGeometry(); geo.setAttribute("position", new THREE.BufferAttribute(pos, 3)); geo.setAttribute("color", new THREE.BufferAttribute(col, 3));
+scene.add(new THREE.Points(geo, new THREE.PointsMaterial({ size: 2.6, vertexColors: true, transparent: true, opacity: 0.95 })));
+
+let goal = targets(WORDS[0]);
+const words = document.getElementById("words");
+WORDS.forEach((w, i) => { const b = document.createElement("button"); b.textContent = w; b.setAttribute("aria-pressed", i === 0); b.onclick = () => { goal = targets(w); [...words.children].forEach((x, j) => x.setAttribute("aria-pressed", i === j)); }; words.append(b); });
+
+const mouse = new THREE.Vector2(9999, 9999);
+addEventListener("pointermove", (e) => { const v = new THREE.Vector3(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1, 0.5).unproject(camera).sub(camera.position).normalize(); const t = -camera.position.z / v.z; mouse.set(camera.position.x + v.x * t, camera.position.y + v.y * t); });
+addEventListener("pointerleave", () => mouse.set(9999, 9999));
+addEventListener("resize", () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+renderer.setAnimationLoop((t) => {
+  for (let i = 0; i < COUNT; i++) {
+    const k = i * 3; let ax = (goal[k] - pos[k]) * 0.012, ay = (goal[k + 1] - pos[k + 1]) * 0.012, az = (goal[k + 2] - pos[k + 2]) * 0.012;
+    const dx = pos[k] - mouse.x, dy = pos[k + 1] - mouse.y, d2 = dx * dx + dy * dy;
+    if (d2 < 6400) { const f = (6400 - d2) / 6400 * 4; ax += dx / Math.sqrt(d2 + 1) * f; ay += dy / Math.sqrt(d2 + 1) * f; }
+    vel[k] = (vel[k] + ax) * 0.86; vel[k + 1] = (vel[k + 1] + ay) * 0.86; vel[k + 2] = (vel[k + 2] + az) * 0.86;
+    pos[k] += vel[k]; pos[k + 1] += vel[k + 1]; pos[k + 2] += vel[k + 2];
+  }
+  geo.attributes.position.needsUpdate = true;
+  if (!still) { scene.rotation.y = Math.sin(t / 3000) * 0.18; scene.rotation.x = Math.cos(t / 4000) * 0.06; }
+  renderer.render(scene, camera);
+});
+</script>
+</body>
+</html>
