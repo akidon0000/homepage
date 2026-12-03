@@ -16,7 +16,7 @@ description: homepage のリポジトリの構成、フォルダの名前の付�
 
 | 領域 | 場所 | 内容 |
 |------|------|------|
-| サイト | `Site/` | 公開するページ（`index.html`）。デザインの決まりは `wiki-design` |
+| サイト | `Site/` | 公開するページ（`index.html`、`accessibility.html`）と、共通の `common.css`、`common.js`。デザインの決まりは `wiki-design` |
 | 道具 | `Tools/` | デザインの決まりの検査（`check_design.py`）と、そのテスト |
 | CI | `.github/workflows/` | PR と `main` への push で `make test` と `make check` を流す |
 | 意思決定 | `Docs/adr/` | 長く残る判断と理由 |

@@ -34,8 +34,13 @@ class CheckDesignTest(unittest.TestCase):
     def test_base_passes(self):
         self.assertEqual(run(BASE), [])
 
+    def test_css_file_is_checked(self):
+        msgs = [m for _, _, m in cd.check_css("common.css", ".a{color:#ff5b2e}.b{-webkit-background-clip:text}")]
+        self.assertTrue(any("パレットにない色" in m for m in msgs), msgs)
+        self.assertTrue(any("グラデーション文字" in m for m in msgs), msgs)
+
     def test_site_passes(self):
-        files = sorted((ROOT / "Site").rglob("*.html"))
+        files = sorted([*(ROOT / "Site").rglob("*.html"), *(ROOT / "Site").rglob("*.css")])
         self.assertTrue(files)
         for f in files:
             self.assertEqual(cd.check_file(f), [], f)

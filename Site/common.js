@@ -1,0 +1,92 @@
+// ナビの検索とコーヒーのドロップダウン。apple.com の検索とバッグの開き方に倣う（wiki-design スキル）。
+(() => {
+  // 検索の対象。ページや作品を足したら、ここにも足す。
+  const ITEMS = [
+    { title: "アクセシビリティ", kind: "取り組み", url: "accessibility.html", words: "a11y voiceover dynamic type iosdevuk" },
+    { title: "AXSimulator", kind: "道具", url: "accessibility.html#axsimulator", words: "ax-simulator voiceover シミュレーター" },
+    { title: "iOSDevUK Accessibility Challenge", kind: "取り組み", url: "accessibility.html#iosdevuk", words: "mythconf コンペ" },
+    { title: "トクメモ＋", kind: "取り組み", url: "index.html#tokumemo", words: "tokumemo 徳島大学 大学" },
+    { title: "iSimCameraTool", kind: "作ったもの", url: "https://github.com/akidon0000/iSimCameraTool", words: "カメラ simulator homebrew" },
+    { title: "XprojGen", kind: "作ったもの", url: "https://github.com/akidon0000/XprojGen", words: "xcode プロジェクト mint" },
+    { title: "LocalLLMChat", kind: "作ったもの", url: "https://github.com/akidon0000/LocalLLMChat", words: "llm mlx チャット" },
+    { title: "アクセシビリティ実装ガイド", kind: "記事", url: "https://github.com/akidon0000/iosdc2026-pamphlet", words: "iosdc 2026 パンフレット" },
+    { title: "トクメモ＋を作って、手放した話", kind: "記事", url: "https://github.com/akidon0000/iosdc2025-pamphlet", words: "iosdc 2025 パンフレット" },
+    { title: "Speaker Deck", kind: "発表", url: "https://speakerdeck.com/akidon0000", words: "スライド 登壇" },
+    { title: "Qiita", kind: "記事", url: "https://qiita.com/akidon0000", words: "記事" },
+    { title: "GitHub", kind: "つながる", url: "https://github.com/akidon0000", words: "コード" },
+  ];
+  const QUICK = ["アクセシビリティ", "iSimCameraTool", "Speaker Deck", "GitHub"];
+
+  const nav = document.querySelector(".gn");
+  const curtain = document.querySelector(".curtain");
+  const buttons = [...document.querySelectorAll(".gn [aria-controls]")];
+  const input = document.getElementById("q");
+  const results = document.getElementById("search-results");
+  const label = document.getElementById("search-label");
+  let current = null;
+
+  const external = (url) => /^https?:/.test(url);
+  const render = (list) => {
+    results.innerHTML = "";
+    for (const it of list) {
+      const li = document.createElement("li");
+      const a = document.createElement("a");
+      a.href = it.url;
+      if (external(it.url)) { a.target = "_blank"; a.rel = "noopener"; }
+      a.textContent = it.title + " ";
+      const small = document.createElement("small");
+      small.textContent = it.kind;
+      a.append(small);
+      li.append(a);
+      results.append(li);
+    }
+  };
+  const search = () => {
+    const q = input.value.trim().toLowerCase();
+    if (!q) {
+      label.textContent = "クイックリンク";
+      render(QUICK.map((t) => ITEMS.find((it) => it.title === t)));
+      return;
+    }
+    const hits = ITEMS.filter((it) => (it.title + " " + it.kind + " " + it.words).toLowerCase().includes(q)).slice(0, 8);
+    label.textContent = hits.length ? "見つかったもの" : "見つかりませんでした";
+    render(hits);
+  };
+
+  const close = () => {
+    if (!current) return;
+    const btn = buttons.find((b) => b.getAttribute("aria-controls") === current.id);
+    current.classList.remove("open");
+    current.setAttribute("aria-hidden", "true");
+    btn.setAttribute("aria-expanded", "false");
+    nav.classList.remove("open");
+    curtain.classList.remove("open");
+    current = null;
+    btn.focus();
+  };
+  const open = (panel, btn) => {
+    if (current) close();
+    current = panel;
+    panel.classList.add("open");
+    panel.setAttribute("aria-hidden", "false");
+    btn.setAttribute("aria-expanded", "true");
+    nav.classList.add("open");
+    curtain.classList.add("open");
+    const first = panel.querySelector("input, a, button");
+    if (first) setTimeout(() => first.focus(), 50);
+  };
+
+  for (const btn of buttons) {
+    const panel = document.getElementById(btn.getAttribute("aria-controls"));
+    btn.addEventListener("click", () => (current === panel ? close() : open(panel, btn)));
+  }
+  curtain.addEventListener("click", close);
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
+  input.addEventListener("input", search);
+  input.addEventListener("keydown", (e) => {
+    if (e.key !== "Enter") return;
+    const first = results.querySelector("a");
+    if (first) first.click();
+  });
+  search();
+})();

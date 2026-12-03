@@ -79,7 +79,8 @@ def css_segments(src: str) -> List[Tuple[int, str]]:
 
 def check_css(path: str, src: str) -> List[Violation]:
     out: List[Violation] = []
-    for start, css in css_segments(src):
+    segments = [(0, src)] if path.endswith(".css") else css_segments(src)
+    for start, css in segments:
         for m in re.finditer(r"#[0-9a-fA-F]{3,8}\b", css):
             if m.group(0).lower() not in PALETTE:
                 out.append((path, line_of(src, start + m.start()), f"パレットにない色 {m.group(0)}"))
@@ -192,12 +193,14 @@ def check_text(path: str, src: str) -> List[Violation]:
 
 def check_file(path: Path) -> List[Violation]:
     src = path.read_text(encoding="utf-8")
+    if path.suffix == ".css":
+        return check_css(str(path), src)
     return check_css(str(path), src) + check_text(str(path), src)
 
 
 def main(argv: List[str]) -> int:
     root = Path(argv[1] if len(argv) > 1 else "Site")
-    files = sorted(root.rglob("*.html")) if root.is_dir() else [root]
+    files = sorted([*root.rglob("*.html"), *root.rglob("*.css")]) if root.is_dir() else [root]
     if not files:
         print(f"{root} に HTML がない", file=sys.stderr)
         return 1

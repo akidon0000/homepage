@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>アクセシビリティ - あきどん (@akidon0000)</title>
+<link rel="stylesheet" href="common.css">
+<style>
+/* ページの中のナビ（apple.com の下層ページのローカルナビに倣う） */
+.ln{position:sticky;top:44px;z-index:20;height:52px;background:rgba(22,22,23,.8);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(255,255,255,.12)}
+.ln .w{height:100%;display:flex;align-items:center;justify-content:space-between}
+.ln h1{font-size:21px;line-height:1.14;font-weight:600;color:#fff;letter-spacing:.01em}
+.ln .pill{font-size:12px;padding:4px 11px}
+.w{max-width:980px;margin:0 auto;padding:0 22px}
+.narrow{max-width:692px;margin:0 auto;padding:0 22px}
+
+/* 冒頭の写真 */
+.top{position:relative;height:720px;background:#000;color:#fff;overflow:hidden;--bg:#000}
+.top .img{position:absolute;inset:0;background-size:cover;background-position:center;filter:brightness(.7)}
+.top .img:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--bg) 0%,transparent 55%)}
+.top .copy{position:absolute;left:0;right:0;bottom:72px;text-align:center}
+.top h2{font-size:64px;line-height:1.06;font-weight:600;letter-spacing:-.01em}
+
+.intro{padding:100px 0 0}
+.intro p{font-size:28px;line-height:1.43;font-weight:600}
+.intro p span{color:#86868b}
+
+section.sec{padding:100px 0 0}
+.eyebrow{font-size:21px;font-weight:600;color:#86868b}
+.sec h2{font-size:48px;line-height:1.08;font-weight:600;margin-top:6px}
+.sec .body{font-size:21px;line-height:1.52;color:#1d1d1f;margin-top:22px;max-width:692px}
+.links{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:22px;font-size:17px}
+.links a{color:#06c}.links a:hover{text-decoration:underline}
+
+/* ハイライトとほかの取り組みのカード */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:32px}
+.cards.four{grid-template-columns:repeat(4,1fr)}
+.card{background:#f5f5f7;border-radius:28px;padding:34px 30px 38px;min-height:220px;display:flex;flex-direction:column}
+.card h3{font-size:24px;line-height:1.25;font-weight:600}
+.card p{font-size:17px;line-height:1.47;margin-top:10px}
+.card a{margin-top:auto;padding-top:18px;font-size:17px;color:#06c}.card a:hover{text-decoration:underline}
+
+/* 写真のタイル */
+.photos{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}
+.photo{position:relative;height:560px;border-radius:28px;overflow:hidden;color:#fff;background:#000;--bg:#000}
+.photo .img{position:absolute;inset:0;background-size:cover;background-position:center;filter:brightness(.75);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.photo .img:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--bg) 0%,transparent 45%)}
+.photo:hover .img{transform:scale(1.03)}
+.photo .copy{position:relative;padding:34px 30px}
+.photo h3{font-size:24px;line-height:1.25;font-weight:600}
+.photo p{font-size:17px;line-height:1.24;font-weight:500;margin-top:8px}
+.photo .cap{position:absolute;left:24px;bottom:24px;font-size:17px}
+
+/* 記事への案内 */
+.cta{margin-top:110px;background:#f5f5f7;padding:90px 0}
+.cta .w{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.cta h2{font-size:40px;line-height:1.1;font-weight:600}
+.cta .pill{display:inline-block;margin-top:26px;font-size:14px;padding:8px 15px}
+.cta .pic{height:340px;border-radius:28px;background-size:cover;background-position:center}
+
+.others{padding:100px 0 110px}
+.others h2{font-size:40px;line-height:1.1;font-weight:600}
+
+@media(max-width:734px){
+  .top{height:560px}.top h2{font-size:40px}
+  .intro p{font-size:21px}.sec h2{font-size:32px}.sec .body{font-size:17px}
+  .cards,.cards.four,.photos,.cta .w{grid-template-columns:1fr}.photo{height:460px}
+  .cta h2,.others h2{font-size:32px}
+}
+</style>
+</head>
+<body>
+<nav class="gn" aria-label="サイト"><ul>
+  <li><a class="mark" href="index.html">akidon0000</a></li>
+  <li class="opt"><a href="accessibility.html" aria-current="page">アクセシビリティ</a></li>
+  <li class="opt"><a href="index.html#works">作ったもの</a></li>
+  <li class="opt"><a href="index.html#talks">発表と記事</a></li>
+  <li class="opt"><a href="index.html#tokumemo">トクメモ＋</a></li>
+  <li class="opt"><a href="https://github.com/akidon0000" target="_blank" rel="noopener">GitHub</a></li>
+  <li><button class="ic" type="button" aria-label="検索" aria-expanded="false" aria-controls="fly-search"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="6.8" cy="6.8" r="5.3"/><path d="M10.7 10.7 15 15"/></svg></button></li>
+  <li><button class="ic" type="button" aria-label="コーヒーを1杯おごる" aria-expanded="false" aria-controls="fly-coffee"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6h9.5v4.2A3.8 3.8 0 0 1 7.7 14H5.8A3.8 3.8 0 0 1 2 10.2Z"/><path d="M11.5 7.2h1a1.9 1.9 0 0 1 0 3.8h-1.3"/><path d="M5 1.5v2M8.2 1.5v2"/></svg></button></li>
+</ul></nav>
+<div class="fly" id="fly-search" role="dialog" aria-label="検索" aria-hidden="true"><div class="in">
+  <label class="q"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="m15.5 15.5 6 6"/></svg><span class="sr">サイトの中を検索</span><input id="q" type="search" placeholder="akidon0000 を検索" autocomplete="off"></label>
+  <div class="label" id="search-label">クイックリンク</div>
+  <ul id="search-results" aria-labelledby="search-label"></ul>
+</div></div>
+<div class="fly" id="fly-coffee" role="dialog" aria-label="コーヒーを1杯おごる" aria-hidden="true"><div class="in">
+  <h2>コーヒーを1杯。</h2>
+  <p>役に立ったものがあれば、コーヒーを1杯おごってもらえるとうれしいです。いただいた支援は、道具や記事を作り続けるために使います。</p>
+  <a class="pill" href="https://github.com/sponsors/akidon0000" target="_blank" rel="noopener">GitHub Sponsors で支援する</a>
+</div></div>
+<div class="curtain"></div>
+
+<div class="ln"><div class="w">
+  <h1>アクセシビリティ</h1>
+  <a class="pill" href="https://github.com/akidon0000/iosdc2026-pamphlet" target="_blank" rel="noopener">記事を読む</a>
+</div></div>
+
+<main>
+<section class="top">
+  <div class="img" style="background-image:url(https://picsum.photos/id/366/2400/1500)"></div>
+  <div class="copy"><h2>誰でも、使えるように。</h2></div>
+</section>
+
+<div class="narrow intro">
+  <p>アプリを使う人の状況はさまざまです。<span>画面を見ずに使う人、大きな文字で読む人、細かいタップが難しい人。</span>どんな状況でも必要な情報にたどり着けるアプリを目指して、作りながら学んでいます。</p>
+</div>
+
+<section class="sec"><div class="w">
+  <h2>ハイライト</h2>
+  <div class="cards">
+    <div class="card"><h3>iOSDevUK 2026</h3><p>Accessibility Challenge に参加し、取り組んだ実装を発表しました。</p></div>
+    <div class="card"><h3>iOSDC Japan 2026</h3><p>パンフレットに、アクセシビリティの実装ガイドを書きました。</p></div>
+    <div class="card"><h3>AXSimulator</h3><p>VoiceOver の読み上げ順を確かめる道具を作っています。</p></div>
+  </div>
+</div></section>
+
+<section class="sec" id="iosdevuk"><div class="w">
+  <div class="eyebrow">iOSDevUK Accessibility Challenge</div>
+  <h2>架空のアプリを、直す。</h2>
+  <p class="body">架空のカンファレンスアプリ MythConf を題材に、アクセシビリティを改善するコンペです。断片的に読み上げられるカード、迷いやすい地図、最大の文字サイズで画面からはみ出す会場名を、Human Interface Guidelines に沿って一つずつ直しました。</p>
+  <div class="links"><a class="more" href="https://speakerdeck.com/akidon0000/iosdevuk-my-award-winning-scheme-for-accessibility" target="_blank" rel="noopener">発表資料を見る</a><a class="more" href="https://github.com/akidon0000/iosdevuk-accessibility-challenge" target="_blank" rel="noopener">コードを見る</a></div>
+  <div class="photos">
+    <div class="photo"><div class="img" style="background-image:url(https://picsum.photos/id/160/900/1200)"></div><div class="copy"><h3>読み上げを整える。</h3><p>ばらばらの単語を、ひとまとまりの説明に。</p></div><div class="cap">VoiceOver</div></div>
+    <div class="photo"><div class="img" style="background-image:url(https://picsum.photos/id/403/900/1200)"></div><div class="copy"><h3>大きな文字に追従する。</h3><p>収まらなければ、縦に積む。</p></div><div class="cap">Dynamic Type</div></div>
+    <div class="photo"><div class="img" style="background-image:url(https://picsum.photos/id/250/900/1200)"></div><div class="copy"><h3>指でも、声でも。</h3><p>押しやすい大きさと、呼びやすい名前に。</p></div><div class="cap">Voice Control</div></div>
+  </div>
+</div></section>
+
+<section class="sec" id="axsimulator"><div class="w">
+  <div class="eyebrow">道具</div>
+  <h2>AXSimulator</h2>
+  <p class="body">iOS シミュレーターの画面を Mac のアプリに映し、VoiceOver が止まる要素の順番、読み上げる文、アクセシビリティの警告を重ねて見せます。Accessibility Inspector とシミュレーターを行き来していた確認を、1 枚の画面で済ませるために作りました。</p>
+  <div class="links"><a class="more" href="https://github.com/akidon0000/ax-simulator" target="_blank" rel="noopener">GitHub で見る</a></div>
+  <div class="cards">
+    <div class="card"><h3>読み上げの順番</h3><p>スワイプで止まる要素に、番号と枠を付けます。</p></div>
+    <div class="card"><h3>読み上げる文</h3><p>ラベル、値、種類、ヒントを字幕のように出します。</p></div>
+    <div class="card"><h3>監査</h3><p>説明のない要素や小さなタップ領域など、11 の規則で調べます。</p></div>
+  </div>
+</div></section>
+
+<section class="cta"><div class="w">
+  <div>
+    <h2>考えたことを、<br>記事にまとめました。</h2>
+    <a class="pill" href="https://github.com/akidon0000/iosdc2026-pamphlet" target="_blank" rel="noopener">iOSDC 2026 の記事を読む</a>
+  </div>
+  <div class="pic" style="background-image:url(https://picsum.photos/id/486/1200/800)"></div>
+</div></section>
+
+<section class="others"><div class="w">
+  <h2>ほかの取り組み。</h2>
+  <div class="cards four">
+    <div class="card"><h3>トクメモ＋</h3><p>学生のころに作った、大学生向けのアプリ。</p><a class="more" href="index.html#tokumemo">さらに詳しく</a></div>
+    <div class="card"><h3>iSimCameraTool</h3><p>シミュレーターに、Mac のカメラを映す。</p><a class="more" href="https://github.com/akidon0000/iSimCameraTool" target="_blank" rel="noopener">さらに詳しく</a></div>
+    <div class="card"><h3>発表と記事</h3><p>勉強会で話したことや、書いたこと。</p><a class="more" href="https://speakerdeck.com/akidon0000" target="_blank" rel="noopener">さらに詳しく</a></div>
+    <div class="card"><h3>GitHub</h3><p>作ったもののソースコード。</p><a class="more" href="https://github.com/akidon0000" target="_blank" rel="noopener">さらに詳しく</a></div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="in">
+  <div class="note">写真はサンプルです。</div>
+  <div class="dir">
+    <div><h4>取り組み</h4><a href="accessibility.html">アクセシビリティ</a><a href="index.html#tokumemo">トクメモ＋</a></div>
+    <div><h4>作ったもの</h4><a href="https://github.com/akidon0000/iSimCameraTool">iSimCameraTool</a><a href="https://github.com/akidon0000/XprojGen">XprojGen</a><a href="https://github.com/akidon0000/LocalLLMChat">LocalLLMChat</a></div>
+    <div><h4>発表と記事</h4><a href="https://speakerdeck.com/akidon0000">Speaker Deck</a><a href="https://qiita.com/akidon0000">Qiita</a></div>
+    <div><h4>つながる</h4><a href="https://github.com/akidon0000">GitHub</a><a href="https://x.com/akidon0000">X</a><a href="https://github.com/sponsors/akidon0000">GitHub Sponsors</a></div>
+  </div>
+  <div class="legal">
+    <span class="copy">Copyright © 2026 akidon0000.</span>
+    <span class="legal-links"><a href="https://github.com/akidon0000/homepage/blob/main/LICENSE" target="_blank" rel="noopener">ライセンス</a><a href="https://github.com/akidon0000/homepage" target="_blank" rel="noopener">ソースコード</a></span>
+    <span class="locale">日本</span>
+  </div>
+</div></footer>
+<script src="common.js"></script>
+</body>
+</html>
