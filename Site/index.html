@@ -10,12 +10,13 @@
 .hero .copy{position:relative;z-index:2;padding-top:52px}
 .hero h2{font-size:56px;line-height:1.07;font-weight:600}
 .hero h3{font-size:28px;line-height:1.14;font-weight:400;margin-top:6px}
-/* トップのタイル: アイコンは止めたまま、背景の写真だけを右へ流す（ADR 0008） */
-.me .strip{position:absolute;left:0;right:0;bottom:72px;height:230px;overflow:hidden}
+/* トップのタイル: 名前の上にアイコン。背景の写真（note と X で公開したもの）だけを右へ流す（ADR 0008） */
+.me .strip{position:absolute;left:0;right:0;bottom:40px;height:230px;overflow:hidden}
 .me .strip:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 0%,transparent 14%,transparent 86%,var(--bg) 100%)}
 .me .track{display:flex;gap:16px;width:max-content;animation:drift 90s linear infinite}
 .me .track span{width:300px;height:230px;border-radius:18px;background-size:cover;background-position:center;flex:none}
-.me .avatar{position:absolute;left:50%;bottom:72px;z-index:2;width:230px;height:230px;margin-left:-115px;border-radius:50%;border:8px solid #fff;object-fit:cover;background:#fff}
+.me .avatar{display:block;width:80px;height:80px;margin:0 auto 14px;border-radius:50%;object-fit:cover}
+.me h2 span{display:inline-block}
 .pill.ico{display:inline-flex;align-items:center;justify-content:center;padding-left:16px;padding-right:16px}
 .pill.ico svg{width:15px;height:15px;fill:currentColor}
 @keyframes drift{from{transform:translateX(calc(-50% - 8px))}to{transform:translateX(0)}}
@@ -34,6 +35,7 @@
 
 @media(max-width:734px){
   .hero{height:600px}.hero h2{font-size:40px}.hero h3{font-size:21px}
+  .me .strip{height:180px;bottom:28px}.me .track span{width:236px;height:180px}
   .grid{grid-template-columns:1fr;padding:0 0 12px}.tile{height:500px}.tile h2{font-size:32px}.tile h3{font-size:19px}
 }
 </style>
@@ -67,10 +69,10 @@
 
 <main>
 <section class="hero me" style="--bg:#fff">
-  <div class="strip" aria-hidden="true"><div class="track"><span style="background-image:url(https://picsum.photos/id/36/600/460)"></span><span style="background-image:url(https://picsum.photos/id/201/600/460)"></span><span style="background-image:url(https://picsum.photos/id/366/600/460)"></span><span style="background-image:url(https://picsum.photos/id/24/600/460)"></span><span style="background-image:url(https://picsum.photos/id/160/600/460)"></span><span style="background-image:url(https://picsum.photos/id/503/600/460)"></span><span style="background-image:url(https://picsum.photos/id/180/600/460)"></span><span style="background-image:url(https://picsum.photos/id/250/600/460)"></span><span style="background-image:url(https://picsum.photos/id/36/600/460)"></span><span style="background-image:url(https://picsum.photos/id/201/600/460)"></span><span style="background-image:url(https://picsum.photos/id/366/600/460)"></span><span style="background-image:url(https://picsum.photos/id/24/600/460)"></span><span style="background-image:url(https://picsum.photos/id/160/600/460)"></span><span style="background-image:url(https://picsum.photos/id/503/600/460)"></span><span style="background-image:url(https://picsum.photos/id/180/600/460)"></span><span style="background-image:url(https://picsum.photos/id/250/600/460)"></span></div></div>
-  <img class="avatar" src="https://github.com/akidon0000.png?size=460" alt="あきどんのアイコン">
+  <div class="strip" aria-hidden="true"><div class="track"><span style="background-image:url('https://pbs.twimg.com/media/HRxYROcaQAA8t_J?format=jpg&amp;name=medium')"></span><span style="background-image:url('https://assets.st-note.com/img/1764119857-fcxKITFsyDBA1UE9o8C7u2XP.jpg?width=600')"></span><span style="background-image:url('https://pbs.twimg.com/media/HRipDYtbYAECwfT?format=jpg&amp;name=medium')"></span><span style="background-image:url('https://pbs.twimg.com/media/HRiobDKakAANE-Q?format=jpg&amp;name=medium')"></span><span style="background-image:url('https://assets.st-note.com/img/1764120199-ieCSzqPpQW1h4Hmf8nXKkM6N.jpg?width=600')"></span><span style="background-image:url('https://pbs.twimg.com/media/HO1iWmOawAAYoEY?format=png&amp;name=medium')"></span><span style="background-image:url('https://pbs.twimg.com/media/HFnUhVoakAQL1rQ?format=jpg&amp;name=medium')"></span><span style="background-image:url('https://assets.st-note.com/img/1764380227-ftwd4FVpxX51e7q60TRWbu3U.jpg?width=600')"></span><span style="background-image:url('https://pbs.twimg.com/media/G_GALi0XAAAaEeC?format=jpg&amp;name=medium')"></span><span style="background-image:url('https://pbs.twimg.com/media/GHvoqzIaUAAIorG?format=jpg&amp;name=medium')"></span><span style="background-image:url('https://assets.st-note.com/img/1764672599-sNS6TwvCRqnW2B0kJgKLYxdX.jpg?width=600')"></span><span style="background-image:url('https://pbs.twimg.com/media/F4-_pR2bwAAfzYF?format=jpg&amp;name=medium')"></span><span style="background-image:url('https://pbs.twimg.com/media/HRxYROcaQAA8t_J?format=jpg&amp;name=medium')"></span><span style="background-image:url('https://assets.st-note.com/img/1764119857-fcxKITFsyDBA1UE9o8C7u2XP.jpg?width=600')"></span><span style="background-image:url('https://pbs.twimg.com/media/HRipDYtbYAECwfT?format=jpg&amp;name=medium')"></span><span style="background-image:url('https://pbs.twimg.com/media/HRiobDKakAANE-Q?format=jpg&amp;name=medium')"></span><span style="background-image:url('https://assets.st-note.com/img/1764120199-ieCSzqPpQW1h4Hmf8nXKkM6N.jpg?width=600')"></span><span style="background-image:url('https://pbs.twimg.com/media/HO1iWmOawAAYoEY?format=png&amp;name=medium')"></span><span style="background-image:url('https://pbs.twimg.com/media/HFnUhVoakAQL1rQ?format=jpg&amp;name=medium')"></span><span style="background-image:url('https://assets.st-note.com/img/1764380227-ftwd4FVpxX51e7q60TRWbu3U.jpg?width=600')"></span><span style="background-image:url('https://pbs.twimg.com/media/G_GALi0XAAAaEeC?format=jpg&amp;name=medium')"></span><span style="background-image:url('https://pbs.twimg.com/media/GHvoqzIaUAAIorG?format=jpg&amp;name=medium')"></span><span style="background-image:url('https://assets.st-note.com/img/1764672599-sNS6TwvCRqnW2B0kJgKLYxdX.jpg?width=600')"></span><span style="background-image:url('https://pbs.twimg.com/media/F4-_pR2bwAAfzYF?format=jpg&amp;name=medium')"></span></div></div>
   <div class="copy">
-    <h2>Dan Akiyama / あきどん</h2>
+    <img class="avatar" src="https://github.com/akidon0000.png?size=240" alt="あきどんのアイコン">
+    <h2><span>Dan Akiyama</span> <span>/ あきどん</span></h2>
     <h3>Software Engineer<br>Sansan, Inc.</h3>
     <div class="btns"><a class="pill" href="https://github.com/akidon0000" target="_blank" rel="noopener">GitHub</a><a class="pill o ico" href="https://x.com/akidon0000" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a></div>
   </div>
