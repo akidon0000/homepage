@@ -3,14 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>あきどん (@akidon0000)</title>
+<title>Dan Akiyama / あきどん (@akidon0000)</title>
 <link rel="stylesheet" href="common.css">
 <style>
 .hero{position:relative;height:692px;margin-bottom:12px;text-align:center;overflow:hidden;background:var(--bg)}
 .hero .copy{position:relative;z-index:2;padding-top:52px}
 .hero h2{font-size:56px;line-height:1.07;font-weight:600}
 .hero h3{font-size:28px;line-height:1.14;font-weight:400;margin-top:6px}
-.avatar{width:64px;height:64px;border-radius:50%;object-fit:cover;margin-bottom:10px}
+/* トップのタイル: アイコンは止めたまま、背景の写真だけを右へ流す（ADR 0008） */
+.me .strip{position:absolute;left:0;right:0;bottom:72px;height:230px;overflow:hidden}
+.me .strip:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 0%,transparent 14%,transparent 86%,var(--bg) 100%)}
+.me .track{display:flex;gap:16px;width:max-content;animation:drift 90s linear infinite}
+.me .track span{width:300px;height:230px;border-radius:18px;background-size:cover;background-position:center;flex:none}
+.me .avatar{position:absolute;left:50%;bottom:72px;z-index:2;width:230px;height:230px;margin-left:-115px;border-radius:50%;border:8px solid #fff;object-fit:cover;background:#fff}
+.pill.ico{display:inline-flex;align-items:center;justify-content:center;padding-left:16px;padding-right:16px}
+.pill.ico svg{width:15px;height:15px;fill:currentColor}
+@keyframes drift{from{transform:translateX(calc(-50% - 8px))}to{transform:translateX(0)}}
+@media(prefers-reduced-motion:reduce){.me .track{animation:none}}
 .img{position:absolute;inset:0;background-size:cover;background-position:center 70%;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
 .img:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--bg) 0%,var(--bg) 30%,transparent 62%)}
 .hero:hover .img,.tile:hover .img{transform:scale(1.02)}
@@ -57,13 +66,13 @@
 <div class="ribbon">iOSDC Japan 2026 のパンフレットに記事を書きました。 <a class="more" href="https://github.com/akidon0000/iosdc2026-pamphlet" target="_blank" rel="noopener">読む</a></div>
 
 <main>
-<section class="hero" style="--bg:#fff">
-  <div class="img" style="background-image:url(https://picsum.photos/id/445/2000/1300)"></div>
+<section class="hero me" style="--bg:#fff">
+  <div class="strip" aria-hidden="true"><div class="track"><span style="background-image:url(https://picsum.photos/id/36/600/460)"></span><span style="background-image:url(https://picsum.photos/id/201/600/460)"></span><span style="background-image:url(https://picsum.photos/id/366/600/460)"></span><span style="background-image:url(https://picsum.photos/id/24/600/460)"></span><span style="background-image:url(https://picsum.photos/id/160/600/460)"></span><span style="background-image:url(https://picsum.photos/id/503/600/460)"></span><span style="background-image:url(https://picsum.photos/id/180/600/460)"></span><span style="background-image:url(https://picsum.photos/id/250/600/460)"></span><span style="background-image:url(https://picsum.photos/id/36/600/460)"></span><span style="background-image:url(https://picsum.photos/id/201/600/460)"></span><span style="background-image:url(https://picsum.photos/id/366/600/460)"></span><span style="background-image:url(https://picsum.photos/id/24/600/460)"></span><span style="background-image:url(https://picsum.photos/id/160/600/460)"></span><span style="background-image:url(https://picsum.photos/id/503/600/460)"></span><span style="background-image:url(https://picsum.photos/id/180/600/460)"></span><span style="background-image:url(https://picsum.photos/id/250/600/460)"></span></div></div>
+  <img class="avatar" src="https://github.com/akidon0000.png?size=460" alt="あきどんのアイコン">
   <div class="copy">
-    <img class="avatar" src="https://github.com/akidon0000.png?size=160" alt="">
-    <h2>あきどん</h2>
-    <h3>Sansan で iOS アプリを作っています。</h3>
-    <div class="btns"><a class="pill" href="https://github.com/akidon0000" target="_blank" rel="noopener">GitHub</a><a class="pill o" href="https://x.com/akidon0000" target="_blank" rel="noopener">X</a></div>
+    <h2>Dan Akiyama / あきどん</h2>
+    <h3>Software Engineer<br>Sansan, Inc.</h3>
+    <div class="btns"><a class="pill" href="https://github.com/akidon0000" target="_blank" rel="noopener">GitHub</a><a class="pill o ico" href="https://x.com/akidon0000" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a></div>
   </div>
 </section>
 
@@ -116,7 +125,7 @@
     <div><h4>取り組み</h4><a href="accessibility.html">アクセシビリティ</a><a href="community.html">コミュニティ活動</a><a href="tokumemo.html">トクメモ＋</a></div>
     <div><h4>作ったもの</h4><a href="tools.html">道具づくり</a><a href="https://github.com/akidon0000/LocalLLMChat">LocalLLMChat</a></div>
     <div><h4>発表と記事</h4><a href="talks.html">発表と記事</a><a href="https://speakerdeck.com/akidon0000">Speaker Deck</a><a href="https://qiita.com/akidon0000">Qiita</a></div>
-    <div><h4>つながる</h4><a href="https://github.com/akidon0000">GitHub</a><a href="https://x.com/akidon0000">X</a><a href="https://github.com/sponsors/akidon0000">GitHub Sponsors</a></div>
+    <div><h4>つながる</h4><a href="https://github.com/akidon0000">GitHub</a><a class="x" href="https://x.com/akidon0000" aria-label="X"><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a><a href="https://github.com/sponsors/akidon0000">GitHub Sponsors</a></div>
   </div>
   <div class="legal">
     <span class="copy">Copyright © 2026 akidon0000.</span>

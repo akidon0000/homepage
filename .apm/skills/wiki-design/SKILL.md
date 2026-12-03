@@ -91,7 +91,7 @@ rgb を使うときは無彩色（灰色）だけにする。フッターの文�
 ### 使わない装飾
 
 - グラデーション文字（`background-clip: text`）。グラデーションは、写真を面の色へ溶かす `linear-gradient(180deg, var(--bg) …, transparent …)` だけにする
-- 常に動くアニメーション（`@keyframes`、流れる文字帯）。動きは hover の `transition` だけ
+- 常に動くアニメーション（`@keyframes`、流れる文字帯）。動きは hover の `transition` だけ。例外はトップの「あきどん」のタイルの背景で写真を右へ流す `drift` だけで、`prefers-reduced-motion` で止める（ADR 0008）
 - 独自のアクセント色、太い枠線、ずれた影、袋文字、傾けた要素
 - 数字を大きく並べるカード、自作のイラスト（写真を使う）
 
