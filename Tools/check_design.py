@@ -1,0 +1,199 @@
+#!/usr/bin/env python3
+"""Site/ の HTML が、デザインの決まり（ADR 0004、wiki-design スキル）を守っているか確かめる。
+
+使い方: python3 Tools/check_design.py [Site]
+違反があれば一覧を出して終了コード 1 で終わる。
+"""
+from __future__ import annotations
+
+import re
+import sys
+from html.parser import HTMLParser
+from pathlib import Path
+from typing import List, Tuple
+
+# apple.com で使われている色だけを許す。足すときは ADR を書いてから、ここと wiki-design を同時に直す。
+PALETTE = {
+    "#fff", "#ffffff", "#000", "#000000",
+    "#1d1d1f",  # 本文の黒
+    "#f5f5f7", "#fbfbfd",  # 面のグレー
+    "#6e6e73", "#424245", "#86868b", "#a1a1a6",  # 補助の文字
+    "#d2d2d7", "#e8e8ed",  # 罫線、ナビの文字
+    "#0071e3", "#0077ed",  # ボタン
+    "#06c", "#0066cc", "#2997ff",  # リンク（明るい面 / 暗い面）
+}
+
+BANNED_CSS = [
+    (r"background-clip\s*:\s*text", "グラデーション文字（background-clip: text）は使わない"),
+    (r"@keyframes|\banimation\s*:", "常に動くアニメーションは使わない（hover の transition だけにする）"),
+    (r"text-stroke", "袋文字（text-stroke）は使わない"),
+    (r"<marquee", "流れる文字は使わない"),
+]
+
+# 文言の決まり: 自信満々に見える言い方と、数字の誇示をしない。
+BANNED_WORDS = [
+    "優勝", "受賞", "No.1", "ナンバーワン", "最強", "圧倒的", "唯一", "世界初", "日本初",
+    "爆", "神アプリ", "天才", "数字で見る", "トップクラス", "第一人者", "実績多数",
+]
+BANNED_TEXT_PATTERNS = [
+    (r"\d\s*[%％]", "割合を誇示しない（%）"),
+    (r"\d\s*割", "割合を誇示しない（割）"),
+    (r"\d[\d,]*\s*\+", "件数を誇示しない（3,500+ のような書き方）"),
+    (r"[!！]", "感嘆符は使わない"),
+]
+EMOJI = re.compile("[\U0001F300-\U0001FAFF☀-➿⭐⭕]")
+
+HEADING_LIMIT = {"h1": 20, "h2": 20, "h3": 30}  # 文字数の上限（apple.com の見出しは短い）
+RIBBON_LIMIT = 50
+
+REQUIRED_CLASSES = [
+    ("gn", "上部の黒い半透明ナビ（class=\"gn\"）"),
+    ("hero", "全幅のタイル（class=\"hero\"）"),
+    ("grid", "2 列のタイル（class=\"grid\"）"),
+    ("tile", "2 列のタイルの中身（class=\"tile\"）"),
+    ("pill", "丸いボタン（class=\"pill\"）"),
+    ("dir", "フッターのサイトマップ（class=\"dir\"）"),
+]
+
+Violation = Tuple[str, int, str]
+
+
+def line_of(src: str, offset: int) -> int:
+    return src.count("\n", 0, offset) + 1
+
+
+def css_segments(src: str) -> List[Tuple[int, str]]:
+    segs = [(m.start(1), m.group(1)) for m in re.finditer(r"<style[^>]*>(.*?)</style>", src, re.S)]
+    segs += [(m.start(1), m.group(1)) for m in re.finditer(r'style="([^"]*)"', src)]
+    return segs
+
+
+def check_css(path: str, src: str) -> List[Violation]:
+    out: List[Violation] = []
+    for start, css in css_segments(src):
+        for m in re.finditer(r"#[0-9a-fA-F]{3,8}\b", css):
+            if m.group(0).lower() not in PALETTE:
+                out.append((path, line_of(src, start + m.start()), f"パレットにない色 {m.group(0)}"))
+        for m in re.finditer(r"rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)", css):
+            r, g, b = (int(x) for x in m.groups())
+            if max(r, g, b) - min(r, g, b) > 2:
+                out.append((path, line_of(src, start + m.start()), f"無彩色でない rgb {m.group(0)})"))
+        for m in re.finditer(r"font-family\s*:\s*([^;}\"]+)", css):
+            if not m.group(1).strip().startswith("-apple-system"):
+                out.append((path, line_of(src, start + m.start()), "font-family は -apple-system から始める"))
+        for m in re.finditer(r"(?:linear|radial|conic)-gradient\(([^;}]*)", css):
+            if re.search(r"#[0-9a-fA-F]{3,8}|rgba?\(", m.group(1)):
+                out.append((path, line_of(src, start + m.start()),
+                            "グラデーションは写真を面の色へ溶かす var(--bg) と transparent だけにする"))
+    for pat, msg in BANNED_CSS:
+        for m in re.finditer(pat, src, re.I):
+            out.append((path, line_of(src, m.start()), msg))
+    return out
+
+
+VOID_TAGS = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
+
+
+class TextCollector(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.stack: List[str] = []
+        self.skip = 0
+        self.texts: List[Tuple[int, str]] = []
+        self.classes: set = set()
+        self.heading: List[list] = []  # [tag, line, text]
+        self.ribbon: List[list] = []  # [line, text]
+        self.open_heading = None  # (heading index, stack depth)
+        self.open_ribbon = None  # (ribbon index, stack depth)
+
+    def handle_starttag(self, tag, attrs):
+        cls = (dict(attrs).get("class") or "").split()
+        self.classes.update(cls)
+        if tag in VOID_TAGS:
+            return
+        self.stack.append(tag)
+        if tag in ("style", "script"):
+            self.skip += 1
+        if tag in HEADING_LIMIT and self.open_heading is None:
+            self.heading.append([tag, self.getpos()[0], ""])
+            self.open_heading = (len(self.heading) - 1, len(self.stack))
+        if "ribbon" in cls and self.open_ribbon is None:
+            self.ribbon.append([self.getpos()[0], ""])
+            self.open_ribbon = (len(self.ribbon) - 1, len(self.stack))
+
+    def handle_endtag(self, tag):
+        if tag in VOID_TAGS or tag not in self.stack:
+            return
+        while self.stack:
+            if self.open_heading and len(self.stack) == self.open_heading[1]:
+                self.open_heading = None
+            if self.open_ribbon and len(self.stack) == self.open_ribbon[1]:
+                self.open_ribbon = None
+            top = self.stack.pop()
+            if top in ("style", "script"):
+                self.skip -= 1
+            if top == tag:
+                break
+
+    def handle_data(self, data):
+        if self.skip:
+            return
+        text = data.strip()
+        if not text:
+            return
+        self.texts.append((self.getpos()[0], text))
+        if self.open_heading:
+            self.heading[self.open_heading[0]][2] += text
+        if self.open_ribbon:
+            self.ribbon[self.open_ribbon[0]][1] += text
+
+
+def check_text(path: str, src: str) -> List[Violation]:
+    p = TextCollector()
+    p.feed(src)
+    out: List[Violation] = []
+    for line, text in p.texts:
+        for w in BANNED_WORDS:
+            if w in text:
+                out.append((path, line, f"使わない言葉「{w}」: {text[:40]}"))
+        for pat, msg in BANNED_TEXT_PATTERNS:
+            if re.search(pat, text):
+                out.append((path, line, f"{msg}: {text[:40]}"))
+        if EMOJI.search(text):
+            out.append((path, line, f"絵文字は使わない: {text[:40]}"))
+    for tag, line, text in p.heading:
+        if len(text) > HEADING_LIMIT[tag]:
+            out.append((path, line, f"<{tag}> が {len(text)} 文字（上限 {HEADING_LIMIT[tag]}）: {text}"))
+    for line, text in p.ribbon:
+        if len(text) > RIBBON_LIMIT:
+            out.append((path, line, f"お知らせ帯が {len(text)} 文字（上限 {RIBBON_LIMIT}）"))
+    if path.endswith("index.html"):
+        for cls, label in REQUIRED_CLASSES:
+            if cls not in p.classes:
+                out.append((path, 1, f"構成に {label} がない"))
+    return out
+
+
+def check_file(path: Path) -> List[Violation]:
+    src = path.read_text(encoding="utf-8")
+    return check_css(str(path), src) + check_text(str(path), src)
+
+
+def main(argv: List[str]) -> int:
+    root = Path(argv[1] if len(argv) > 1 else "Site")
+    files = sorted(root.rglob("*.html")) if root.is_dir() else [root]
+    if not files:
+        print(f"{root} に HTML がない", file=sys.stderr)
+        return 1
+    violations = [v for f in files for v in check_file(f)]
+    for path, line, msg in violations:
+        print(f"{path}:{line}: {msg}")
+    if violations:
+        print(f"\nデザインの決まりに {len(violations)} 件違反している（ADR 0004、wiki-design スキル）", file=sys.stderr)
+        return 1
+    print(f"OK: {len(files)} ファイルがデザインの決まりを守っている")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))

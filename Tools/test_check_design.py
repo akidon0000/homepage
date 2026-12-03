@@ -1,0 +1,94 @@
+"""check_design.py が、決まりを破った HTML を見逃さないことを確かめる。
+
+使い方: python3 -m unittest discover -s Tools
+"""
+import unittest
+from pathlib import Path
+
+import check_design as cd
+
+ROOT = Path(__file__).resolve().parent.parent
+
+BASE = """<!doctype html><html><head><style>
+body{font-family:-apple-system,sans-serif;color:#1d1d1f;background:#fff}
+.img:after{background:linear-gradient(180deg,var(--bg) 0%,transparent 62%)}
+.gn{background:rgba(22,22,23,.8)}
+</style></head><body>
+<nav class="gn"><a href="#a11y">アクセシビリティ</a></nav>
+<div class="ribbon">記事を書きました。 <a href="#">読む</a></div>
+<section class="hero"><h2>あきどん</h2><h3>iOS アプリを作っています。</h3><a class="pill" href="#">GitHub</a></section>
+<section class="grid"><div class="tile"><h2>XprojGen</h2></div></section>
+<footer><div class="dir"></div></footer>
+</body></html>"""
+
+
+def run(html: str):
+    return cd.check_css("index.html", html) + cd.check_text("index.html", html)
+
+
+class CheckDesignTest(unittest.TestCase):
+    def assertCaught(self, html: str, needle: str):
+        msgs = [m for _, _, m in run(html)]
+        self.assertTrue(any(needle in m for m in msgs), f"「{needle}」が出ない: {msgs}")
+
+    def test_base_passes(self):
+        self.assertEqual(run(BASE), [])
+
+    def test_site_passes(self):
+        files = sorted((ROOT / "Site").rglob("*.html"))
+        self.assertTrue(files)
+        for f in files:
+            self.assertEqual(cd.check_file(f), [], f)
+
+    def test_color_outside_palette(self):
+        self.assertCaught(BASE.replace("color:#1d1d1f", "color:#ff5b2e"), "パレットにない色")
+
+    def test_colored_rgb(self):
+        self.assertCaught(BASE.replace("rgba(22,22,23,.8)", "rgba(255,90,40,.8)"), "無彩色でない")
+
+    def test_font(self):
+        self.assertCaught(BASE.replace("-apple-system,sans-serif", "'Noto Serif JP',serif"), "font-family")
+
+    def test_gradient_text(self):
+        self.assertCaught(BASE.replace("</style>", ".g{-webkit-background-clip:text;background-clip:text}</style>"),
+                          "グラデーション文字")
+
+    def test_colored_gradient(self):
+        self.assertCaught(BASE.replace("var(--bg) 0%", "#0071e3 0%"), "グラデーション")
+
+    def test_animation(self):
+        self.assertCaught(BASE.replace("</style>", "@keyframes mq{to{opacity:0}}</style>"), "アニメーション")
+
+    def test_boast_word(self):
+        self.assertCaught(BASE.replace("iOS アプリを作っています。", "コンペで優勝しました。"), "優勝")
+
+    def test_percent(self):
+        self.assertCaught(BASE.replace("iOS アプリを作っています。", "学生の60%が利用。"), "割合")
+
+    def test_count_plus(self):
+        self.assertCaught(BASE.replace("iOS アプリを作っています。", "利用者 3,500+"), "件数")
+
+    def test_exclamation(self):
+        self.assertCaught(BASE.replace("記事を書きました。", "記事を書きました！"), "感嘆符")
+
+    def test_emoji(self):
+        self.assertCaught(BASE.replace("記事を書きました。", "記事を書きました 🎉"), "絵文字")
+
+    def test_long_heading(self):
+        self.assertCaught(BASE.replace("<h3>iOS アプリを作っています。</h3>", "<h3>" + "あ" * 31 + "</h3>"), "<h3>")
+
+    def test_heading_ends_at_close_tag(self):
+        # 見出しの後ろの文が見出しの文字数に足されないこと
+        html = BASE.replace("</section>\n<section class=\"grid\">", "<p>" + "い" * 40 + "</p></section>\n<section class=\"grid\">", 1)
+        self.assertEqual([m for _, _, m in run(html) if "<h" in m], [])
+
+    def test_missing_structure(self):
+        self.assertCaught(BASE.replace('class="grid"', 'class="list"'), "2 列のタイル")
+
+    def test_urls_are_not_text(self):
+        # リンク先の URL に含まれる語（award-winning など）は文言として数えない
+        self.assertEqual(run(BASE.replace('href="#a11y"', 'href="https://example.com/award-winning-100%"')), [])
+
+
+if __name__ == "__main__":
+    unittest.main()
