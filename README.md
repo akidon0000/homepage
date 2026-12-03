@@ -1,6 +1,6 @@
 # homepage
 
-あきどん（@akidon0000）の個人ホームページ。apple.com に倣ったデザインの静的サイト。
+あきどん（@akidon0000）の個人ホームページ。タイル型の製品サイトの作法に倣ったデザインの静的サイト。
 
 ## 手元で見る
 
@@ -12,7 +12,7 @@ make check   # デザインの決まりと、ナビとフッターのずれを�
 
 ## デザインの決まり
 
-見た目は apple.com の作法に倣い、文言は控えめに短く書く（[ADR 0004](Docs/adr/0004-follow-apple-com-layout-with-modest-copy.md)）。決まりの中身は [wiki-design](.apm/skills/wiki-design/SKILL.md) にあり、機械で確かめられる部分は `Tools/check_design.py` が PR ごとに GitHub Actions で確かめる。
+見た目はタイル型の製品サイトの作法に倣い、文言は控えめに短く書く（[ADR 0004](Docs/adr/0004-follow-tiled-product-site-layout-with-modest-copy.md)）。決まりの中身は [wiki-design](.apm/skills/wiki-design/SKILL.md) にあり、機械で確かめられる部分は `Tools/check_design.py` が PR ごとに GitHub Actions で確かめる。
 
 ## スキル
 

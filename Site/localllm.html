@@ -6,7 +6,7 @@
 <title>LocalLLMChat - あきどん (@akidon0000)</title>
 <link rel="stylesheet" href="common.css">
 <style>
-/* apple.com/jp/apple-books/ の作りに倣う: アイコンと大きな見出し、画面の列、棚の切り替え、白い角丸のタイル、よくある質問。 */
+/* 「アプリ紹介」の型（wiki-design）: アイコンと大きな見出し、画面の列、棚の切り替え、白い角丸のタイル、よくある質問。 */
 .w{max-width:980px;margin:0 auto;padding:0 22px}
 .lnl .cta{background:#0071e3;color:#fff;opacity:1;border-radius:980px;padding:4px 11px}
 .lnl .cta:hover{color:#fff;background:#0077ed}
@@ -48,7 +48,7 @@
 .t .big{font-size:56px;line-height:1.07;font-weight:700;margin-top:28px}
 .t .note{font-size:14px;line-height:1.43;color:#6e6e73;margin-top:8px}
 .t pre{margin-top:24px;background:#f5f5f7;border-radius:12px;padding:16px 18px;white-space:pre-wrap;word-break:break-all}
-.t code{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:13px;line-height:1.55}
+.t code{font-family:ui-monospace,Menlo,monospace;font-size:13px;line-height:1.55}
 .t .more{display:inline-block;margin-top:18px;font-size:17px;color:#06c}
 
 .faq{padding:96px 0 110px}
@@ -59,7 +59,7 @@
 .faq summary:after{content:"+";font-weight:400;font-size:24px;line-height:1}
 .faq details[open] summary:after{content:"−"}
 .faq .a{padding:0 0 26px;font-size:17px;line-height:1.53;color:#1d1d1f}
-.faq .a code{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:14px}
+.faq .a code{font-family:ui-monospace,Menlo,monospace;font-size:14px}
 
 @media(max-width:734px){
   .top .hl{font-size:40px}.top p{font-size:17px}
@@ -186,7 +186,7 @@
 <script src="common.js"></script>
 <!-- /chrome:footer -->
 <script>
-// 棚の切り替え。apple.com/jp/apple-books/ のタブと同じく、選んだ棚だけを見せる。矢印キーでも移れる。
+// 棚の切り替え。黒い丸のタブで、選んだ棚だけを見せる。矢印キーでも移れる。
 (() => {
   const tabs = [...document.querySelectorAll('.tabs [role="tab"]')];
   const select = (tab) => {

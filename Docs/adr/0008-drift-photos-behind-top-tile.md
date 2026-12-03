@@ -33,4 +33,4 @@ ADR 0004 に沿って、動きは hover の `transition` だけにしてきた�
 ## References（参照）
 
 - 決まりの本文: `.apm/skills/wiki-design/SKILL.md`
-- 関連 ADR: 0004（見た目は apple.com の作法に倣う）
+- 関連 ADR: 0004（見た目はタイル型の製品サイトの作法に倣う）

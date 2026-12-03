@@ -6,13 +6,14 @@
 """
 from __future__ import annotations
 
+import hashlib
 import re
 import sys
 from html.parser import HTMLParser
 from pathlib import Path
 from typing import List, Tuple
 
-# apple.com で使われている色だけを許す。足すときは ADR を書いてから、ここと wiki-design を同時に直す。
+# 手本の作法で使う色だけを許す（白・黒・グレーと青）。足すときは ADR を書いてから、ここと wiki-design を同時に直す。
 PALETTE = {
     "#fff", "#ffffff", "#000", "#000000",
     "#1d1d1f",  # 本文の黒
@@ -23,22 +24,22 @@ PALETTE = {
     "#06c", "#0066cc", "#2997ff",  # リンク（明るい面 / 暗い面）
 }
 
-# apple.com の特定のページを再現するページだけが使える色（ADR 0007）。キーはファイル名。
+# 下層のページで型を再現するときに、そのページだけで使える色（ADR 0007）。キーはファイル名。
 PAGE_PALETTES = {
-    # apple.com/jp/wallet/ の地と、分野ごとのカードの色
+    # 「色の札とカード」の型: ベージュの地と、分野ごとの札の色
     "accessibility.html": {"#d9d6cc", "#3295c9", "#fcad00", "#50be3d", "#f26d5f"},
-    # apple.com/jp/leadership/ の個人のページの、薄いグレーの帯
+    # 「人物紹介」の型: 薄いグレーの帯
     "about.html": {"#eaeaea", "#fafafa"},
 }
 
 # font-family はシステムフォントだけ。コードを見せる所だけ、システムの等幅フォントを使ってよい。
-FONT_PREFIXES = ("-apple-system", "ui-monospace")
+FONT_PREFIXES = ("system-ui", "ui-monospace")
 
 BANNED_CSS = [
     (r"background-clip\s*:\s*text", "グラデーション文字（background-clip: text）は使わない"),
     (r"text-stroke", "袋文字（text-stroke）は使わない"),
     (r"<marquee", "流れる文字は使わない"),
-    (r"@font-face", "フォントファイルを埋め込まない（SF Pro は配布できない。システムフォントを使う。ADR 0005）"),
+    (r"@font-face", "フォントファイルを埋め込まない（システムフォントを使う。ADR 0005）"),
 ]
 
 # 常に動くアニメーションは使わない。例外は、トップの「あきどん」のタイルの背景で写真を流す drift だけ（ADR 0008）。
@@ -69,13 +70,20 @@ def check_motion(path: str, src: str) -> List[Violation]:
     return out
 
 
-# 法的な線引き（ADR 0005）: Apple の名前、ロゴ、素材を使わない。
-APPLE_ASSET = re.compile(r"(?:src|href)=\"[^\"]*(?:apple\.com|cdn-apple\.com|mzstatic\.com)[^\"]*\.(?:png|jpe?g|svg|webp|gif|woff2?|ttf|otf|css|js)\""
-                         r"|url\([^)]*(?:apple\.com|cdn-apple\.com|mzstatic\.com)", re.I)
-APPLE_TEXT = [
-    (re.compile(r"\bApple\b"), "Apple の名前を文言に出さない（公式のページと誤認させない）"),
-    (re.compile(""), "Apple のロゴ文字（U+F8FF）を使わない"),
-]
+# 法的な線引き（ADR 0005、0011）: 手本にした会社の名前、ロゴ、素材を使わない。
+# 社名そのものをリポジトリに書かないため、小文字にした語の SHA-256 で持つ（社名と、その画像配信のドメイン名）。
+BANNED_NAME_HASHES = {
+    "3a7bd3e2360a3d29eea436fcfb7e44c735d117c42d1c1835420b6b9942dd4f1b",
+    "70ba620b50e6496c39f14e573672e8da1cab6ca9e3db807feb830d937f7aa972",
+}
+WORD = re.compile(r"[A-Za-z][A-Za-z0-9]*")
+LOGO_GLYPH = "\uf8ff"  # 私用領域にある、手本の会社のロゴ文字
+
+
+def banned_words(text: str) -> List[Tuple[int, str]]:
+    """禁じた名前に当たる語の位置と語を返す。-、.、/ で区切った語も 1 語ずつ見る。"""
+    return [(m.start(), m.group(0)) for m in WORD.finditer(text)
+            if hashlib.sha256(m.group(0).lower().encode()).hexdigest() in BANNED_NAME_HASHES]
 
 # 文言の決まり: 自信満々に見える言い方と、数字の誇示をしない。
 BANNED_WORDS = [
@@ -98,7 +106,7 @@ ALLOWED_PHRASES = {
 }
 EMOJI = re.compile("[\U0001F300-\U0001FAFF☀-➿⭐⭕]")
 
-HEADING_LIMIT = {"h1": 20, "h2": 20, "h3": 30}  # 文字数の上限（apple.com の見出しは短い）
+HEADING_LIMIT = {"h1": 20, "h2": 20, "h3": 30}  # 文字数の上限（見出しは短く）
 RIBBON_LIMIT = 50
 COMMUNITY_LIMIT = 6  # コミュニティのカードは厳選して 6 枚まで（wiki-design）
 
@@ -137,7 +145,7 @@ def check_css(path: str, src: str) -> List[Violation]:
                 out.append((path, line_of(src, start + m.start()), f"無彩色でない rgb {m.group(0)})"))
         for m in re.finditer(r"font-family\s*:\s*([^;}\"]+)", css):
             if not m.group(1).strip().startswith(FONT_PREFIXES):
-                out.append((path, line_of(src, start + m.start()), "font-family は -apple-system（コードは ui-monospace）から始める"))
+                out.append((path, line_of(src, start + m.start()), "font-family は system-ui（コードは ui-monospace）から始める"))
         for m in re.finditer(r"(?:linear|radial|conic)-gradient\(([^;}]*)", css):
             if re.search(r"#[0-9a-fA-F]{3,8}|rgba?\(", m.group(1)):
                 out.append((path, line_of(src, start + m.start()),
@@ -146,8 +154,10 @@ def check_css(path: str, src: str) -> List[Violation]:
         for m in re.finditer(pat, src, re.I):
             out.append((path, line_of(src, m.start()), msg))
     out += check_motion(path, src)
-    for m in APPLE_ASSET.finditer(src):
-        out.append((path, line_of(src, m.start()), "apple.com の画像・フォント・CSS・JS を読み込まない（ADR 0005）"))
+    for pos, _ in banned_words(src):
+        out.append((path, line_of(src, pos), "手本にした会社の名前やドメインを、文言・コード・コメント・URL に出さない（ADR 0011）"))
+    if LOGO_GLYPH in src:
+        out.append((path, line_of(src, src.index(LOGO_GLYPH)), "私用領域のロゴ文字（U+F8FF）を使わない（ADR 0005）"))
     return out
 
 
@@ -227,9 +237,6 @@ def check_text(path: str, src: str) -> List[Violation]:
                 out.append((path, line, f"{msg}: {text[:40]}"))
         if EMOJI.search(text):
             out.append((path, line, f"絵文字は使わない: {text[:40]}"))
-        for pat, msg in APPLE_TEXT:
-            if pat.search(text):
-                out.append((path, line, f"{msg}: {text[:40]}"))
         if "Copyright" in text and "akidon0000" not in text:
             out.append((path, line, f"コピーライトは自分の名前（akidon0000）で書く: {text[:40]}"))
     for tag, line, text in p.heading:
