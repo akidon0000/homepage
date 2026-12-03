@@ -14,9 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.9"
+      # 検査は標準ライブラリだけで動くので、ランナーに入っている python3 を使う
       - name: 検査そのもののテスト
         run: make test
       - name: デザインの決まりを確かめる
