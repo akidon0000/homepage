@@ -97,3 +97,14 @@
   });
   search();
 })();
+
+// 流れる写真の一時停止ボタン（ADR 0010）。押すと止まり、もう一度押すと再開する。
+(function () {
+  document.querySelectorAll("[data-marquee-toggle]").forEach(function (btn) {
+    var strip = btn.closest(".ctrl").previousElementSibling;
+    btn.addEventListener("click", function () {
+      var paused = strip.classList.toggle("paused");
+      btn.setAttribute("aria-label", paused ? "写真の流れを再開" : "写真の流れを一時停止");
+    });
+  });
+})();

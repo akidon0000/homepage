@@ -62,6 +62,8 @@ def check_motion(path: str, src: str) -> List[Violation]:
         used = True
     if used and allowed and "prefers-reduced-motion" not in src:
         out.append((path, 1, "動かすページは prefers-reduced-motion で止める（ADR 0008）"))
+    if used and allowed and not path.endswith(".css") and "data-marquee-toggle" not in src:
+        out.append((path, 1, "流れるものには一時停止ボタン（data-marquee-toggle）を付ける（ADR 0010、WCAG 2.2.2）"))
     return out
 
 
