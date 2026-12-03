@@ -19,6 +19,7 @@
 | 0006 | 支援の受け口は GitHub Sponsors にし、ナビのコーヒーのアイコンから案内する | Accepted | バッグの位置にコーヒーのアイコン。支払いはサイトの外に任せる | [0006-accept-support-through-github-sponsors.md](0006-accept-support-through-github-sponsors.md) |
 | 0007 | apple.com のページを再現する下層のページは、手本の配色をそのページだけで使う | Accepted | ページごとのパレット。手本の色の上の文字は WCAG を満たす。コードは等幅フォント | [0007-allow-page-palettes-for-reproduced-pages.md](0007-allow-page-palettes-for-reproduced-pages.md) |
 | 0008 | トップの「あきどん」のタイルだけ、背景の写真を右へ流す | Accepted | 例外は index.html の drift だけ。prefers-reduced-motion で止める | [0008-drift-photos-behind-top-tile.md](0008-drift-photos-behind-top-tile.md) |
+| 0009 | トクメモ＋の「徳島大学生の7割」だけは、割合を出してよい | Accepted | 例外は index.html と tokumemo.html のこの言い回しだけ | [0009-allow-tokumemo-share-phrase.md](0009-allow-tokumemo-share-phrase.md) |
 
 ### 状態
 

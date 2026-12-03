@@ -84,6 +84,11 @@ BANNED_TEXT_PATTERNS = [
     (r"\d[\d,]*\s*\+", "件数を誇示しない（3,500+ のような書き方）"),
     (r"[!！]", "感嘆符は使わない"),
 ]
+# 割合の例外（ADR 0009）: トクメモ＋の利用の広がりを伝える、この言い回しだけは許す。キーはファイル名。
+ALLOWED_PHRASES = {
+    "index.html": ["徳島大学生の7割"],
+    "tokumemo.html": ["徳島大学生の7割"],
+}
 EMOJI = re.compile("[\U0001F300-\U0001FAFF☀-➿⭐⭕]")
 
 HEADING_LIMIT = {"h1": 20, "h2": 20, "h3": 30}  # 文字数の上限（apple.com の見出しは短い）
@@ -207,8 +212,11 @@ def check_text(path: str, src: str) -> List[Violation]:
         for w in BANNED_WORDS:
             if w in text:
                 out.append((path, line, f"使わない言葉「{w}」: {text[:40]}"))
+        plain = text
+        for phrase in ALLOWED_PHRASES.get(Path(path).name, []):
+            plain = plain.replace(phrase, "")
         for pat, msg in BANNED_TEXT_PATTERNS:
-            if re.search(pat, text):
+            if re.search(pat, plain):
                 out.append((path, line, f"{msg}: {text[:40]}"))
         if EMOJI.search(text):
             out.append((path, line, f"絵文字は使わない: {text[:40]}"))
