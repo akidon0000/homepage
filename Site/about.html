@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>プロフィール - Dan Akiyama / あきどん (@akidon0000)</title>
+<link rel="stylesheet" href="common.css">
+<style>
+/* apple.com/jp/leadership/ の個人のページに倣う: 薄いグレーの帯に名前と肩書き、右下に写真。下に 2 段組みの経歴。 */
+.w{max-width:980px;margin:0 auto;padding:0 22px}
+.bio-hero{--bg:#fafafa;background-color:#eaeaea;background-image:linear-gradient(180deg,transparent 0%,var(--bg) 100%)}
+.bio-hero .w{position:relative;min-height:336px;display:flex;align-items:center}
+.bio-hero .who{padding:40px 0;max-width:490px}
+.bio-hero h2{font-size:40px;line-height:1.05;font-weight:500;color:#1d1d1f}
+.bio-hero h3{font-size:32px;line-height:1.1;font-weight:300;color:#1d1d1f;margin-top:10px}
+.bio-hero .org{font-size:17px;line-height:1.47;color:#6e6e73;margin-top:12px}
+.bio-hero img{position:absolute;right:22px;bottom:0;width:336px;height:336px;object-fit:cover;border-radius:18px 18px 0 0}
+.bio{padding:52px 0 110px}
+.bio .cols{columns:2;column-gap:80px}
+.bio p{font-size:17px;line-height:1.53;color:#1d1d1f;margin:0 0 12px;break-inside:avoid}
+.bio a{color:#06c}.bio a:hover{text-decoration:underline}
+.links{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:36px;font-size:17px}
+.links a{color:#06c}
+@media(max-width:734px){
+  .bio-hero .w{flex-direction:column;align-items:flex-start;min-height:0}
+  .bio-hero .who{padding:36px 0 24px}
+  .bio-hero h2{font-size:32px}.bio-hero h3{font-size:24px}
+  .bio-hero img{position:static;width:240px;height:240px}
+  .bio .cols{columns:1}
+}
+</style>
+</head>
+<body>
+<!-- chrome:top -->
+<nav class="gn" aria-label="サイト"><ul>
+  <li><a class="mark" href="index.html">akidon0000</a></li>
+  <li class="opt"><a href="accessibility.html">アクセシビリティ</a></li>
+  <li class="opt"><a href="talks.html">発表と記事</a></li>
+  <li class="opt"><a href="community.html">コミュニティ活動</a></li>
+  <li class="opt"><a href="tools.html">道具づくり</a></li>
+  <li class="opt"><a href="tokumemo.html">トクメモ＋</a></li>
+  <li><button class="ic" type="button" aria-label="検索" aria-expanded="false" aria-controls="fly-search"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="6.8" cy="6.8" r="5.3"/><path d="M10.7 10.7 15 15"/></svg></button></li>
+  <li><button class="ic" type="button" aria-label="コーヒーを1杯おごる" aria-expanded="false" aria-controls="fly-coffee"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6h9.5v4.2A3.8 3.8 0 0 1 7.7 14H5.8A3.8 3.8 0 0 1 2 10.2Z"/><path d="M11.5 7.2h1a1.9 1.9 0 0 1 0 3.8h-1.3"/><path d="M5 1.5v2M8.2 1.5v2"/></svg></button></li>
+</ul></nav>
+<div class="fly" id="fly-search" role="dialog" aria-label="検索" aria-hidden="true"><div class="in">
+  <label class="q"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="m15.5 15.5 6 6"/></svg><span class="sr">サイトの中を検索</span><input id="q" type="search" placeholder="akidon0000 を検索" autocomplete="off"></label>
+  <div class="label" id="search-label">クイックリンク</div>
+  <ul id="search-results" aria-labelledby="search-label"></ul>
+</div></div>
+<div class="fly" id="fly-coffee" role="dialog" aria-label="コーヒーを1杯おごる" aria-hidden="true"><div class="in">
+  <h2>コーヒーを1杯。</h2>
+  <p>役に立ったものがあれば、コーヒーを1杯おごってもらえるとうれしいです。いただいた支援は、道具や記事を作り続けるために使います。</p>
+  <a class="pill" href="https://github.com/sponsors/akidon0000" target="_blank" rel="noopener">GitHub Sponsors で支援する</a>
+</div></div>
+<div class="curtain"></div>
+<!-- /chrome:top -->
+
+<div class="lnl"><div class="w">
+  <h1 class="title">プロフィール</h1>
+</div></div>
+
+<main>
+  <header class="bio-hero"><div class="w">
+    <div class="who">
+      <h2>Dan Akiyama</h2>
+      <h3>Software Engineer</h3>
+      <div class="org">Sansan, Inc. · あきどん（@akidon0000）</div>
+    </div>
+    <img src="https://github.com/akidon0000.png?size=672" alt="あきどんの写真">
+  </div></header>
+
+  <section class="bio" aria-label="経歴"><div class="w">
+    <div class="cols">
+      <p>あきどん（Dan Akiyama）は、Sansan, Inc. の Software Engineer です。iOS アプリを作っています。</p>
+      <p>徳島大学で化学を学びながら、学生向けのアプリ「<a href="tokumemo.html">トクメモ＋</a>」を作りました。学生団体を立ち上げて運営し、卒業を前に徳島県の企業へ引き継ぎました。</p>
+      <p>誰でも使えるアプリを目指して、<a href="accessibility.html">アクセシビリティ</a>を学んでいます。2026 年は iOSDevUK で、Accessibility Challenge での取り組みについて話しました。iOSDC Japan のパンフレットにも、アクセシビリティの実装ガイドを書いています。</p>
+      <p>Swift の勉強会も開いています。extension DC、Kanagawa.swift、TamaRiver.swift の運営や、オンラインの輪読会に関わっています（<a href="community.html">コミュニティ活動</a>）。</p>
+      <p>iOS 開発で繰り返す作業を、<a href="tools.html">小さな道具</a>にして公開しています。最近は、LLM を iPhone の中だけで動かす <a href="localllm.html">LocalLLMChat</a> を作りました。</p>
+    </div>
+    <div class="links">
+      <a class="more" href="https://github.com/akidon0000" target="_blank" rel="noopener">GitHub</a>
+      <a class="more" href="https://x.com/akidon0000" target="_blank" rel="noopener">X</a>
+      <a class="more" href="https://speakerdeck.com/akidon0000" target="_blank" rel="noopener">Speaker Deck</a>
+      <a class="more" href="https://note.com/akidon0000" target="_blank" rel="noopener">note</a>
+    </div>
+  </div></section>
+</main>
+
+<!-- chrome:footer -->
+<footer><div class="in">
+  <div class="note">写真はサンプルです。</div>
+  <div class="dir">
+    <div><h4>取り組み</h4><a href="accessibility.html">アクセシビリティ</a><a href="community.html">コミュニティ活動</a><a href="tokumemo.html">トクメモ＋</a></div>
+    <div><h4>作ったもの</h4><a href="tools.html">道具づくり</a><a href="localllm.html">LocalLLMChat</a></div>
+    <div><h4>発表と記事</h4><a href="talks.html">発表と記事</a><a href="https://speakerdeck.com/akidon0000">Speaker Deck</a><a href="https://qiita.com/akidon0000">Qiita</a></div>
+    <div><h4>つながる</h4><a href="about.html" aria-current="page">プロフィール</a><a href="https://github.com/akidon0000">GitHub</a><a class="x" href="https://x.com/akidon0000" aria-label="X"><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a><a href="https://github.com/sponsors/akidon0000">GitHub Sponsors</a></div>
+  </div>
+  <div class="legal">
+    <span class="copy">Copyright © 2026 akidon0000.</span>
+    <span class="legal-links"><a href="https://github.com/akidon0000/homepage/blob/main/LICENSE" target="_blank" rel="noopener">ライセンス</a><a href="https://github.com/akidon0000/homepage" target="_blank" rel="noopener">ソースコード</a></span>
+    <span class="locale">日本</span>
+  </div>
+</div></footer>
+<script src="common.js"></script>
+<!-- /chrome:footer -->
+</body>
+</html>
