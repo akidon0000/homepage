@@ -34,11 +34,36 @@ FONT_PREFIXES = ("-apple-system", "ui-monospace")
 
 BANNED_CSS = [
     (r"background-clip\s*:\s*text", "グラデーション文字（background-clip: text）は使わない"),
-    (r"@keyframes|\banimation\s*:", "常に動くアニメーションは使わない（hover の transition だけにする）"),
     (r"text-stroke", "袋文字（text-stroke）は使わない"),
     (r"<marquee", "流れる文字は使わない"),
     (r"@font-face", "フォントファイルを埋め込まない（SF Pro は配布できない。システムフォントを使う。ADR 0005）"),
 ]
+
+# 常に動くアニメーションは使わない。例外は、トップの「あきどん」のタイルの背景で写真を流す drift だけ（ADR 0008）。
+# 使うページは、視差効果を減らす設定（prefers-reduced-motion）で止める。
+ALLOWED_MOTION = {"index.html": "drift"}
+MOTION_MSG = "常に動くアニメーションは使わない（hover の transition だけにする。例外は ADR 0008）"
+
+
+def check_motion(path: str, src: str) -> List[Violation]:
+    out: List[Violation] = []
+    allowed = ALLOWED_MOTION.get(Path(path).name)
+    used = False
+    for m in re.finditer(r"@keyframes\s+([\w-]+)", src):
+        if m.group(1) != allowed:
+            out.append((path, line_of(src, m.start()), MOTION_MSG))
+        used = True
+    for m in re.finditer(r"\banimation(?:-name)?\s*:\s*([^;}\"]+)", src):
+        name = m.group(1).split()[0]
+        if name == "none":
+            continue
+        if name != allowed:
+            out.append((path, line_of(src, m.start()), MOTION_MSG))
+        used = True
+    if used and allowed and "prefers-reduced-motion" not in src:
+        out.append((path, 1, "動かすページは prefers-reduced-motion で止める（ADR 0008）"))
+    return out
+
 
 # 法的な線引き（ADR 0005）: Apple の名前、ロゴ、素材を使わない。
 APPLE_ASSET = re.compile(r"(?:src|href)=\"[^\"]*(?:apple\.com|cdn-apple\.com|mzstatic\.com)[^\"]*\.(?:png|jpe?g|svg|webp|gif|woff2?|ttf|otf|css|js)\""
@@ -108,6 +133,7 @@ def check_css(path: str, src: str) -> List[Violation]:
     for pat, msg in BANNED_CSS:
         for m in re.finditer(pat, src, re.I):
             out.append((path, line_of(src, m.start()), msg))
+    out += check_motion(path, src)
     for m in APPLE_ASSET.finditer(src):
         out.append((path, line_of(src, m.start()), "apple.com の画像・フォント・CSS・JS を読み込まない（ADR 0005）"))
     return out

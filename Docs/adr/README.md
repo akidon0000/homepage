@@ -18,6 +18,7 @@
 | 0005 | apple.com から借りるのは構成と配色だけにし、名前・ロゴ・素材・コードは使わない | Accepted | コピーライトは自分の名前。フォントは埋め込まない。個人のサイトに要らない法務の項目は置かない | [0005-borrow-layout-not-apple-assets.md](0005-borrow-layout-not-apple-assets.md) |
 | 0006 | 支援の受け口は GitHub Sponsors にし、ナビのコーヒーのアイコンから案内する | Accepted | バッグの位置にコーヒーのアイコン。支払いはサイトの外に任せる | [0006-accept-support-through-github-sponsors.md](0006-accept-support-through-github-sponsors.md) |
 | 0007 | apple.com のページを再現する下層のページは、手本の配色をそのページだけで使う | Accepted | ページごとのパレット。手本の色の上の文字は WCAG を満たす。コードは等幅フォント | [0007-allow-page-palettes-for-reproduced-pages.md](0007-allow-page-palettes-for-reproduced-pages.md) |
+| 0008 | トップの「あきどん」のタイルだけ、背景の写真を右へ流す | Accepted | 例外は index.html の drift だけ。prefers-reduced-motion で止める | [0008-drift-photos-behind-top-tile.md](0008-drift-photos-behind-top-tile.md) |
 
 ### 状態
 

@@ -64,6 +64,14 @@ class CheckDesignTest(unittest.TestCase):
     def test_animation(self):
         self.assertCaught(BASE.replace("</style>", "@keyframes mq{to{opacity:0}}</style>"), "アニメーション")
 
+    def test_drift_allowed_only_on_top_with_reduced_motion(self):
+        drift = ".s{animation:drift 80s linear infinite}@keyframes drift{to{transform:none}}"
+        stop = "@media(prefers-reduced-motion:reduce){.s{animation:none}}"
+        self.assertEqual(run(BASE.replace("</style>", drift + stop + "</style>")), [])
+        self.assertCaught(BASE.replace("</style>", drift + "</style>"), "prefers-reduced-motion")
+        self.assertTrue(any("アニメーション" in m for _, _, m in cd.check_css("talks.html", BASE.replace("</style>", drift + stop + "</style>"))))
+        self.assertCaught(BASE.replace("</style>", ".s{animation:spin 1s}" + stop + "</style>"), "アニメーション")
+
     def test_boast_word(self):
         self.assertCaught(BASE.replace("iOS アプリを作っています。", "コンペで優勝しました。"), "優勝")
 
