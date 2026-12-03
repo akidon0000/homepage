@@ -18,6 +18,8 @@
     { title: "extension DC", kind: "運営", url: "community.html#organize", words: "イベント swift" },
     { title: "Kanagawa.swift、TamaRiver.swift", kind: "運営", url: "community.html#organize", words: "勉強会 地域 region" },
     { title: "iOS・Swift しわしわ輪読会", kind: "運営", url: "community.html#organize", words: "輪読会 オンライン" },
+    { title: "try! Swift Tokyo", kind: "スタッフ", url: "community.html#staff", words: "tryswift オーガナイザー 2026 2027 カンファレンス" },
+    { title: "iOSDC Japan", kind: "スタッフ", url: "community.html#staff", words: "iosdc コアスタッフ 当日スタッフ 2023 2024 2025 カンファレンス" },
     { title: "神山.swift", kind: "運営と登壇", url: "community.html#talk", words: "kamiyama 合宿" },
     { title: "Speaker Deck", kind: "発表", url: "https://speakerdeck.com/akidon0000", words: "スライド 登壇" },
     { title: "Qiita", kind: "記事", url: "https://qiita.com/akidon0000", words: "記事" },
