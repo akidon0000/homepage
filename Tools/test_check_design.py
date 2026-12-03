@@ -105,6 +105,10 @@ class CheckDesignTest(unittest.TestCase):
     def test_copyright_owner(self):
         self.assertCaught(BASE.replace("</footer>", "<p>Copyright © 2026 Someone Inc.</p></footer>"), "コピーライト")
 
+    def test_community_limit(self):
+        cards = "".join('<a class="ev" href="#"><h3>勉強会</h3></a>' for _ in range(7))
+        self.assertCaught(BASE.replace("</footer>", "</footer>" + cards), "コミュニティのカード")
+
     def test_urls_are_not_text(self):
         # リンク先の URL に含まれる語（award-winning など）は文言として数えない
         self.assertEqual(run(BASE.replace('href="#a11y"', 'href="https://example.com/award-winning-100%"')), [])
