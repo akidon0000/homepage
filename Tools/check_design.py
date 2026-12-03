@@ -27,6 +27,8 @@ PALETTE = {
 PAGE_PALETTES = {
     # apple.com/jp/wallet/ の地と、分野ごとのカードの色
     "accessibility.html": {"#d9d6cc", "#3295c9", "#fcad00", "#50be3d", "#f26d5f"},
+    # apple.com/jp/leadership/ の個人のページの、薄いグレーの帯
+    "about.html": {"#eaeaea", "#fafafa"},
 }
 
 # font-family はシステムフォントだけ。コードを見せる所だけ、システムの等幅フォントを使ってよい。

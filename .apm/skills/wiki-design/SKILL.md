@@ -36,6 +36,8 @@ apple.com（https://www.apple.com/jp/）のトップページの作りに倣う�
 | `talks.html` | https://www.apple.com/jp/newsroom/ | 白いページナビ、`#f5f5f7` の地に幅 692px の 2 列。白い角丸 24px のカード（写真、種類 12px / 700、題 21px / 700、場所と日付 14px / 600）。先頭の 1 枚だけ全幅 |
 | `tokumemo.html` | Newsroom の記事ページ | 幅 692px。種類、見出し 40px / 700、リード 21px / 600、角丸 18px の全幅の写真と説明、小見出し 24px / 700、本文 17px。最後に関連する記事と発表の一覧 |
 | `community.html` | https://www.apple.com/jp/today/ | 導入、分類ごとの写真の帯（64px / 600 の白い見出し）、写真付きのカード 3 枚と「すべて見る」の枠線のボタン、日付の一覧（最近のイベント） |
+| `localllm.html` | https://www.apple.com/jp/apple-books/ | 作ったアプリの紹介の型。アイコン（角丸 20px）と名前、64px / 700 の見出し、19px / 600 の説明、画面の列、棚（黒い丸のタブで切り替える `#f5f5f7` のカード）、`#f5f5f7` の地に白い角丸 18px のタイル（全幅と 2 列。題 21px / 600、本文 19px / 600 の `#86868b`）、よくある質問（`details`） |
+| `about.html` | https://www.apple.com/jp/leadership/john-ternus/ | `#eaeaea` から `#fafafa` へ溶かす帯に、名前 40px / 500、肩書き 32px / 300、右下に写真。その下に 17px の経歴を 2 段組み。誇張せず、事実だけを書く |
 | `tools.html` | トップのタイルと Newsroom のカード | 主な道具を大きなカード 2 枚（写真、名前 32px、入れ方のコード）、そのほかを小さなカード 4 枚 |
 
 `accessibility.html`（Wallet の作り）は、上から次の順に置く。
