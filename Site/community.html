@@ -31,6 +31,15 @@
 .all a{display:inline-block;font-size:14px;padding:8px 15px;border-radius:980px;border:1px solid #1d1d1f;color:#1d1d1f}
 .all a:hover{background:#1d1d1f;color:#fff}
 
+/* カンファレンスのスタッフ（年ごとの一覧） */
+.staff{list-style:none;padding:0;margin:40px 0 0;border-top:1px solid #d2d2d7}
+.staff li a{display:grid;grid-template-columns:200px 1fr auto;gap:16px;align-items:baseline;padding:20px 0;border-bottom:1px solid #d2d2d7}
+.staff .d{font-size:14px;color:#6e6e73}
+.staff .t{font-size:19px;font-weight:600}
+.staff .v{display:block;font-size:14px;font-weight:400;color:#6e6e73;margin-top:4px}
+.staff .r{font-size:14px;font-weight:600;color:#1d1d1f;background:#f5f5f7;border-radius:980px;padding:4px 12px;white-space:nowrap}
+.staff li a:hover .t{color:#06c}
+
 /* 最近のイベント（日付の一覧） */
 .recent{padding:96px 0 110px}
 .recent h2{font-size:32px;line-height:1.12;font-weight:600}
@@ -44,6 +53,7 @@
   .intro h1{font-size:36px}.intro p{font-size:17px}
   .band{height:300px}.band h2{font-size:40px}
   .sessions{grid-template-columns:1fr}.recent li a{grid-template-columns:1fr;gap:2px}
+  .staff li a{grid-template-columns:1fr auto;gap:4px 12px}.staff .d{grid-column:1/-1}
 }
 </style>
 </head>
@@ -75,6 +85,7 @@
 <div class="lnl"><div class="w">
   <span class="title">コミュニティ活動</span>
   <a href="#organize">運営</a>
+  <a href="#staff">スタッフ</a>
   <a href="#talk">登壇</a>
   <a href="#recent">最近のイベント</a>
 </div></div>
@@ -82,7 +93,7 @@
 <main>
   <section class="intro">
     <h1>勉強会を開いたり、話したり。</h1>
-    <p>Swift と iOS の勉強会を、各地やオンラインで開いています。ときどき、登壇もしています。</p>
+    <p>Swift と iOS の勉強会を、各地やオンラインで開いています。カンファレンスのスタッフをしたり、ときどき登壇したりもしています。</p>
   </section>
 
   <section id="organize" aria-labelledby="organize-title">
@@ -94,6 +105,18 @@
       <a class="ev" href="https://ios-swift-reading-circle.connpass.com/" target="_blank" rel="noopener"><div class="pic" style="background-image:url(https://picsum.photos/id/24/800/600)"></div><span class="k">2024–</span><h3>iOS・Swift しわしわ輪読会</h3><p>オンラインで、技術書を少しずつ読み進めています。</p></a>
     </div>
     <div class="all"><a href="https://connpass.com/user/akidon0000/open/" target="_blank" rel="noopener">運営したイベントをすべて見る</a></div></div>
+  </section>
+
+  <section id="staff" aria-labelledby="staff-title">
+    <div class="band"><div class="img" style="background-image:url('https://pbs.twimg.com/media/F4-_pR2bwAAfzYF?format=jpg&amp;name=large')"></div><h2 id="staff-title">スタッフ</h2></div>
+    <p class="band-note">iOSDC Japan と try! Swift Tokyo で、カンファレンスを支える側に回っています。</p>
+    <div class="w"><ul class="staff">
+      <li><a href="https://tryswift.jp/" target="_blank" rel="noopener"><span class="d">2027年3月2日–4日</span><span class="t">try! Swift Tokyo 2027<span class="v">立川ステージガーデン</span></span><span class="r">オーガナイザー</span></a></li>
+      <li><a href="https://tryswift.jp/2026/" target="_blank" rel="noopener"><span class="d">2026年4月12日–14日</span><span class="t">try! Swift Tokyo 2026<span class="v">立川ステージガーデン</span></span><span class="r">当日スタッフ</span></a></li>
+      <li><a href="https://iosdc.jp/2025/" target="_blank" rel="noopener"><span class="d">2025年9月19日–21日</span><span class="t">iOSDC Japan 2025<span class="v">有明セントラルタワーホール＆カンファレンス</span></span><span class="r">コアスタッフ</span></a></li>
+      <li><a href="https://iosdc.jp/2024/" target="_blank" rel="noopener"><span class="d">2024年8月22日–24日</span><span class="t">iOSDC Japan 2024<span class="v">早稲田大学 西早稲田キャンパス</span></span><span class="r">コアスタッフ</span></a></li>
+      <li><a href="https://iosdc.jp/2023/" target="_blank" rel="noopener"><span class="d">2023年9月1日–3日</span><span class="t">iOSDC Japan 2023<span class="v">早稲田大学 西早稲田キャンパス</span></span><span class="r">当日スタッフ</span></a></li>
+    </ul></div>
   </section>
 
   <section id="talk" aria-labelledby="talk-title">

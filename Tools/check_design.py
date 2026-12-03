@@ -88,6 +88,9 @@ BANNED_TEXT_PATTERNS = [
     (r"\d[\d,]*\s*\+", "件数を誇示しない（3,500+ のような書き方）"),
     (r"[!！]", "感嘆符は使わない"),
 ]
+# 感嘆符を含む固有名詞。名前の一部なので、語調の決まり（感嘆符を使わない）からは外す。
+PROPER_NOUNS = ["try! Swift"]
+
 # 割合の例外（ADR 0009）: トクメモ＋の利用の広がりを伝える、この言い回しだけは許す。キーはファイル名。
 ALLOWED_PHRASES = {
     "index.html": ["徳島大学生の7割"],
@@ -217,7 +220,7 @@ def check_text(path: str, src: str) -> List[Violation]:
             if w in text:
                 out.append((path, line, f"使わない言葉「{w}」: {text[:40]}"))
         plain = text
-        for phrase in ALLOWED_PHRASES.get(Path(path).name, []):
+        for phrase in PROPER_NOUNS + ALLOWED_PHRASES.get(Path(path).name, []):
             plain = plain.replace(phrase, "")
         for pat, msg in BANNED_TEXT_PATTERNS:
             if re.search(pat, plain):

@@ -121,6 +121,10 @@ class CheckDesignTest(unittest.TestCase):
         self.assertTrue(any("割合" in m for _, _, m in cd.check_text("talks.html", html)))
         self.assertCaught(BASE.replace("iOS アプリを作っています。", "学生の8割が使うアプリ。"), "割合")
 
+    def test_proper_noun_with_exclamation(self):
+        self.assertEqual(run(BASE.replace("iOS アプリを作っています。", "try! Swift Tokyo のスタッフ。")), [])
+        self.assertCaught(BASE.replace("iOS アプリを作っています。", "すごい！"), "感嘆符")
+
     def test_community_limit(self):
         cards = "".join('<a class="ev" href="#"><h3>勉強会</h3></a>' for _ in range(7))
         self.assertCaught(BASE.replace("</footer>", "</footer>" + cards), "コミュニティのカード")
