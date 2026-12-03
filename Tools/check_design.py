@@ -54,6 +54,7 @@ EMOJI = re.compile("[\U0001F300-\U0001FAFF☀-➿⭐⭕]")
 
 HEADING_LIMIT = {"h1": 20, "h2": 20, "h3": 30}  # 文字数の上限（apple.com の見出しは短い）
 RIBBON_LIMIT = 50
+COMMUNITY_LIMIT = 6  # コミュニティのカードは厳選して 6 枚まで（wiki-design）
 
 REQUIRED_CLASSES = [
     ("gn", "上部の黒い半透明ナビ（class=\"gn\"）"),
@@ -113,6 +114,7 @@ class TextCollector(HTMLParser):
         self.skip = 0
         self.texts: List[Tuple[int, str]] = []
         self.classes: set = set()
+        self.class_count: dict = {}
         self.heading: List[list] = []  # [tag, line, text]
         self.ribbon: List[list] = []  # [line, text]
         self.open_heading = None  # (heading index, stack depth)
@@ -121,6 +123,8 @@ class TextCollector(HTMLParser):
     def handle_starttag(self, tag, attrs):
         cls = (dict(attrs).get("class") or "").split()
         self.classes.update(cls)
+        for c in cls:
+            self.class_count[c] = self.class_count.get(c, 0) + 1
         if tag in VOID_TAGS:
             return
         self.stack.append(tag)
@@ -184,6 +188,8 @@ def check_text(path: str, src: str) -> List[Violation]:
     for line, text in p.ribbon:
         if len(text) > RIBBON_LIMIT:
             out.append((path, line, f"お知らせ帯が {len(text)} 文字（上限 {RIBBON_LIMIT}）"))
+    if p.class_count.get("ev", 0) > COMMUNITY_LIMIT:
+        out.append((path, 1, f"コミュニティのカードが {p.class_count['ev']} 枚（上限 {COMMUNITY_LIMIT}）。厳選して減らす"))
     if path.endswith("index.html"):
         for cls, label in REQUIRED_CLASSES:
             if cls not in p.classes:
