@@ -119,7 +119,7 @@ class CheckDesignTest(unittest.TestCase):
 
     def test_repo_has_no_brand_name(self):
         # Site だけでなく、ドキュメントやスキルにも社名を書かない（ADR 0011）
-        skip = {".git", "apm_modules", ".claude", ".agents", ".cursor", ".codex"}
+        skip = {".git", "apm_modules", ".claude", ".agents", ".cursor", ".codex", "node_modules", "dist"}
         hits = []
         for f in ROOT.rglob("*"):
             if not f.is_file() or set(f.relative_to(ROOT).parts) & skip or f.name == "apm.lock.yaml":
