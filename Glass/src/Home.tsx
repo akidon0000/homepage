@@ -10,41 +10,101 @@ import { GlassToaster, toast } from '@/components/liquid-glass/glass-toast'
 import { ABOUT, COMMUNITY, LINKS, PROFILE, TIMELINE, TOOLS, TRIPS, UI, type Depth, type Lang } from './content'
 
 type Tab = 'me' | 'work' | 'make' | 'trip'
+// ページは縦に並べ、タブは「目次」。押すとその節へ飛び、スクロールに合わせてレンズが動く
 const TABS: Tab[] = ['me', 'work', 'make', 'trip']
+const ID: Record<Tab, string> = { me: 'me', work: 'work', make: 'make', trip: 'trip' }
 // 文字の大きさ（iOS の本文 17pt を基準に、Large から AX まで）
 const SIZES = [{ name: 'S', scale: 0.88 }, { name: 'M', scale: 1 }, { name: 'L', scale: 1.15 }, { name: 'XL', scale: 1.35 }, { name: 'AX', scale: 1.65 }]
 
 /** 入りの演出: ホームに来たときだけ、要素が右から順に流れ込む */
 const enter = (on: boolean, i: number) => (on ? { className: 'enter-x', style: { ['--d' as string]: `${120 + i * 90}ms` } as CSSProperties } : { className: '', style: undefined })
 
+const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches
+
+/** 画面のどの節にいるか。上から 35% の線を越えた最後の節。いちばん下まで来たら最後の節 */
+function useActiveSection(): [Tab, (t: Tab) => void] {
+  const [active, setActive] = useState<Tab>('me')
+  useEffect(() => {
+    let raf = 0
+    const read = () => {
+      raf = 0
+      const line = window.innerHeight * 0.35
+      let cur: Tab = 'me'
+      for (const t of TABS) {
+        const el = document.getElementById(ID[t])
+        if (el && el.getBoundingClientRect().top <= line) cur = t
+      }
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) cur = TABS[TABS.length - 1]
+      setActive(cur)
+    }
+    const on = () => { if (!raf) raf = requestAnimationFrame(read) }
+    read()
+    window.addEventListener('scroll', on, { passive: true })
+    window.addEventListener('resize', on)
+    return () => { window.removeEventListener('scroll', on); window.removeEventListener('resize', on); if (raf) cancelAnimationFrame(raf) }
+  }, [])
+  // 住所の # を、いまの節に合わせる（先頭では付けない）
+  useEffect(() => {
+    const want = active === 'me' ? window.location.pathname + window.location.search : `#${ID[active]}`
+    if (active === 'me' ? window.location.hash : window.location.hash !== want) window.history.replaceState(null, '', want)
+  }, [active])
+  const go = (t: Tab) => {
+    const el = document.getElementById(ID[t])
+    if (!el) return
+    if (t === 'me') window.scrollTo({ top: 0, behavior: still() ? 'auto' : 'smooth' })
+    else el.scrollIntoView({ behavior: still() ? 'auto' : 'smooth', block: 'start' })
+    setActive(t)
+  }
+  return [active, go]
+}
+
+/** 大きな見出しが画面の上から出たら true（iOS の大きなタイトルが、上の小さなタイトルに縮む） */
+function useTitleCollapsed(): boolean {
+  const [collapsed, setCollapsed] = useState(false)
+  useEffect(() => {
+    const el = document.getElementById('large-title')
+    if (!el) return
+    const io = new IntersectionObserver(([entry]) => setCollapsed(!entry.isIntersecting), { rootMargin: '-64px 0px 0px 0px' })
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
+  return collapsed
+}
+
 export function Home({ entering, onReplay }: { entering: boolean; onReplay: () => void }) {
-  const [tab, setTab] = useState<Tab>('me')
+  const [tab, go] = useActiveSection()
+  const collapsed = useTitleCollapsed()
   const [lang, setLang] = useState<Lang>('ja')
   const t = UI[lang]
-  const index = TABS.indexOf(tab)
 
   useEffect(() => { document.documentElement.lang = lang }, [lang])
+  // 最初から #work などが付いていたら、その節へ（読み込みが済んでから）
+  useEffect(() => {
+    const id = window.location.hash.slice(1)
+    if (!id) return
+    const target = TABS.find((x) => ID[x] === id)
+    if (!target) return
+    const timer = window.setTimeout(() => document.getElementById(id)?.scrollIntoView({ block: 'start' }), 60)
+    return () => window.clearTimeout(timer)
+  }, [])
 
   const e = (i: number) => enter(entering, i)
+  const pages = lang === 'ja' ? 'ページ' : 'Pages'
+  const tabs = (
+    <GlassTabs aria-label={pages} size="lg" value={tab} onValueChange={(v) => v && go(v as Tab)} options={TABS.map((v) => ({ value: v, label: t.tabs[v] }))} />
+  )
   return (
     <div className="relative min-h-dvh overflow-x-clip">
       <PhotoWall />
 
-      <header className="sticky top-0 z-20 bg-[#f4f2ee]/75 px-4 pt-[max(12px,env(safe-area-inset-top))] pb-3 backdrop-blur-xl sm:px-8">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-4 gap-y-3">
-          <div {...e(0)} className={`${e(0).className} flex items-center gap-3`}>
-            <img src={PROFILE.avatar} alt="" className="size-9 rounded-full object-cover ring-2 ring-white" />
-            <span className="text-[17px] font-semibold tracking-tight">akidon</span>
+      <header className="sticky top-0 z-20 border-b border-black/5 bg-[#f4f2ee] px-4 pt-[max(12px,env(safe-area-inset-top))] pb-4 sm:px-8">
+        <div className="mx-auto flex max-w-6xl items-center gap-x-4">
+          <div {...e(0)} className={`${e(0).className} flex min-w-0 items-center gap-3`}>
+            <img src={PROFILE.avatar} alt="" className="size-9 shrink-0 rounded-full object-cover ring-2 ring-white" />
+            {/* 大きな見出しが上に消えたら、ここに名前が出る（iOS のナビゲーションバーと同じ） */}
+            <span key={collapsed ? 'name' : 'id'} className="swap truncate text-[17px] font-semibold tracking-tight">{collapsed ? PROFILE.name[lang] : 'akidon'}</span>
           </div>
-          <nav aria-label={lang === 'ja' ? 'ページ' : 'Pages'} {...e(1)} className={`${e(1).className} order-3 w-full sm:order-none sm:mx-auto sm:w-auto`}>
-            <GlassTabs
-              aria-label={lang === 'ja' ? 'ページ' : 'Pages'}
-              size="lg"
-              value={tab}
-              onValueChange={(v) => v && setTab(v as Tab)}
-              options={TABS.map((v) => ({ value: v, label: t.tabs[v] }))}
-            />
-          </nav>
+          <nav aria-label={pages} {...e(1)} className={`${e(1).className} mx-auto hidden sm:block`}>{tabs}</nav>
           <div {...e(2)} className={`${e(2).className} ml-auto flex items-center gap-2 sm:ml-0`}>
             <IconLink href={LINKS.github} label="GitHub" icon={Github01Icon} />
             <IconLink href={LINKS.x} label="X" icon={NewTwitterIcon} />
@@ -54,21 +114,22 @@ export function Home({ entering, onReplay }: { entering: boolean; onReplay: () =
         </div>
       </header>
 
-      <main className="relative z-10 mx-auto max-w-6xl overflow-clip">
-        {/* 4 つのページを横に並べ、タブで横に滑らせる */}
-        <div className="track flex" style={{ transform: `translateX(${-index * 100}%)` }}>
-          {TABS.map((v) => (
-            <section key={v} aria-label={t.tabs[v]} inert={v !== tab} className="w-full shrink-0 px-4 py-6 sm:px-8 sm:py-10">
-              {v === 'me' && <Me lang={lang} setLang={setLang} enterAt={entering ? e : null} />}
-              {v === 'work' && <Work lang={lang} />}
-              {v === 'make' && <Make lang={lang} />}
-              {v === 'trip' && <Trips lang={lang} active={tab === 'trip'} />}
-            </section>
-          ))}
-        </div>
+      <main className="relative z-10 mx-auto max-w-6xl px-4 sm:px-8">
+        <section id={ID.me} aria-label={t.tabs.me} className="scroll-mt-24 py-6 sm:py-10">
+          <Me lang={lang} setLang={setLang} enterAt={entering ? e : null} />
+        </section>
+        <section id={ID.work} aria-label={t.tabs.work} className="scroll-mt-24 py-6 sm:py-10">
+          <Work lang={lang} />
+        </section>
+        <section id={ID.make} aria-label={t.tabs.make} className="scroll-mt-24 py-6 sm:py-10">
+          <Make lang={lang} />
+        </section>
+        <section id={ID.trip} aria-label={t.tabs.trip} className="scroll-mt-24 py-6 sm:py-10">
+          <Trips lang={lang} active />
+        </section>
       </main>
 
-      <footer {...e(6)} className={`${e(6).className} relative z-10 mx-auto max-w-6xl px-4 pt-4 pb-[max(32px,env(safe-area-inset-bottom))] sm:px-8`}>
+      <footer {...e(6)} className={`${e(6).className} relative z-10 mx-auto max-w-6xl px-4 pt-4 pb-[calc(96px+env(safe-area-inset-bottom))] sm:px-8 sm:pb-[max(32px,env(safe-area-inset-bottom))]`}>
         <div className="flex flex-col items-stretch gap-4 rounded-[28px] bg-white/70 p-5 backdrop-blur sm:flex-row sm:items-center sm:p-6">
           <div className="w-full sm:max-w-sm">
             <GlassSlideToConfirm size="md" successLabel={t.following} resetAfter={2400} onConfirm={() => { window.open(LINKS.x, '_blank', 'noopener') }}>
@@ -94,6 +155,9 @@ export function Home({ entering, onReplay }: { entering: boolean; onReplay: () =
         <p className="mt-4 text-center text-[12px] text-neutral-500">Copyright © 2026 akidon0000.</p>
       </footer>
 
+      {/* スマホでは、iOS のタブバーのように、画面の下に浮かせる */}
+      <nav aria-label={pages} className="fixed inset-x-0 bottom-[max(14px,env(safe-area-inset-bottom))] z-30 flex justify-center sm:hidden"><div className="rounded-full bg-[#ebe8e1] p-1.5 shadow-[0_10px_30px_rgba(0,0,0,.14)]">{tabs}</div></nav>
+
       <GlassToaster title={lang === 'ja' ? 'お知らせ' : 'Notifications'} />
     </div>
   )
@@ -109,11 +173,11 @@ function Me({ lang, setLang, enterAt }: { lang: Lang; setLang: (l: Lang) => void
   return (
     <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_340px] lg:items-start">
       <div {...at(3)}>
-        <GlassCard live className="rounded-[36px] p-7 sm:p-10">
+        <GlassCard className="rounded-[36px] p-7 sm:p-10">
           <div className="flex items-center gap-5">
             <img src={PROFILE.avatar} alt={lang === 'ja' ? 'あきどんの写真' : 'Photo of Akidon'} className="size-20 rounded-full object-cover sm:size-24" />
             <div className="min-w-0">
-              <h1 className="text-[28px] leading-tight font-semibold tracking-tight sm:text-[40px]">{PROFILE.name[lang]}</h1>
+              <h1 id="large-title" className="text-[30px] leading-tight font-bold tracking-tight sm:text-[48px]">{PROFILE.name[lang]}</h1>
               <p className="mt-1 text-[15px] text-neutral-600 [word-break:keep-all]">{PROFILE.aka[lang]}</p>
             </div>
           </div>
@@ -164,7 +228,7 @@ function Work({ lang }: { lang: Lang }) {
       </aside>
 
       <div className="relative">
-        <GlassCard live className="overflow-hidden rounded-[36px]">
+        <GlassCard className="overflow-hidden rounded-[36px]">
           <div key={i} className="swap">
             {y.photo
               ? <img src={y.photo} alt={y.title[lang]} className="h-56 w-full object-cover sm:h-80" />
@@ -206,7 +270,7 @@ function Make({ lang }: { lang: Lang }) {
         </div>
       </div>
 
-      <GlassCard live className="overflow-hidden rounded-[36px]">
+      <GlassCard className="overflow-hidden rounded-[36px]">
         <div key={id} className="swap grid sm:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
           <div className="relative flex min-h-56 items-end p-7 sm:min-h-80" style={{ background: `radial-gradient(120% 120% at 0% 0%, ${tool.color}, #111 70%)` }}>
             <div>
@@ -266,7 +330,7 @@ function Trips({ lang, active }: { lang: Lang; active: boolean }) {
           ))}
         </ul>
         <div className="pointer-events-none absolute inset-x-4 bottom-4 flex justify-center sm:inset-x-auto sm:left-6">
-          <GlassCard live className="pointer-events-auto w-full max-w-xs rounded-[24px] px-5 py-4">
+          <GlassCard className="pointer-events-auto w-full max-w-xs rounded-[24px] px-5 py-4">
             <div key={v} className="swap">
               <p className="text-[12px] text-neutral-600 tabular-nums">{trip.date}</p>
               <p className="text-[20px] font-semibold tracking-tight">{trip.place[lang]}</p>
@@ -304,21 +368,13 @@ function Control({ label, children }: { label: string; children: ReactNode }) {
   )
 }
 
-/** 背景の写真の壁。ゆっくり流れ、ガラスが曲げるものになる。上に白いもやを掛けて文字を読みやすくする */
+/** 背景の写真の壁。ページと一緒にスクロールし、それ自体は動かない（ガラスが後ろの絵を使い回せて、ちらつかない）。上に白いもやを掛けて文字を読みやすくする */
 function PhotoWall() {
-  const rows = [TRIPS.slice(0, 5), TRIPS.slice(4), TRIPS.slice(2, 7)]
+  const photos = [...TRIPS, ...TRIPS, ...TRIPS, ...TRIPS]
   return (
-    <div aria-hidden className="pointer-events-none fixed inset-0 -z-0 overflow-hidden">
-      <div className="absolute inset-0 flex flex-col justify-center gap-4 opacity-90">
-        {rows.map((row, r) => (
-          <div key={r} data-glass-marquee className="flex w-max gap-4" style={{ ['--glass-marquee-duration' as string]: `${90 + r * 25}s`, animationDirection: r % 2 ? 'reverse' : undefined } as CSSProperties}>
-            {[0, 1].map((half) => (
-              <div key={half} className="flex gap-4">
-                {row.map((x, n) => <img key={half + x.photo + n} src={x.photo} alt="" className="h-[30vh] w-[22vh] rounded-[28px] object-cover" />)}
-              </div>
-            ))}
-          </div>
-        ))}
+    <div aria-hidden className="pointer-events-none absolute inset-0 -z-0 overflow-hidden">
+      <div className="grid grid-cols-[repeat(auto-fill,minmax(150px,1fr))] gap-4 p-4 opacity-90">
+        {photos.map((x, n) => <img key={x.photo + n} src={x.photo} alt="" loading="lazy" className="aspect-[3/4] w-full rounded-[28px] object-cover" />)}
       </div>
       <div className="absolute inset-0 bg-[#f4f2ee]/[.86]" />
     </div>
