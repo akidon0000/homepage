@@ -1,6 +1,6 @@
 import { HugeiconsIcon } from '@hugeicons/react'
 import { Airplane01Icon, ArrowRight01Icon, Calendar01Icon, Copy01Icon, Github01Icon, HammerIcon, NewTwitterIcon, UserIcon } from '@hugeicons/core-free-icons'
-import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from 'react'
 
 import { GlassBadge, GlassButton, GlassButtonGroup, GlassButtonGroupItem, GlassCard, GlassLens, GlassSlideToConfirm } from '@/components/liquid-glass'
 import { RangeSlider } from '@/components/liquid-glass/controls/RangeSlider'
@@ -260,8 +260,8 @@ function Work({ lang }: { lang: Lang }) {
         <GlassCard className="overflow-hidden rounded-[36px]">
           <div key={i} className="swap">
             {y.photo
-              ? <img src={y.photo} alt={y.title[lang]} className="h-56 w-full object-cover sm:h-80" />
-              : <div className="flex h-56 items-end bg-[#111] p-7 sm:h-80"><span className="text-[64px] leading-none font-semibold tracking-tight text-white sm:text-[96px]">2027</span></div>}
+              ? <img src={y.photo} alt={y.title[lang]} data-tone="mixed" className="h-56 w-full object-cover sm:h-80" />
+              : <div data-tone="dark" className="flex h-56 items-end bg-[#111] p-7 sm:h-80"><span className="text-[64px] leading-none font-semibold tracking-tight text-white sm:text-[96px]">2027</span></div>}
             <div className="p-7 sm:p-9">
               <p className="text-[15px] font-semibold text-[#0a6cff] tabular-nums">{yearLabel}</p>
               <h3 className="mt-1 text-[28px] leading-tight font-semibold tracking-tight sm:text-[34px]">{y.title[lang]}</h3>
@@ -301,7 +301,7 @@ function Make({ lang }: { lang: Lang }) {
 
       <GlassCard className="overflow-hidden rounded-[36px]">
         <div key={id} className="swap grid sm:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
-          <div className="relative flex min-h-56 items-end p-7 sm:min-h-80" style={{ background: `radial-gradient(120% 120% at 0% 0%, ${ACCENT}, #111 70%)` }}>
+          <div data-tone="dark" className="relative flex min-h-56 items-end p-7 sm:min-h-80" style={{ background: `radial-gradient(120% 120% at 0% 0%, ${ACCENT}, #111 70%)` }}>
             <div>
               <span className="rounded-full bg-white/20 px-3 py-1 text-[12px] font-semibold text-white">{tool.kind}</span>
               <p className="mt-3 text-[34px] leading-none font-semibold tracking-tight text-white sm:text-[44px]">{tool.name}</p>
@@ -349,7 +349,7 @@ function Trips({ lang, active }: { lang: Lang; active: boolean }) {
       </div>
 
       <div className="relative overflow-clip rounded-[36px]">
-        <ul className="track flex gap-4" style={{ transform: `translateX(${-offset}px)` }} aria-label={t.trip}>
+        <ul data-tone="mixed" className="track flex gap-4" style={{ transform: `translateX(${-offset}px)` }} aria-label={t.trip}>
           {TRIPS.map((x, n) => (
             <li key={x.photo + n} className="shrink-0" style={{ width: PHOTO_W }}>
               <button type="button" onClick={() => setV(n)} tabIndex={active ? 0 : -1} aria-label={`${x.place[lang]}、${x.date}`} aria-current={n === v} className="block w-full rounded-[28px] focus-visible:ring-4 focus-visible:ring-[#3291FF] focus-visible:outline-none">
@@ -375,19 +375,61 @@ function Trips({ lang, active }: { lang: Lang; active: boolean }) {
 /* ---------- 部品 ---------- */
 type IconLinkProps = { href: string; label: string; className?: string } & ({ icon: Parameters<typeof HugeiconsIcon>[0]['icon']; image?: never } | { image: string; icon?: never })
 
+/** 下のタブバーの見た目。後ろの明るさ（light、写真などの mixed、dark）に合わせて、面と文字の色を替える */
+type Tone = 'light' | 'mixed' | 'dark'
+const SKIN: Record<Tone, { bar: string; idle: string; on: string; travel: string; highlight: string }> = {
+  light: { bar: 'border-white/70 bg-white/40 shadow-[0_10px_34px_rgba(0,0,0,.14),inset_0_1px_0_rgba(255,255,255,.9),inset_0_-1px_0_rgba(255,255,255,.35)]', idle: 'text-neutral-600 hover:text-neutral-900', on: 'text-neutral-900', travel: '[[data-glass-traveling]_&]:text-neutral-500', highlight: 'bg-white' },
+  // 写真など、明るさがまちまちの後ろ: 白を濃くして、どの色の上でも読めるようにする
+  mixed: { bar: 'border-white/80 bg-white/75 shadow-[0_10px_34px_rgba(0,0,0,.18),inset_0_1px_0_rgba(255,255,255,.95)]', idle: 'text-neutral-600 hover:text-neutral-900', on: 'text-neutral-900', travel: '[[data-glass-traveling]_&]:text-neutral-500', highlight: 'bg-white' },
+  dark: { bar: 'border-white/25 bg-neutral-900/45 shadow-[0_10px_34px_rgba(0,0,0,.35),inset_0_1px_0_rgba(255,255,255,.28)]', idle: 'text-white/70 hover:text-white', on: 'text-white', travel: '[[data-glass-traveling]_&]:text-white/60', highlight: 'bg-white/25' },
+}
+
+/**
+ * タブバーの後ろにあるものの明るさ。data-tone="dark" か "mixed" の印が付いた所と、バーの重なる面積で決める。
+ * 暗い所が 4 割以上なら dark、暗い所と写真の所とで 3 割以上なら mixed、それ以外は light。
+ */
+function useToneBehind(ref: RefObject<HTMLElement | null>): Tone {
+  const [tone, setTone] = useState<Tone>('light')
+  useEffect(() => {
+    let raf = 0
+    const read = () => {
+      raf = 0
+      const bar = ref.current?.getBoundingClientRect()
+      if (!bar) return
+      const area = bar.width * bar.height
+      const sum = { dark: 0, mixed: 0 }
+      document.querySelectorAll<HTMLElement>('[data-tone]').forEach((n) => {
+        const r = n.getBoundingClientRect()
+        const w = Math.min(r.right, bar.right) - Math.max(r.left, bar.left)
+        const h = Math.min(r.bottom, bar.bottom) - Math.max(r.top, bar.top)
+        if (w > 0 && h > 0) sum[n.dataset.tone === 'dark' ? 'dark' : 'mixed'] += w * h
+      })
+      setTone(sum.dark / area > 0.4 ? 'dark' : (sum.dark + sum.mixed) / area > 0.3 ? 'mixed' : 'light')
+    }
+    const on = () => { if (!raf) raf = requestAnimationFrame(read) }
+    read()
+    window.addEventListener('scroll', on, { passive: true })
+    window.addEventListener('resize', on)
+    return () => { window.removeEventListener('scroll', on); window.removeEventListener('resize', on); if (raf) cancelAnimationFrame(raf) }
+  }, [ref])
+  return tone
+}
+
 /**
  * 下のタブバー。iOS と同じく、アイコンの下に言葉を置く縦並びにする。
  * GlassTabs は項目の高さが固定なので、自前の並びに、ガラスのレンズ（GlassLens）だけを付ける。
  * レンズの決まり: 入れ物は relative isolate で data-glass-host、最初の子が GlassLens、項目は role="tab"、選ばれた項目の中に data-glass-highlight。
  */
 function TabBar({ tab, go, label, t }: { tab: Tab; go: (t: Tab) => void; label: string; t: (typeof UI)[Lang] }) {
+  const ref = useRef<HTMLDivElement>(null)
+  const skin = SKIN[useToneBehind(ref)]
   const move = (from: number, step: number) => {
     const next = TABS[(from + step + TABS.length) % TABS.length]
     go(next)
     requestAnimationFrame(() => document.getElementById(`tab-${next}`)?.focus())
   }
   return (
-    <div role="tablist" aria-label={label} data-glass-host="" className="relative isolate flex w-full max-w-[480px] items-center rounded-full border border-white/70 bg-white/40 p-1 shadow-[0_10px_34px_rgba(0,0,0,.14),inset_0_1px_0_rgba(255,255,255,.9),inset_0_-1px_0_rgba(255,255,255,.35)] backdrop-blur-[14px] backdrop-saturate-[1.7]">
+    <div ref={ref} role="tablist" aria-label={label} data-glass-host="" className={`relative isolate flex w-full max-w-[480px] items-center rounded-full border p-1 backdrop-blur-[14px] backdrop-saturate-[1.7] transition-[background-color,border-color,box-shadow] duration-300 ${skin.bar}`}>
       <GlassLens value={tab} />
       {TABS.map((v, i) => {
         const selected = v === tab
@@ -405,10 +447,10 @@ function TabBar({ tab, go, label, t }: { tab: Tab; go: (t: Tab) => void; label: 
               if (e.key === 'ArrowLeft') { e.preventDefault(); move(i, -1) }
             }}
             className={`relative inline-flex min-w-0 flex-1 cursor-pointer flex-col items-center justify-center gap-[3px] rounded-full py-[7px] text-[10px] leading-none font-semibold whitespace-nowrap transition-colors duration-200 outline-none select-none focus-visible:ring-2 focus-visible:ring-[#3291FF] sm:text-[11px] [&_svg]:size-6 [&_svg]:shrink-0 [[data-glass-moving]_&]:transition-none ${
-              selected ? 'text-neutral-900 [[data-glass-traveling]_&]:text-neutral-500' : 'text-neutral-500 hover:text-neutral-900'
+              selected ? `${skin.on} ${skin.travel}` : skin.idle
             }`}
           >
-            {selected && <span aria-hidden data-glass-highlight="" className="absolute inset-0 rounded-full bg-white [[data-glass-moving]_&]:opacity-0" />}
+            {selected && <span aria-hidden data-glass-highlight="" className={`absolute inset-0 rounded-full ${skin.highlight} [[data-glass-moving]_&]:opacity-0`} />}
             <span className="relative z-20 flex">{selected ? (() => { const Filled = FILLED_TAB_ICON[v]; return <Filled /> })() : <HugeiconsIcon icon={TAB_ICON[v]} />}</span>
             <span className="relative z-20">{t.tabs[v]}</span>
           </button>
