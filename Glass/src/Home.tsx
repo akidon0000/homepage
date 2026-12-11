@@ -7,10 +7,11 @@ import { RangeSlider } from '@/components/liquid-glass/controls/RangeSlider'
 import { Switch } from '@/components/liquid-glass/controls/Switch'
 import { GlassToaster, toast } from '@/components/liquid-glass/glass-toast'
 
+import { FILLED_TAB_ICON } from './TabIcons'
 import { ACCENT } from './theme'
 import { ABOUT, COMMUNITY, LINKS, PROFILE, TIMELINE, TOOLS, TRIPS, UI, type Lang } from './content'
 
-type Tab = 'me' | 'work' | 'make' | 'trip'
+export type Tab = 'me' | 'work' | 'make' | 'trip'
 // ページは縦に並べ、タブは「目次」。押すとその節へ飛び、スクロールに合わせてレンズが動く
 const TABS: Tab[] = ['me', 'work', 'make', 'trip']
 const ID: Record<Tab, string> = { me: 'me', work: 'work', make: 'make', trip: 'trip' }
@@ -128,7 +129,7 @@ export function Home({ entering, onReplay }: { entering: boolean; onReplay: () =
         </section>
       </main>
 
-      <footer {...e(6)} className={`${e(6).className} relative z-10 mx-auto max-w-6xl px-4 pt-4 pb-[calc(124px+env(safe-area-inset-bottom))] sm:px-8`}>
+      <footer {...e(6)} className={`${e(6).className} relative z-10 mx-auto max-w-6xl px-4 pt-4 pb-[calc(108px+env(safe-area-inset-bottom))] sm:px-8`}>
         <div className="flex flex-col items-stretch gap-4 rounded-[28px] bg-white/70 p-5 backdrop-blur sm:flex-row sm:items-center sm:p-6">
           <div className="w-full sm:max-w-sm">
             <GlassSlideToConfirm size="md" successLabel={t.following} resetAfter={2400} onConfirm={() => { window.open(LINKS.x, '_blank', 'noopener') }}>
@@ -158,7 +159,7 @@ export function Home({ entering, onReplay }: { entering: boolean; onReplay: () =
       <nav aria-label={pages} className="fixed inset-x-0 bottom-[max(14px,env(safe-area-inset-bottom))] z-30 flex justify-center px-4">{tabs}</nav>
 
       {spot === 'c' && (
-        <div className="fixed right-4 bottom-[calc(max(14px,env(safe-area-inset-bottom))+100px)] z-30 rounded-full bg-[#ebe8e1] p-1.5 shadow-[0_10px_30px_rgba(0,0,0,.14)] sm:right-8">
+        <div className="fixed right-4 bottom-[calc(max(14px,env(safe-area-inset-bottom))+84px)] z-30 rounded-full bg-[#ebe8e1] p-1.5 shadow-[0_10px_30px_rgba(0,0,0,.14)] sm:right-8">
           <GlassButton size="lg" className="w-12 !px-0 font-semibold" aria-label={lang === 'ja' ? 'English にする' : '日本語にする'} aria-pressed={lang === 'en'} onClick={() => setLang(lang === 'ja' ? 'en' : 'ja')}>
             {lang === 'ja' ? 'EN' : 'JA'}
           </GlassButton>
@@ -363,7 +364,7 @@ function TabBar({ tab, go, label, t }: { tab: Tab; go: (t: Tab) => void; label: 
     requestAnimationFrame(() => document.getElementById(`tab-${next}`)?.focus())
   }
   return (
-    <div role="tablist" aria-label={label} data-glass-host="" className="relative isolate flex w-full max-w-[480px] items-center rounded-full bg-[#ebe8e1] p-1.5 shadow-[0_10px_30px_rgba(0,0,0,.14)]">
+    <div role="tablist" aria-label={label} data-glass-host="" className="relative isolate flex w-full max-w-[480px] items-center rounded-full bg-[#ebe8e1] p-1 shadow-[0_10px_30px_rgba(0,0,0,.14)]">
       <GlassLens value={tab} />
       {TABS.map((v, i) => {
         const selected = v === tab
@@ -380,12 +381,12 @@ function TabBar({ tab, go, label, t }: { tab: Tab; go: (t: Tab) => void; label: 
               if (e.key === 'ArrowRight') { e.preventDefault(); move(i, 1) }
               if (e.key === 'ArrowLeft') { e.preventDefault(); move(i, -1) }
             }}
-            className={`relative inline-flex min-w-0 flex-1 cursor-pointer flex-col items-center justify-center gap-1 rounded-full py-2 text-[10px] leading-none font-semibold whitespace-nowrap transition-colors duration-200 outline-none select-none focus-visible:ring-2 focus-visible:ring-[#3291FF] sm:text-[11px] [&_svg]:size-[26px] [&_svg]:shrink-0 [[data-glass-moving]_&]:transition-none ${
-              selected ? 'text-[#0a6cff] [[data-glass-traveling]_&]:text-neutral-500' : 'text-neutral-500 hover:text-neutral-900'
+            className={`relative inline-flex min-w-0 flex-1 cursor-pointer flex-col items-center justify-center gap-[3px] rounded-full py-[7px] text-[10px] leading-none font-semibold whitespace-nowrap transition-colors duration-200 outline-none select-none focus-visible:ring-2 focus-visible:ring-[#3291FF] sm:text-[11px] [&_svg]:size-6 [&_svg]:shrink-0 [[data-glass-moving]_&]:transition-none ${
+              selected ? 'text-neutral-900 [[data-glass-traveling]_&]:text-neutral-500' : 'text-neutral-500 hover:text-neutral-900'
             }`}
           >
             {selected && <span aria-hidden data-glass-highlight="" className="absolute inset-0 rounded-full bg-white [[data-glass-moving]_&]:opacity-0" />}
-            <span className="relative z-20 flex"><HugeiconsIcon icon={TAB_ICON[v]} /></span>
+            <span className="relative z-20 flex">{selected ? (() => { const Filled = FILLED_TAB_ICON[v]; return <Filled /> })() : <HugeiconsIcon icon={TAB_ICON[v]} />}</span>
             <span className="relative z-20">{t.tabs[v]}</span>
           </button>
         )
