@@ -8,7 +8,7 @@ import { Switch } from '@/components/liquid-glass/controls/Switch'
 import { GlassToaster, toast } from '@/components/liquid-glass/glass-toast'
 
 import { FILLED_TAB_ICON } from './TabIcons'
-import { ACCENT } from './theme'
+import { ACCENT, SWITCH_ON } from './theme'
 import { ABOUT, COMMUNITY, LINKS, PROFILE, TIMELINE, TOOLS, TRIPS, UI, type Lang } from './content'
 
 export type Tab = 'me' | 'work' | 'make' | 'trip'
@@ -182,7 +182,7 @@ export function Home({ entering, onReplay }: { entering: boolean; onReplay: () =
       <nav aria-label={pages} className="fixed inset-x-0 bottom-[max(14px,env(safe-area-inset-bottom))] z-30 flex justify-center px-4">{tabs}</nav>
 
       {spot === 'c' && (
-        <div className="fixed right-4 bottom-[calc(max(14px,env(safe-area-inset-bottom))+84px)] z-30 rounded-full bg-[#ebe8e1] p-1.5 shadow-[0_10px_30px_rgba(0,0,0,.14)] sm:right-8">
+        <div className="fixed right-4 bottom-[calc(max(14px,env(safe-area-inset-bottom))+84px)] z-30 rounded-full border border-white/70 bg-white/40 p-1 shadow-[0_10px_34px_rgba(0,0,0,.14),inset_0_1px_0_rgba(255,255,255,.9)] backdrop-blur-[14px] backdrop-saturate-[1.7] sm:right-8">
           <GlassButton size="lg" className="w-12 !px-0 font-semibold" aria-label={lang === 'ja' ? 'English にする' : '日本語にする'} aria-pressed={lang === 'en'} onClick={() => setLang(lang === 'ja' ? 'en' : 'ja')}>
             {lang === 'ja' ? 'EN' : 'JA'}
           </GlassButton>
@@ -387,7 +387,7 @@ function TabBar({ tab, go, label, t }: { tab: Tab; go: (t: Tab) => void; label: 
     requestAnimationFrame(() => document.getElementById(`tab-${next}`)?.focus())
   }
   return (
-    <div role="tablist" aria-label={label} data-glass-host="" className="relative isolate flex w-full max-w-[480px] items-center rounded-full bg-[#ebe8e1] p-1 shadow-[0_10px_30px_rgba(0,0,0,.14)]">
+    <div role="tablist" aria-label={label} data-glass-host="" className="relative isolate flex w-full max-w-[480px] items-center rounded-full border border-white/70 bg-white/40 p-1 shadow-[0_10px_34px_rgba(0,0,0,.14),inset_0_1px_0_rgba(255,255,255,.9),inset_0_-1px_0_rgba(255,255,255,.35)] backdrop-blur-[14px] backdrop-saturate-[1.7]">
       <GlassLens value={tab} />
       {TABS.map((v, i) => {
         const selected = v === tab
@@ -422,7 +422,7 @@ function TabBar({ tab, go, label, t }: { tab: Tab; go: (t: Tab) => void; label: 
 function LangToggle({ lang, setLang }: { lang: Lang; setLang: (l: Lang) => void }) {
   return (
     <div title={lang === 'ja' ? 'English にする' : '日本語にする'}>
-      <Switch theme="light" size="sm" labelSide="left" label="EN" checked={lang === 'en'} onChange={(on) => setLang(on ? 'en' : 'ja')} />
+      <Switch theme="light" size="sm" color={SWITCH_ON} labelSide="left" label="EN" checked={lang === 'en'} onChange={(on) => setLang(on ? 'en' : 'ja')} />
     </div>
   )
 }
