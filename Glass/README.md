@@ -16,7 +16,7 @@ npm run build    # dist/ に静的なファイルを書き出す
 | ファイル | 中身 |
 |---|---|
 | `src/Hello.tsx` | 最初の「こんにちは」。いろいろな言葉のあいさつが順に出る。つまみを右へ滑らせると、左から色の波が来てホームへ移る（`GlassSlideToConfirm` と `sweepPage`） |
-| `src/Home.tsx` | ホーム。タブ（わたし、活動、つくる、旅）で横に滑る 4 つのページ |
+| `src/Home.tsx` | ホーム。わたし、活動、つくる、旅を縦に並べた 1 枚のページ。下のタブバーは、その節へ飛ぶ目次 |
 | `src/content.ts` | 載せる中身。日本語と英語。公開している事実だけを書く |
 | `src/components/liquid-glass/` | Liquid Glass UI のファイル（MIT。`LICENSE`、取り込んだコミットは `UPSTREAM`） |
 
