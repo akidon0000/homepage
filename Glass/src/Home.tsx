@@ -1,6 +1,6 @@
 import { HugeiconsIcon } from '@hugeicons/react'
 import { Airplane01Icon, ArrowRight01Icon, Calendar01Icon, CodeIcon, Copy01Icon, Github01Icon, NewTwitterIcon, UserIcon } from '@hugeicons/core-free-icons'
-import { useEffect, useMemo, useState, type CSSProperties } from 'react'
+import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from 'react'
 
 import { GlassBadge, GlassButton, GlassButtonGroup, GlassButtonGroupItem, GlassCard, GlassSlideToConfirm, GlassTabs } from '@/components/liquid-glass'
 import { RangeSlider } from '@/components/liquid-glass/controls/RangeSlider'
@@ -18,6 +18,13 @@ const ID: Record<Tab, string> = { me: 'me', work: 'work', make: 'make', trip: 't
 const TAB_ICON = { me: UserIcon, work: Calendar01Icon, make: CodeIcon, trip: Airplane01Icon }
 /** 入りの演出: ホームに来たときだけ、要素が右から順に流れ込む */
 const enter = (on: boolean, i: number) => (on ? { className: 'enter-x', style: { ['--d' as string]: `${120 + i * 90}ms` } as CSSProperties } : { className: '', style: undefined })
+
+// English のトグルの置き方を見比べる。?toggle=a（上のバーの右端）、b（わたしのカードの右上）、c（タブバーの上の丸いボタン）
+type ToggleSpot = 'a' | 'b' | 'c'
+const toggleSpot = (): ToggleSpot => {
+  const v = new URLSearchParams(window.location.search).get('toggle')
+  return v === 'b' || v === 'c' ? v : 'a'
+}
 
 const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 
@@ -61,6 +68,7 @@ function useActiveSection(): [Tab, (t: Tab) => void] {
 export function Home({ entering, onReplay }: { entering: boolean; onReplay: () => void }) {
   const [tab, go] = useActiveSection()
   const [lang, setLang] = useState<Lang>('ja')
+  const spot = useMemo(toggleSpot, [])
   const t = UI[lang]
 
   useEffect(() => { document.documentElement.lang = lang }, [lang])
@@ -75,6 +83,7 @@ export function Home({ entering, onReplay }: { entering: boolean; onReplay: () =
   }, [])
 
   const e = (i: number) => enter(entering, i)
+  const toggle = <LangToggle lang={lang} setLang={setLang} />
   const pages = lang === 'ja' ? 'ページ' : 'Pages'
   const tabs = (
     <GlassTabs aria-label={pages} size="lg" value={tab} onValueChange={(v) => v && go(v as Tab)} options={TABS.map((v) => ({ value: v, label: t.tabs[v], icon: <HugeiconsIcon icon={TAB_ICON[v]} /> }))} />
@@ -97,17 +106,18 @@ export function Home({ entering, onReplay }: { entering: boolean; onReplay: () =
             <span className="text-[17px] font-semibold tracking-tight">akidon</span>
           </button>
           <div {...e(2)} className={`${e(2).className} ml-auto flex items-center gap-2`}>
+            {spot === 'a' && <div className="mr-1 sm:mr-3">{toggle}</div>}
             <IconLink href={LINKS.github} label="GitHub" icon={Github01Icon} />
             <IconLink href={LINKS.x} label="X" icon={NewTwitterIcon} />
             <IconLink href={LINKS.note} label="note" image="icons/note.png" />
-            <IconLink href={LINKS.speakerdeck} label="Speaker Deck" image="icons/speakerdeck.png" />
+            <IconLink href={LINKS.speakerdeck} label="Speaker Deck" image="icons/speakerdeck.png" className={spot === 'a' ? 'max-[430px]:hidden' : ''} />
           </div>
         </div>
       </header>
 
       <main className="relative z-10 mx-auto max-w-6xl px-4 sm:px-8">
         <section id={ID.me} aria-label={t.tabs.me} className="scroll-mt-24 py-6 sm:py-10">
-          <Me lang={lang} setLang={setLang} enterAt={entering ? e : null} />
+          <Me lang={lang} toggle={spot === 'b' ? toggle : null} enterAt={entering ? e : null} />
         </section>
         <section id={ID.work} aria-label={t.tabs.work} className="scroll-mt-24 py-6 sm:py-10">
           <Work lang={lang} />
@@ -149,20 +159,29 @@ export function Home({ entering, onReplay }: { entering: boolean; onReplay: () =
       {/* iOS のタブバーのように、どの画面の幅でも、画面の下に浮かせる */}
       <nav aria-label={pages} className="fixed inset-x-0 bottom-[max(14px,env(safe-area-inset-bottom))] z-30 flex justify-center"><div className="rounded-full bg-[#ebe8e1] p-1.5 shadow-[0_10px_30px_rgba(0,0,0,.14)]">{tabs}</div></nav>
 
+      {spot === 'c' && (
+        <div className="fixed right-4 bottom-[calc(max(14px,env(safe-area-inset-bottom))+76px)] z-30 rounded-full bg-[#ebe8e1] p-1.5 shadow-[0_10px_30px_rgba(0,0,0,.14)] sm:right-8">
+          <GlassButton size="lg" className="w-12 !px-0 font-semibold" aria-label={lang === 'ja' ? 'English にする' : '日本語にする'} aria-pressed={lang === 'en'} onClick={() => setLang(lang === 'ja' ? 'en' : 'ja')}>
+            {lang === 'ja' ? 'EN' : 'JA'}
+          </GlassButton>
+        </div>
+      )}
+
       <GlassToaster title={lang === 'ja' ? 'お知らせ' : 'Notifications'} />
     </div>
   )
 }
 
 /* ---------- わたし ---------- */
-function Me({ lang, setLang, enterAt }: { lang: Lang; setLang: (l: Lang) => void; enterAt: ((i: number) => { className: string; style?: CSSProperties }) | null }) {
+function Me({ lang, toggle, enterAt }: { lang: Lang; toggle: ReactNode; enterAt: ((i: number) => { className: string; style?: CSSProperties }) | null }) {
   const t = UI[lang]
   const at = (i: number) => enterAt?.(i) ?? { className: '', style: undefined }
   const body = ABOUT[lang]
   return (
-    <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_340px] lg:items-start">
+    <div className="grid gap-6">
       <div {...at(3)}>
         <GlassCard className="rounded-[36px] p-7 sm:p-10">
+          {toggle && <div className="-mt-1 mb-4 flex justify-end sm:-mt-3">{toggle}</div>}
           <div className="flex items-center gap-5">
             <img src={PROFILE.avatar} alt={lang === 'ja' ? 'あきどんの写真' : 'Photo of Akidon'} className="size-20 rounded-full object-cover sm:size-24" />
             <div className="min-w-0">
@@ -188,10 +207,6 @@ function Me({ lang, setLang, enterAt }: { lang: Lang; setLang: (l: Lang) => void
         </GlassCard>
       </div>
 
-      <aside {...at(4)} className={`${at(4).className} rounded-[28px] bg-white/75 p-5 backdrop-blur sm:p-6 [&>div]:flex [&>div]:w-full [&>div]:justify-between`} aria-label={lang === 'ja' ? '言葉' : 'Language'}>
-        {/* iOS の設定のように、説明は左、ボタンは右 */}
-        <Switch theme="light" labelSide="left" label={t.english} checked={lang === 'en'} onChange={(on) => setLang(on ? 'en' : 'ja')} />
-      </aside>
     </div>
   )
 }
@@ -336,12 +351,21 @@ function Trips({ lang, active }: { lang: Lang; active: boolean }) {
 }
 
 /* ---------- 部品 ---------- */
-type IconLinkProps = { href: string; label: string } & ({ icon: Parameters<typeof HugeiconsIcon>[0]['icon']; image?: never } | { image: string; icon?: never })
+type IconLinkProps = { href: string; label: string; className?: string } & ({ icon: Parameters<typeof HugeiconsIcon>[0]['icon']; image?: never } | { image: string; icon?: never })
+
+/** 言語の切り替え。小さなトグルボタンに「EN」を添える。押すとページ全体が英語になる */
+function LangToggle({ lang, setLang }: { lang: Lang; setLang: (l: Lang) => void }) {
+  return (
+    <div title={lang === 'ja' ? 'English にする' : '日本語にする'}>
+      <Switch theme="light" size="sm" labelSide="left" label="EN" checked={lang === 'en'} onChange={(on) => setLang(on ? 'en' : 'ja')} />
+    </div>
+  )
+}
 
 /** アイコンだけのリンク。GitHub と X は線のアイコン、note と Speaker Deck はそれぞれのサイトのアイコンの画像を使う */
-function IconLink({ href, label, icon, image }: IconLinkProps) {
+function IconLink({ href, label, icon, image, className = '' }: IconLinkProps) {
   return (
-    <GlassButton asChild className="w-10 !px-0" aria-label={label}>
+    <GlassButton asChild className={`w-10 !px-0 ${className}`} aria-label={label}>
       <a href={href} target="_blank" rel="noopener" aria-label={label}>
         {image
           ? <img src={`${import.meta.env.BASE_URL}${image}`} alt="" width={22} height={22} className="size-[22px] rounded-md object-cover" />
