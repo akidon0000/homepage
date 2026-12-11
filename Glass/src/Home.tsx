@@ -85,7 +85,8 @@ export function Home({ entering, onReplay }: { entering: boolean; onReplay: () =
     <div className="relative min-h-dvh overflow-x-clip">
       <PhotoWall />
 
-      <header className="sticky top-0 z-20 border-b border-black/5 bg-[#f4f2ee]/55 px-4 pt-[max(12px,env(safe-area-inset-top))] pb-4 backdrop-blur-[6px] backdrop-saturate-150 sm:px-8">
+      <header className="sticky top-0 z-20 border-b border-black/5 bg-[#f4f2ee]/55 px-4 pt-[max(12px,env(safe-area-inset-top))] pb-4 sm:px-8">
+        <EdgeBlur />
         <div className="mx-auto flex max-w-6xl items-center gap-x-4">
           <button
             type="button"
@@ -357,6 +358,30 @@ function Control({ label, children }: { label: string; children: ReactNode }) {
     <div className="space-y-2">
       <p className="text-[13px] font-semibold text-neutral-600">{label}</p>
       {children}
+    </div>
+  )
+}
+
+/**
+ * 上のバーのぼかし。上ほど強く（6px）、下にいくほど弱くなる。
+ * ぼかしの強さの違う 3 枚を重ね、それぞれ下に向かって消えるマスクを掛ける（重なるぼかしは足し合わさる）。
+ * ガラスのエンジンはマスクを読めないので、この層は読み飛ばす（data-glass-skip）。ガラスは、ぼかす前の後ろのページを曲げる。
+ */
+const EDGE_BLUR = [
+  { px: 1.5, mask: 'none' },
+  { px: 2.5, mask: 'linear-gradient(to bottom, #000 0%, #000 35%, transparent 80%)' },
+  { px: 5, mask: 'linear-gradient(to bottom, #000 0%, #000 15%, transparent 60%)' },
+] as const
+function EdgeBlur() {
+  return (
+    <div aria-hidden data-glass-skip className="pointer-events-none absolute inset-0 -z-10">
+      {EDGE_BLUR.map((l) => (
+        <div
+          key={l.px}
+          className="absolute inset-0"
+          style={{ backdropFilter: `blur(${l.px}px)`, WebkitBackdropFilter: `blur(${l.px}px)`, maskImage: l.mask, WebkitMaskImage: l.mask }}
+        />
+      ))}
     </div>
   )
 }
