@@ -1,5 +1,5 @@
 import { HugeiconsIcon } from '@hugeicons/react'
-import { ArrowRight01Icon, Copy01Icon, Github01Icon, NewTwitterIcon, Note01Icon, Presentation01Icon } from '@hugeicons/core-free-icons'
+import { ArrowRight01Icon, Copy01Icon, Github01Icon, NewTwitterIcon } from '@hugeicons/core-free-icons'
 import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from 'react'
 
 import { GlassBadge, GlassButton, GlassButtonGroup, GlassButtonGroupItem, GlassCard, GlassSlideToConfirm, GlassTabs } from '@/components/liquid-glass'
@@ -48,8 +48,8 @@ export function Home({ entering, onReplay }: { entering: boolean; onReplay: () =
           <div {...e(2)} className={`${e(2).className} ml-auto flex items-center gap-2 sm:ml-0`}>
             <IconLink href={LINKS.github} label="GitHub" icon={Github01Icon} />
             <IconLink href={LINKS.x} label="X" icon={NewTwitterIcon} />
-            <IconLink href={LINKS.note} label="note" icon={Note01Icon} />
-            <IconLink href={LINKS.speakerdeck} label="Speaker Deck" icon={Presentation01Icon} />
+            <IconLink href={LINKS.note} label="note" image="icons/note.png" />
+            <IconLink href={LINKS.speakerdeck} label="Speaker Deck" image="icons/speakerdeck.png" />
           </div>
         </div>
       </header>
@@ -280,10 +280,17 @@ function Trips({ lang, active }: { lang: Lang; active: boolean }) {
 }
 
 /* ---------- 部品 ---------- */
-function IconLink({ href, label, icon }: { href: string; label: string; icon: Parameters<typeof HugeiconsIcon>[0]['icon'] }) {
+type IconLinkProps = { href: string; label: string } & ({ icon: Parameters<typeof HugeiconsIcon>[0]['icon']; image?: never } | { image: string; icon?: never })
+
+/** アイコンだけのリンク。GitHub と X は線のアイコン、note と Speaker Deck はそれぞれのサイトのアイコンの画像を使う */
+function IconLink({ href, label, icon, image }: IconLinkProps) {
   return (
     <GlassButton asChild className="w-10 !px-0" aria-label={label}>
-      <a href={href} target="_blank" rel="noopener" aria-label={label}><HugeiconsIcon icon={icon} /></a>
+      <a href={href} target="_blank" rel="noopener" aria-label={label}>
+        {image
+          ? <img src={`${import.meta.env.BASE_URL}${image}`} alt="" width={22} height={22} className="size-[22px] rounded-md object-cover" />
+          : icon && <HugeiconsIcon icon={icon} />}
+      </a>
     </GlassButton>
   )
 }
