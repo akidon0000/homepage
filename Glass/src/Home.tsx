@@ -1,5 +1,5 @@
 import { HugeiconsIcon } from '@hugeicons/react'
-import { ArrowRight01Icon, Copy01Icon, Github01Icon, NewTwitterIcon } from '@hugeicons/core-free-icons'
+import { Airplane01Icon, ArrowRight01Icon, Calendar01Icon, CodeIcon, Copy01Icon, Github01Icon, NewTwitterIcon, UserIcon } from '@hugeicons/core-free-icons'
 import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from 'react'
 
 import { GlassBadge, GlassButton, GlassButtonGroup, GlassButtonGroupItem, GlassCard, GlassSlideToConfirm, GlassTabs } from '@/components/liquid-glass'
@@ -13,6 +13,8 @@ type Tab = 'me' | 'work' | 'make' | 'trip'
 // ページは縦に並べ、タブは「目次」。押すとその節へ飛び、スクロールに合わせてレンズが動く
 const TABS: Tab[] = ['me', 'work', 'make', 'trip']
 const ID: Record<Tab, string> = { me: 'me', work: 'work', make: 'make', trip: 'trip' }
+// タブバーのアイコン（iOS のタブバーと同じく、アイコンと言葉を並べる）
+const TAB_ICON = { me: UserIcon, work: Calendar01Icon, make: CodeIcon, trip: Airplane01Icon }
 // 文字の大きさ（iOS の本文 17pt を基準に、Large から AX まで）
 const SIZES = [{ name: 'S', scale: 0.88 }, { name: 'M', scale: 1 }, { name: 'L', scale: 1.15 }, { name: 'XL', scale: 1.35 }, { name: 'AX', scale: 1.65 }]
 
@@ -91,7 +93,7 @@ export function Home({ entering, onReplay }: { entering: boolean; onReplay: () =
   const e = (i: number) => enter(entering, i)
   const pages = lang === 'ja' ? 'ページ' : 'Pages'
   const tabs = (
-    <GlassTabs aria-label={pages} size="lg" value={tab} onValueChange={(v) => v && go(v as Tab)} options={TABS.map((v) => ({ value: v, label: t.tabs[v] }))} />
+    <GlassTabs aria-label={pages} size="lg" value={tab} onValueChange={(v) => v && go(v as Tab)} options={TABS.map((v) => ({ value: v, label: t.tabs[v], icon: <HugeiconsIcon icon={TAB_ICON[v]} /> }))} />
   )
   return (
     <div className="relative min-h-dvh overflow-x-clip">
@@ -104,8 +106,7 @@ export function Home({ entering, onReplay }: { entering: boolean; onReplay: () =
             {/* 大きな見出しが上に消えたら、ここに名前が出る（iOS のナビゲーションバーと同じ） */}
             <span key={collapsed ? 'name' : 'id'} className="swap truncate text-[17px] font-semibold tracking-tight">{collapsed ? PROFILE.name[lang] : 'akidon'}</span>
           </div>
-          <nav aria-label={pages} {...e(1)} className={`${e(1).className} mx-auto hidden sm:block`}>{tabs}</nav>
-          <div {...e(2)} className={`${e(2).className} ml-auto flex items-center gap-2 sm:ml-0`}>
+          <div {...e(2)} className={`${e(2).className} ml-auto flex items-center gap-2`}>
             <IconLink href={LINKS.github} label="GitHub" icon={Github01Icon} />
             <IconLink href={LINKS.x} label="X" icon={NewTwitterIcon} />
             <IconLink href={LINKS.note} label="note" image="icons/note.png" />
@@ -129,7 +130,7 @@ export function Home({ entering, onReplay }: { entering: boolean; onReplay: () =
         </section>
       </main>
 
-      <footer {...e(6)} className={`${e(6).className} relative z-10 mx-auto max-w-6xl px-4 pt-4 pb-[calc(96px+env(safe-area-inset-bottom))] sm:px-8 sm:pb-[max(32px,env(safe-area-inset-bottom))]`}>
+      <footer {...e(6)} className={`${e(6).className} relative z-10 mx-auto max-w-6xl px-4 pt-4 pb-[calc(104px+env(safe-area-inset-bottom))] sm:px-8`}>
         <div className="flex flex-col items-stretch gap-4 rounded-[28px] bg-white/70 p-5 backdrop-blur sm:flex-row sm:items-center sm:p-6">
           <div className="w-full sm:max-w-sm">
             <GlassSlideToConfirm size="md" successLabel={t.following} resetAfter={2400} onConfirm={() => { window.open(LINKS.x, '_blank', 'noopener') }}>
@@ -155,8 +156,8 @@ export function Home({ entering, onReplay }: { entering: boolean; onReplay: () =
         <p className="mt-4 text-center text-[12px] text-neutral-500">Copyright © 2026 akidon0000.</p>
       </footer>
 
-      {/* スマホでは、iOS のタブバーのように、画面の下に浮かせる */}
-      <nav aria-label={pages} className="fixed inset-x-0 bottom-[max(14px,env(safe-area-inset-bottom))] z-30 flex justify-center sm:hidden"><div className="rounded-full bg-[#ebe8e1] p-1.5 shadow-[0_10px_30px_rgba(0,0,0,.14)]">{tabs}</div></nav>
+      {/* iOS のタブバーのように、どの画面の幅でも、画面の下に浮かせる */}
+      <nav aria-label={pages} className="fixed inset-x-0 bottom-[max(14px,env(safe-area-inset-bottom))] z-30 flex justify-center"><div className="rounded-full bg-[#ebe8e1] p-1.5 shadow-[0_10px_30px_rgba(0,0,0,.14)]">{tabs}</div></nav>
 
       <GlassToaster title={lang === 'ja' ? 'お知らせ' : 'Notifications'} />
     </div>
