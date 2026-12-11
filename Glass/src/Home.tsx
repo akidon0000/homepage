@@ -60,22 +60,8 @@ function useActiveSection(): [Tab, (t: Tab) => void] {
   return [active, go]
 }
 
-/** 大きな見出しが画面の上から出たら true（iOS の大きなタイトルが、上の小さなタイトルに縮む） */
-function useTitleCollapsed(): boolean {
-  const [collapsed, setCollapsed] = useState(false)
-  useEffect(() => {
-    const el = document.getElementById('large-title')
-    if (!el) return
-    const io = new IntersectionObserver(([entry]) => setCollapsed(!entry.isIntersecting), { rootMargin: '-64px 0px 0px 0px' })
-    io.observe(el)
-    return () => io.disconnect()
-  }, [])
-  return collapsed
-}
-
 export function Home({ entering, onReplay }: { entering: boolean; onReplay: () => void }) {
   const [tab, go] = useActiveSection()
-  const collapsed = useTitleCollapsed()
   const [lang, setLang] = useState<Lang>('ja')
   const t = UI[lang]
 
@@ -101,11 +87,16 @@ export function Home({ entering, onReplay }: { entering: boolean; onReplay: () =
 
       <header className="sticky top-0 z-20 border-b border-black/5 bg-[#f4f2ee]/55 px-4 pt-[max(12px,env(safe-area-inset-top))] pb-4 backdrop-blur-[6px] backdrop-saturate-150 sm:px-8">
         <div className="mx-auto flex max-w-6xl items-center gap-x-4">
-          <div {...e(0)} className={`${e(0).className} flex min-w-0 items-center gap-3`}>
+          <button
+            type="button"
+            {...e(0)}
+            onClick={() => go('me')}
+            aria-label={lang === 'ja' ? 'akidon、ホームのいちばん上へ' : 'akidon, back to the top'}
+            className={`${e(0).className} flex min-w-0 cursor-pointer items-center gap-3 rounded-full py-0.5 pr-3 focus-visible:ring-2 focus-visible:ring-[#3291FF] focus-visible:outline-none`}
+          >
             <img src={PROFILE.avatar} alt="" className="size-9 shrink-0 rounded-full object-cover ring-2 ring-white" />
-            {/* 大きな見出しが上に消えたら、ここに名前が出る（iOS のナビゲーションバーと同じ） */}
-            <span key={collapsed ? 'name' : 'id'} className="swap truncate text-[17px] font-semibold tracking-tight">{collapsed ? PROFILE.name[lang] : 'akidon'}</span>
-          </div>
+            <span className="text-[17px] font-semibold tracking-tight">akidon</span>
+          </button>
           <div {...e(2)} className={`${e(2).className} ml-auto flex items-center gap-2`}>
             <IconLink href={LINKS.github} label="GitHub" icon={Github01Icon} />
             <IconLink href={LINKS.x} label="X" icon={NewTwitterIcon} />
@@ -178,7 +169,7 @@ function Me({ lang, setLang, enterAt }: { lang: Lang; setLang: (l: Lang) => void
           <div className="flex items-center gap-5">
             <img src={PROFILE.avatar} alt={lang === 'ja' ? 'あきどんの写真' : 'Photo of Akidon'} className="size-20 rounded-full object-cover sm:size-24" />
             <div className="min-w-0">
-              <h1 id="large-title" className="text-[30px] leading-tight font-bold tracking-tight sm:text-[48px]">{PROFILE.name[lang]}</h1>
+              <h1 className="text-[30px] leading-tight font-bold tracking-tight sm:text-[48px]">{PROFILE.name[lang]}</h1>
               <p className="mt-1 text-[15px] text-neutral-600 [word-break:keep-all]">{PROFILE.aka[lang]}</p>
             </div>
           </div>
