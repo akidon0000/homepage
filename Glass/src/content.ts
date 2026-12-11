@@ -4,7 +4,7 @@ export type Depth = 'one' | 'plain' | 'deep'
 
 export const PROFILE = {
   name: { ja: 'Matsuyama Akihiro', en: 'Matsuyama Akihiro' },
-  aka: { ja: 'aka Dan Akiyama · あきどん', en: 'aka Dan Akiyama · Akidon' },
+  aka: { ja: 'a.k.a. Dan Akiyama · あきどん', en: 'a.k.a. Dan Akiyama · Akidon' },
   role: { ja: 'Software Engineer · Sansan, Inc.', en: 'Software Engineer · Sansan, Inc.' },
   handle: '@akidon0000',
   avatar: 'https://github.com/akidon0000.png?size=320',
