@@ -188,8 +188,9 @@ function Me({ lang, setLang, enterAt }: { lang: Lang; setLang: (l: Lang) => void
         </GlassCard>
       </div>
 
-      <aside {...at(4)} className={`${at(4).className} rounded-[28px] bg-white/75 p-5 backdrop-blur sm:p-6`} aria-label={lang === 'ja' ? '言葉' : 'Language'}>
-        <Switch theme="light" label={t.english} description={t.englishSub} checked={lang === 'en'} onChange={(on) => setLang(on ? 'en' : 'ja')} />
+      <aside {...at(4)} className={`${at(4).className} rounded-[28px] bg-white/75 p-5 backdrop-blur sm:p-6 [&>div]:flex [&>div]:w-full [&>div]:justify-between`} aria-label={lang === 'ja' ? '言葉' : 'Language'}>
+        {/* iOS の設定のように、説明は左、ボタンは右 */}
+        <Switch theme="light" labelSide="left" label={t.english} description={t.englishSub} checked={lang === 'en'} onChange={(on) => setLang(on ? 'en' : 'ja')} />
       </aside>
     </div>
   )
