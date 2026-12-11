@@ -5,7 +5,7 @@ export type Depth = 'one' | 'plain' | 'deep'
 export const PROFILE = {
   name: { ja: 'Dan Akiyama', en: 'Dan Akiyama' },
   aka: { ja: 'Akihiro Matsuyama · あきどん', en: 'Akihiro Matsuyama · Akidon' },
-  role: { ja: 'Software Engineer · Sansan 株式会社', en: 'Software Engineer · Sansan, Inc.' },
+  role: { ja: 'Software Engineer · Sansan, Inc.', en: 'Software Engineer · Sansan, Inc.' },
   // 経歴。古い順
   career: [
     {
@@ -15,7 +15,7 @@ export const PROFILE = {
         en: 'Completed the master’s program in Science and Technology, Graduate School of Technology, Industrial and Social Sciences, Tokushima University',
       },
     },
-    { date: { ja: '2025年4月', en: 'Apr 2025' }, text: { ja: 'Sansan 株式会社 入社', en: 'Joined Sansan, Inc.' } },
+    { date: { ja: '2025年4月', en: 'Apr 2025' }, text: { ja: 'Sansan, Inc. 入社', en: 'Joined Sansan, Inc.' } },
   ] as { date: Record<Lang, string>; text: Record<Lang, string> }[],
   handle: '@akidon0000',
   avatar: 'https://github.com/akidon0000.png?size=320',
