@@ -155,7 +155,7 @@ export function Home({ entering, onReplay }: { entering: boolean; onReplay: () =
       </footer>
 
       {/* iOS のタブバーのように、どの画面の幅でも、画面の下に浮かせる */}
-      <nav aria-label={pages} className="fixed inset-x-0 bottom-[max(14px,env(safe-area-inset-bottom))] z-30 flex justify-center"><div className="rounded-[34px] bg-[#ebe8e1] p-1.5 shadow-[0_10px_30px_rgba(0,0,0,.14)]">{tabs}</div></nav>
+      <nav aria-label={pages} className="fixed inset-x-0 bottom-[max(14px,env(safe-area-inset-bottom))] z-30 flex justify-center px-4">{tabs}</nav>
 
       {spot === 'c' && (
         <div className="fixed right-4 bottom-[calc(max(14px,env(safe-area-inset-bottom))+100px)] z-30 rounded-full bg-[#ebe8e1] p-1.5 shadow-[0_10px_30px_rgba(0,0,0,.14)] sm:right-8">
@@ -363,7 +363,7 @@ function TabBar({ tab, go, label, t }: { tab: Tab; go: (t: Tab) => void; label: 
     requestAnimationFrame(() => document.getElementById(`tab-${next}`)?.focus())
   }
   return (
-    <div role="tablist" aria-label={label} data-glass-host="" className="relative isolate inline-flex items-center gap-1 rounded-[28px] bg-black/[0.05] p-1">
+    <div role="tablist" aria-label={label} data-glass-host="" className="relative isolate flex w-full max-w-[480px] items-center rounded-full bg-[#ebe8e1] p-1.5 shadow-[0_10px_30px_rgba(0,0,0,.14)]">
       <GlassLens value={tab} />
       {TABS.map((v, i) => {
         const selected = v === tab
@@ -380,11 +380,11 @@ function TabBar({ tab, go, label, t }: { tab: Tab; go: (t: Tab) => void; label: 
               if (e.key === 'ArrowRight') { e.preventDefault(); move(i, 1) }
               if (e.key === 'ArrowLeft') { e.preventDefault(); move(i, -1) }
             }}
-            className={`relative inline-flex w-[72px] cursor-pointer flex-col items-center justify-center gap-1 rounded-[24px] py-2 text-[11px] leading-none font-semibold whitespace-nowrap transition-colors duration-200 outline-none select-none focus-visible:ring-2 focus-visible:ring-[#3291FF] sm:w-[88px] [&_svg]:size-6 [&_svg]:shrink-0 [[data-glass-moving]_&]:transition-none ${
+            className={`relative inline-flex min-w-0 flex-1 cursor-pointer flex-col items-center justify-center gap-1 rounded-full py-2 text-[10px] leading-none font-semibold whitespace-nowrap transition-colors duration-200 outline-none select-none focus-visible:ring-2 focus-visible:ring-[#3291FF] sm:text-[11px] [&_svg]:size-[26px] [&_svg]:shrink-0 [[data-glass-moving]_&]:transition-none ${
               selected ? 'text-[#0a6cff] [[data-glass-traveling]_&]:text-neutral-500' : 'text-neutral-500 hover:text-neutral-900'
             }`}
           >
-            {selected && <span aria-hidden data-glass-highlight="" className="absolute inset-0 rounded-[24px] bg-white [[data-glass-moving]_&]:opacity-0" />}
+            {selected && <span aria-hidden data-glass-highlight="" className="absolute inset-0 rounded-full bg-white [[data-glass-moving]_&]:opacity-0" />}
             <span className="relative z-20 flex"><HugeiconsIcon icon={TAB_ICON[v]} /></span>
             <span className="relative z-20">{t.tabs[v]}</span>
           </button>
