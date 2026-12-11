@@ -3,8 +3,8 @@ export type Lang = 'ja' | 'en'
 export type Depth = 'one' | 'plain' | 'deep'
 
 export const PROFILE = {
-  name: { ja: 'Matsuyama Akihiro', en: 'Matsuyama Akihiro' },
-  aka: { ja: 'a.k.a. Dan Akiyama · あきどん', en: 'a.k.a. Dan Akiyama · Akidon' },
+  name: { ja: 'Dan Akiyama', en: 'Dan Akiyama' },
+  aka: { ja: 'Akihiro Matsuyama · あきどん', en: 'Akihiro Matsuyama · Akidon' },
   role: { ja: 'Software Engineer · Sansan, Inc.', en: 'Software Engineer · Sansan, Inc.' },
   handle: '@akidon0000',
   avatar: 'https://github.com/akidon0000.png?size=320',

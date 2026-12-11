@@ -62,7 +62,7 @@ export function Hello({ onDone }: { onDone: () => void }) {
       </button>
 
       <div className="relative flex h-full flex-col items-center justify-center px-6">
-        <h1 className="sr-only">あきどん（Matsuyama Akihiro）のページ</h1>
+        <h1 className="sr-only">Dan Akiyama（Akihiro Matsuyama、あきどん）のページ</h1>
         <p
           key={looped ? 'hold' : i}
           lang={looped ? 'ja' : g.lang}
@@ -72,7 +72,7 @@ export function Hello({ onDone }: { onDone: () => void }) {
           {looped ? 'こんにちは' : g.text}
         </p>
         <p className="rise mt-8 text-center text-[15px] text-white/70" style={{ ['--d' as string]: '400ms' }}>
-          Matsuyama Akihiro · あきどん
+          Dan Akiyama · Akihiro Matsuyama
         </p>
       </div>
 
