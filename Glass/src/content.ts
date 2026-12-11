@@ -5,7 +5,7 @@ export type Depth = 'one' | 'plain' | 'deep'
 export const PROFILE = {
   name: { ja: 'Dan Akiyama', en: 'Dan Akiyama' },
   aka: { ja: 'Akihiro Matsuyama · あきどん', en: 'Akihiro Matsuyama · Akidon' },
-  role: { ja: 'Software Engineer · Sansan, Inc.', en: 'Software Engineer · Sansan, Inc.' },
+  role: { ja: 'Software Engineer', en: 'Software Engineer' },
   // 経歴。古い順
   career: [
     {
@@ -107,21 +107,21 @@ export const TIMELINE: Year[] = [
 
 export const COMMUNITY = ['extension DC', 'Kanagawa.swift', 'TamaRiver.swift', 'iOS・Swift しわしわ輪読会']
 
-export type Tool = { id: string; name: string; kind: string; text: Record<Lang, string>; detail: Record<Lang, string>; href: string; color: string }
+export type Tool = { id: string; name: string; kind: string; text: Record<Lang, string>; detail: Record<Lang, string>; href: string }
 export const TOOLS: Tool[] = [
-  { id: 'ax', name: 'AXSimulator', kind: 'macOS', color: '#0a84ff',
+  { id: 'ax', name: 'AXSimulator', kind: 'macOS',
     text: { ja: 'VoiceOver の読み上げ順を、シミュレーターに重ねて見せる。', en: 'Overlays the VoiceOver reading order on the Simulator.' },
     detail: { ja: '読み上げの順番がずれていても、実機を持たずに気づけます。アクセシビリティを学ぶなかで作りました。', en: 'You can spot a wrong reading order without a device. I made it while learning accessibility.' },
     href: 'https://github.com/akidon0000/ax-simulator' },
-  { id: 'cam', name: 'iSimCameraTool', kind: 'CLI', color: '#ff9f0a',
+  { id: 'cam', name: 'iSimCameraTool', kind: 'CLI',
     text: { ja: 'シミュレーターに、Mac のカメラの映像を映す。', en: 'Shows the Mac camera feed in the iOS Simulator.' },
     detail: { ja: 'カメラを使う画面を、実機なしで試せます。Homebrew で入れられます。', en: 'Try camera screens without a device. Install it with Homebrew.' },
     href: 'https://github.com/akidon0000/iSimCameraTool' },
-  { id: 'gen', name: 'XprojGen', kind: 'CLI', color: '#30d158',
+  { id: 'gen', name: 'XprojGen', kind: 'CLI',
     text: { ja: 'SwiftUI のプロジェクトを、決まった形で生成する。', en: 'Generates a SwiftUI project in a fixed shape.' },
     detail: { ja: 'R.swift と SwiftLint を入れた状態の Xcode プロジェクトを作ります。Mint で動きます。', en: 'Creates an Xcode project with R.swift and SwiftLint set up. Runs with Mint.' },
     href: 'https://github.com/akidon0000/XprojGen' },
-  { id: 'llm', name: 'LocalLLMChat', kind: 'iOS', color: '#bf5af2',
+  { id: 'llm', name: 'LocalLLMChat', kind: 'iOS',
     text: { ja: 'LLM を iPhone の中だけで動かして話す。', en: 'Chat with an LLM that runs only on the iPhone.' },
     detail: { ja: 'MLX のモデルと端末内の基盤モデルを切り替えて試せます。iPhone 17 Pro では Qwen3.5 2B の 4bit がいちばん釣り合いがよさそうでした。', en: 'Switch between MLX models and the on-device foundation model. On iPhone 17 Pro, Qwen3.5 2B at 4 bit felt like the best balance.' },
     href: 'https://github.com/akidon0000/LocalLLMChat' },

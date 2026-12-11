@@ -7,6 +7,7 @@ import { RangeSlider } from '@/components/liquid-glass/controls/RangeSlider'
 import { Switch } from '@/components/liquid-glass/controls/Switch'
 import { GlassToaster, toast } from '@/components/liquid-glass/glass-toast'
 
+import { ACCENT } from './theme'
 import { ABOUT, COMMUNITY, LINKS, PROFILE, TIMELINE, TOOLS, TRIPS, UI, type Depth, type Lang } from './content'
 
 type Tab = 'me' | 'work' | 'make' | 'trip'
@@ -219,7 +220,7 @@ function Work({ lang }: { lang: Lang }) {
       <aside className="space-y-4 rounded-[28px] bg-white/75 p-5 backdrop-blur sm:p-6">
         <h2 className="text-[22px] font-semibold tracking-tight">{t.timeline}</h2>
         <p className="text-[14px] text-neutral-600">{t.timelineHint}</p>
-        <RangeSlider theme="light" label={yearLabel} showValue={false} min={0} max={TIMELINE.length - 1} step={1} value={i} onChange={setI} size="lg" color="#ff9f0a" />
+        <RangeSlider theme="light" label={yearLabel} showValue={false} min={0} max={TIMELINE.length - 1} step={1} value={i} onChange={setI} size="lg" color={ACCENT} />
         <div className="flex justify-between text-[11px] text-neutral-500 tabular-nums" aria-hidden>
           {TIMELINE.map((x) => <span key={x.year}>{x.short ?? (x.year === '学生のころ' ? (lang === 'ja' ? '学生' : 'Uni') : x.year.slice(2))}</span>)}
         </div>
@@ -238,14 +239,14 @@ function Work({ lang }: { lang: Lang }) {
               ? <img src={y.photo} alt={y.title[lang]} className="h-56 w-full object-cover sm:h-80" />
               : <div className="flex h-56 items-end bg-[#111] p-7 sm:h-80"><span className="text-[64px] leading-none font-semibold tracking-tight text-white sm:text-[96px]">2027</span></div>}
             <div className="p-7 sm:p-9">
-              <p className="text-[15px] font-semibold text-[#c26a00] tabular-nums">{yearLabel}</p>
+              <p className="text-[15px] font-semibold text-[#0a6cff] tabular-nums">{yearLabel}</p>
               <h3 className="mt-1 text-[28px] leading-tight font-semibold tracking-tight sm:text-[34px]">{y.title[lang]}</h3>
               <p className="mt-3 text-[17px] leading-relaxed text-neutral-700">{y.text[lang]}</p>
               {y.role && <span className="mt-5 inline-block rounded-full bg-neutral-900 px-3 py-1 text-[13px] font-medium text-white">{y.role[lang]}</span>}
             </div>
           </div>
         </GlassCard>
-        {y.next && <GlassBadge className="absolute -top-2.5 -right-1 bg-orange-500 text-white">Next</GlassBadge>}
+        {y.next && <GlassBadge className="absolute -top-2.5 -right-1 bg-[#0a6cff] text-white">Next</GlassBadge>}
       </div>
     </div>
   )
@@ -276,7 +277,7 @@ function Make({ lang }: { lang: Lang }) {
 
       <GlassCard className="overflow-hidden rounded-[36px]">
         <div key={id} className="swap grid sm:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
-          <div className="relative flex min-h-56 items-end p-7 sm:min-h-80" style={{ background: `radial-gradient(120% 120% at 0% 0%, ${tool.color}, #111 70%)` }}>
+          <div className="relative flex min-h-56 items-end p-7 sm:min-h-80" style={{ background: `radial-gradient(120% 120% at 0% 0%, ${ACCENT}, #111 70%)` }}>
             <div>
               <span className="rounded-full bg-white/20 px-3 py-1 text-[12px] font-semibold text-white">{tool.kind}</span>
               <p className="mt-3 text-[34px] leading-none font-semibold tracking-tight text-white sm:text-[44px]">{tool.name}</p>
@@ -319,7 +320,7 @@ function Trips({ lang, active }: { lang: Lang; active: boolean }) {
           <p className="mt-1 text-[14px] text-neutral-600">{t.tripHint}</p>
         </div>
         <div className="w-full sm:max-w-sm">
-          <RangeSlider theme="light" label={trip.date} showValue={false} min={0} max={TRIPS.length - 1} step={1} value={v} onChange={setV} size="lg" color="#30d158" />
+          <RangeSlider theme="light" label={trip.date} showValue={false} min={0} max={TRIPS.length - 1} step={1} value={v} onChange={setV} size="lg" color={ACCENT} />
         </div>
       </div>
 
@@ -327,7 +328,7 @@ function Trips({ lang, active }: { lang: Lang; active: boolean }) {
         <ul className="track flex gap-4" style={{ transform: `translateX(${-offset}px)` }} aria-label={t.trip}>
           {TRIPS.map((x, n) => (
             <li key={x.photo + n} className="shrink-0" style={{ width: PHOTO_W }}>
-              <button type="button" onClick={() => setV(n)} tabIndex={active ? 0 : -1} aria-label={`${x.place[lang]}、${x.date}`} aria-current={n === v} className="block w-full rounded-[28px] focus-visible:ring-4 focus-visible:ring-[#30d158] focus-visible:outline-none">
+              <button type="button" onClick={() => setV(n)} tabIndex={active ? 0 : -1} aria-label={`${x.place[lang]}、${x.date}`} aria-current={n === v} className="block w-full rounded-[28px] focus-visible:ring-4 focus-visible:ring-[#3291FF] focus-visible:outline-none">
                 <img src={x.photo} alt="" loading="lazy" className={`h-[380px] w-full rounded-[28px] object-cover transition duration-500 ${n === v ? 'scale-100 opacity-100' : 'scale-[.94] opacity-60'}`} />
               </button>
             </li>

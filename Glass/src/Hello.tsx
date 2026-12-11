@@ -53,8 +53,8 @@ export function Hello({ onDone }: { onDone: () => void }) {
       {/* 背景の光。ガラスのつまみが曲げるものにもなる */}
       <div aria-hidden className="aurora absolute inset-0">
         <span style={{ left: '-10%', top: '-20%', width: '60vw', height: '60vw', background: 'radial-gradient(circle, rgba(47,124,246,.55), transparent 62%)', ['--dx' as string]: '12vw', ['--dy' as string]: '8vh' }} />
-        <span style={{ right: '-15%', top: '10%', width: '55vw', height: '55vw', background: 'radial-gradient(circle, rgba(191,90,242,.45), transparent 62%)', ['--dx' as string]: '-10vw', ['--dy' as string]: '6vh' }} />
-        <span style={{ left: '20%', bottom: '-30%', width: '70vw', height: '70vw', background: 'radial-gradient(circle, rgba(255,159,10,.32), transparent 62%)', ['--dx' as string]: '6vw', ['--dy' as string]: '-10vh' }} />
+        <span style={{ right: '-15%', top: '10%', width: '55vw', height: '55vw', background: 'radial-gradient(circle, rgba(10,108,255,.38), transparent 62%)', ['--dx' as string]: '-10vw', ['--dy' as string]: '6vh' }} />
+        <span style={{ left: '20%', bottom: '-30%', width: '70vw', height: '70vw', background: 'radial-gradient(circle, rgba(50,145,255,.28), transparent 62%)', ['--dx' as string]: '6vw', ['--dy' as string]: '-10vh' }} />
       </div>
 
       <button type="button" onClick={onDone} className="absolute top-5 right-5 z-10 rounded-full px-4 py-2 text-sm text-white/60 hover:text-white focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:outline-none">
