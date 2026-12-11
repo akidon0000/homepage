@@ -378,10 +378,11 @@ type IconLinkProps = { href: string; label: string; className?: string } & ({ ic
 /** 下のタブバーの見た目。後ろの明るさ（light、写真などの mixed、dark）に合わせて、面と文字の色を替える */
 type Tone = 'light' | 'mixed' | 'dark'
 const SKIN: Record<Tone, { bar: string; idle: string; on: string; travel: string; highlight: string }> = {
-  light: { bar: 'border-white/70 bg-white/40 shadow-[0_10px_34px_rgba(0,0,0,.14),inset_0_1px_0_rgba(255,255,255,.9),inset_0_-1px_0_rgba(255,255,255,.35)]', idle: 'text-neutral-600 hover:text-neutral-900', on: 'text-neutral-900', travel: '[[data-glass-traveling]_&]:text-neutral-500', highlight: 'bg-white' },
+  // 縁の線は、ほとんど見えない薄さ。外側のぼかしとなだらかにつなぐ（EdgeFeather）
+  light: { bar: 'border-white/25 bg-white/40 shadow-[0_8px_30px_rgba(0,0,0,.10),inset_0_1px_0_rgba(255,255,255,.4)]', idle: 'text-neutral-600 hover:text-neutral-900', on: 'text-neutral-900', travel: '[[data-glass-traveling]_&]:text-neutral-500', highlight: 'bg-white/55 backdrop-blur-[10px] shadow-[inset_0_1px_0_rgba(255,255,255,.6)]' },
   // 写真など、明るさがまちまちの後ろ: 白を濃くして、どの色の上でも読めるようにする
-  mixed: { bar: 'border-white/80 bg-white/75 shadow-[0_10px_34px_rgba(0,0,0,.18),inset_0_1px_0_rgba(255,255,255,.95)]', idle: 'text-neutral-600 hover:text-neutral-900', on: 'text-neutral-900', travel: '[[data-glass-traveling]_&]:text-neutral-500', highlight: 'bg-white' },
-  dark: { bar: 'border-white/25 bg-neutral-900/45 shadow-[0_10px_34px_rgba(0,0,0,.35),inset_0_1px_0_rgba(255,255,255,.28)]', idle: 'text-white/70 hover:text-white', on: 'text-white', travel: '[[data-glass-traveling]_&]:text-white/60', highlight: 'bg-white/25' },
+  mixed: { bar: 'border-white/30 bg-white/75 shadow-[0_8px_30px_rgba(0,0,0,.14),inset_0_1px_0_rgba(255,255,255,.5)]', idle: 'text-neutral-600 hover:text-neutral-900', on: 'text-neutral-900', travel: '[[data-glass-traveling]_&]:text-neutral-500', highlight: 'bg-white/70 backdrop-blur-[10px] shadow-[inset_0_1px_0_rgba(255,255,255,.7)]' },
+  dark: { bar: 'border-white/10 bg-neutral-900/45 shadow-[0_8px_30px_rgba(0,0,0,.28),inset_0_1px_0_rgba(255,255,255,.18)]', idle: 'text-white/70 hover:text-white', on: 'text-white', travel: '[[data-glass-traveling]_&]:text-white/60', highlight: 'bg-white/22 backdrop-blur-[10px] shadow-[inset_0_1px_0_rgba(255,255,255,.25)]' },
 }
 
 /**
@@ -429,34 +430,55 @@ function TabBar({ tab, go, label, t }: { tab: Tab; go: (t: Tab) => void; label: 
     requestAnimationFrame(() => document.getElementById(`tab-${next}`)?.focus())
   }
   return (
-    <div ref={ref} role="tablist" aria-label={label} data-glass-host="" className={`relative isolate flex w-full max-w-[480px] items-center rounded-full border p-1 backdrop-blur-[14px] backdrop-saturate-[1.7] transition-[background-color,border-color,box-shadow] duration-300 ${skin.bar}`}>
-      <GlassLens value={tab} />
-      {TABS.map((v, i) => {
-        const selected = v === tab
-        return (
-          <button
-            key={v}
-            id={`tab-${v}`}
-            type="button"
-            role="tab"
-            aria-selected={selected}
-            tabIndex={selected ? 0 : -1}
-            onClick={() => go(v)}
-            onKeyDown={(e) => {
-              if (e.key === 'ArrowRight') { e.preventDefault(); move(i, 1) }
-              if (e.key === 'ArrowLeft') { e.preventDefault(); move(i, -1) }
-            }}
-            className={`relative inline-flex min-w-0 flex-1 cursor-pointer flex-col items-center justify-center gap-[3px] rounded-full py-[7px] text-[10px] leading-none font-semibold whitespace-nowrap transition-colors duration-200 outline-none select-none focus-visible:ring-2 focus-visible:ring-[#3291FF] sm:text-[11px] [&_svg]:size-6 [&_svg]:shrink-0 [[data-glass-moving]_&]:transition-none ${
-              selected ? `${skin.on} ${skin.travel}` : skin.idle
-            }`}
-          >
-            {selected && <span aria-hidden data-glass-highlight="" className={`absolute inset-0 rounded-full ${skin.highlight} [[data-glass-moving]_&]:opacity-0`} />}
-            <span className="relative z-20 flex">{selected ? (() => { const Filled = FILLED_TAB_ICON[v]; return <Filled /> })() : <HugeiconsIcon icon={TAB_ICON[v]} />}</span>
-            <span className="relative z-20">{t.tabs[v]}</span>
-          </button>
-        )
-      })}
+    <div className="relative w-full max-w-[480px]">
+      <EdgeFeather />
+      <div ref={ref} role="tablist" aria-label={label} data-glass-host="" className={`relative isolate flex w-full items-center rounded-full border p-1 backdrop-blur-[14px] backdrop-saturate-[1.7] transition-[background-color,border-color,box-shadow] duration-300 ${skin.bar}`}>
+        <GlassLens value={tab} />
+        {TABS.map((v, i) => {
+          const selected = v === tab
+          return (
+            <button
+              key={v}
+              id={`tab-${v}`}
+              type="button"
+              role="tab"
+              aria-selected={selected}
+              tabIndex={selected ? 0 : -1}
+              onClick={() => go(v)}
+              onKeyDown={(e) => {
+                if (e.key === 'ArrowRight') { e.preventDefault(); move(i, 1) }
+                if (e.key === 'ArrowLeft') { e.preventDefault(); move(i, -1) }
+              }}
+              className={`relative inline-flex min-w-0 flex-1 cursor-pointer flex-col items-center justify-center gap-[3px] rounded-full py-[7px] text-[10px] leading-none font-semibold whitespace-nowrap transition-colors duration-200 outline-none select-none focus-visible:ring-2 focus-visible:ring-[#3291FF] sm:text-[11px] [&_svg]:size-6 [&_svg]:shrink-0 [[data-glass-moving]_&]:transition-none ${
+                selected ? `${skin.on} ${skin.travel}` : skin.idle
+              }`}
+            >
+              {selected && <span aria-hidden data-glass-highlight="" className={`absolute inset-0 rounded-full ${skin.highlight} [[data-glass-moving]_&]:opacity-0`} />}
+              <span className="relative z-20 flex">{selected ? (() => { const Filled = FILLED_TAB_ICON[v]; return <Filled /> })() : <HugeiconsIcon icon={TAB_ICON[v]} />}</span>
+              <span className="relative z-20">{t.tabs[v]}</span>
+            </button>
+          )
+        })}
+      </div>
     </div>
+  )
+}
+
+/**
+ * タブバーの外側の、弱いぼかし。縁から 14px の幅で、外へ向かって消える。
+ * バーの縁で、ぼかしが 0 から 14px へ急に変わらず、なだらかにつながるようにする。
+ * 横と縦のマスクを intersect で重ねて、四辺とも消える。ガラスのエンジンはマスクを読めないので、読み飛ばす。
+ */
+function EdgeFeather() {
+  const fade = (dir: string) => `linear-gradient(${dir}, transparent, #000 14px, #000 calc(100% - 14px), transparent)`
+  const mask = `${fade('to right')}, ${fade('to bottom')}`
+  return (
+    <div
+      aria-hidden
+      data-glass-skip
+      className="pointer-events-none absolute -inset-3.5 rounded-[48px]"
+      style={{ backdropFilter: 'blur(5px)', WebkitBackdropFilter: 'blur(5px)', maskImage: mask, WebkitMaskImage: mask, maskComposite: 'intersect', WebkitMaskComposite: 'source-in' }}
+    />
   )
 }
 
