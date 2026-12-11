@@ -2,7 +2,7 @@ import { HugeiconsIcon } from '@hugeicons/react'
 import { Airplane01Icon, ArrowRight01Icon, Calendar01Icon, CodeIcon, Copy01Icon, Github01Icon, NewTwitterIcon, UserIcon } from '@hugeicons/core-free-icons'
 import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from 'react'
 
-import { GlassBadge, GlassButton, GlassButtonGroup, GlassButtonGroupItem, GlassCard, GlassSlideToConfirm, GlassTabs } from '@/components/liquid-glass'
+import { GlassBadge, GlassButton, GlassButtonGroup, GlassButtonGroupItem, GlassCard, GlassLens, GlassSlideToConfirm } from '@/components/liquid-glass'
 import { RangeSlider } from '@/components/liquid-glass/controls/RangeSlider'
 import { Switch } from '@/components/liquid-glass/controls/Switch'
 import { GlassToaster, toast } from '@/components/liquid-glass/glass-toast'
@@ -85,9 +85,7 @@ export function Home({ entering, onReplay }: { entering: boolean; onReplay: () =
   const e = (i: number) => enter(entering, i)
   const toggle = <LangToggle lang={lang} setLang={setLang} />
   const pages = lang === 'ja' ? 'ページ' : 'Pages'
-  const tabs = (
-    <GlassTabs aria-label={pages} size="lg" value={tab} onValueChange={(v) => v && go(v as Tab)} options={TABS.map((v) => ({ value: v, label: t.tabs[v], icon: <HugeiconsIcon icon={TAB_ICON[v]} /> }))} />
-  )
+  const tabs = <TabBar tab={tab} go={go} label={pages} t={t} />
   return (
     <div className="relative min-h-dvh overflow-x-clip">
       <PhotoWall />
@@ -130,7 +128,7 @@ export function Home({ entering, onReplay }: { entering: boolean; onReplay: () =
         </section>
       </main>
 
-      <footer {...e(6)} className={`${e(6).className} relative z-10 mx-auto max-w-6xl px-4 pt-4 pb-[calc(104px+env(safe-area-inset-bottom))] sm:px-8`}>
+      <footer {...e(6)} className={`${e(6).className} relative z-10 mx-auto max-w-6xl px-4 pt-4 pb-[calc(124px+env(safe-area-inset-bottom))] sm:px-8`}>
         <div className="flex flex-col items-stretch gap-4 rounded-[28px] bg-white/70 p-5 backdrop-blur sm:flex-row sm:items-center sm:p-6">
           <div className="w-full sm:max-w-sm">
             <GlassSlideToConfirm size="md" successLabel={t.following} resetAfter={2400} onConfirm={() => { window.open(LINKS.x, '_blank', 'noopener') }}>
@@ -157,10 +155,10 @@ export function Home({ entering, onReplay }: { entering: boolean; onReplay: () =
       </footer>
 
       {/* iOS のタブバーのように、どの画面の幅でも、画面の下に浮かせる */}
-      <nav aria-label={pages} className="fixed inset-x-0 bottom-[max(14px,env(safe-area-inset-bottom))] z-30 flex justify-center"><div className="rounded-full bg-[#ebe8e1] p-1.5 shadow-[0_10px_30px_rgba(0,0,0,.14)]">{tabs}</div></nav>
+      <nav aria-label={pages} className="fixed inset-x-0 bottom-[max(14px,env(safe-area-inset-bottom))] z-30 flex justify-center"><div className="rounded-[34px] bg-[#ebe8e1] p-1.5 shadow-[0_10px_30px_rgba(0,0,0,.14)]">{tabs}</div></nav>
 
       {spot === 'c' && (
-        <div className="fixed right-4 bottom-[calc(max(14px,env(safe-area-inset-bottom))+76px)] z-30 rounded-full bg-[#ebe8e1] p-1.5 shadow-[0_10px_30px_rgba(0,0,0,.14)] sm:right-8">
+        <div className="fixed right-4 bottom-[calc(max(14px,env(safe-area-inset-bottom))+100px)] z-30 rounded-full bg-[#ebe8e1] p-1.5 shadow-[0_10px_30px_rgba(0,0,0,.14)] sm:right-8">
           <GlassButton size="lg" className="w-12 !px-0 font-semibold" aria-label={lang === 'ja' ? 'English にする' : '日本語にする'} aria-pressed={lang === 'en'} onClick={() => setLang(lang === 'ja' ? 'en' : 'ja')}>
             {lang === 'ja' ? 'EN' : 'JA'}
           </GlassButton>
@@ -352,6 +350,49 @@ function Trips({ lang, active }: { lang: Lang; active: boolean }) {
 
 /* ---------- 部品 ---------- */
 type IconLinkProps = { href: string; label: string; className?: string } & ({ icon: Parameters<typeof HugeiconsIcon>[0]['icon']; image?: never } | { image: string; icon?: never })
+
+/**
+ * 下のタブバー。iOS と同じく、アイコンの下に言葉を置く縦並びにする。
+ * GlassTabs は項目の高さが固定なので、自前の並びに、ガラスのレンズ（GlassLens）だけを付ける。
+ * レンズの決まり: 入れ物は relative isolate で data-glass-host、最初の子が GlassLens、項目は role="tab"、選ばれた項目の中に data-glass-highlight。
+ */
+function TabBar({ tab, go, label, t }: { tab: Tab; go: (t: Tab) => void; label: string; t: (typeof UI)[Lang] }) {
+  const move = (from: number, step: number) => {
+    const next = TABS[(from + step + TABS.length) % TABS.length]
+    go(next)
+    requestAnimationFrame(() => document.getElementById(`tab-${next}`)?.focus())
+  }
+  return (
+    <div role="tablist" aria-label={label} data-glass-host="" className="relative isolate inline-flex items-center gap-1 rounded-[28px] bg-black/[0.05] p-1">
+      <GlassLens value={tab} />
+      {TABS.map((v, i) => {
+        const selected = v === tab
+        return (
+          <button
+            key={v}
+            id={`tab-${v}`}
+            type="button"
+            role="tab"
+            aria-selected={selected}
+            tabIndex={selected ? 0 : -1}
+            onClick={() => go(v)}
+            onKeyDown={(e) => {
+              if (e.key === 'ArrowRight') { e.preventDefault(); move(i, 1) }
+              if (e.key === 'ArrowLeft') { e.preventDefault(); move(i, -1) }
+            }}
+            className={`relative inline-flex w-[72px] cursor-pointer flex-col items-center justify-center gap-1 rounded-[24px] py-2 text-[11px] leading-none font-semibold whitespace-nowrap transition-colors duration-200 outline-none select-none focus-visible:ring-2 focus-visible:ring-[#3291FF] sm:w-[88px] [&_svg]:size-6 [&_svg]:shrink-0 [[data-glass-moving]_&]:transition-none ${
+              selected ? 'text-[#0a6cff] [[data-glass-traveling]_&]:text-neutral-500' : 'text-neutral-500 hover:text-neutral-900'
+            }`}
+          >
+            {selected && <span aria-hidden data-glass-highlight="" className="absolute inset-0 rounded-[24px] bg-white [[data-glass-moving]_&]:opacity-0" />}
+            <span className="relative z-20 flex"><HugeiconsIcon icon={TAB_ICON[v]} /></span>
+            <span className="relative z-20">{t.tabs[v]}</span>
+          </button>
+        )
+      })}
+    </div>
+  )
+}
 
 /** 言語の切り替え。小さなトグルボタンに「EN」を添える。押すとページ全体が英語になる */
 function LangToggle({ lang, setLang }: { lang: Lang; setLang: (l: Lang) => void }) {
