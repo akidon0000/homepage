@@ -175,9 +175,19 @@ function Me({ lang, setLang, enterAt }: { lang: Lang; setLang: (l: Lang) => void
             </div>
           </div>
           <p className="mt-5 text-[15px] font-medium text-neutral-800">{PROFILE.role[lang]}</p>
-          <p className="mt-1 text-[13px] leading-relaxed text-neutral-600">{PROFILE.edu[lang]}</p>
           <div key={`${lang}-${depth}`} className="swap mt-6 space-y-3" style={{ fontSize: `${17 * SIZES[size].scale}px`, lineHeight: 1.65 }} aria-live="polite">
             {body.map((p) => <p key={p}>{p}</p>)}
+          </div>
+          <div className="mt-8 border-t border-neutral-900/10 pt-5">
+            <h2 className="text-[13px] font-semibold text-neutral-500">{t.career}</h2>
+            <ol className="mt-3 space-y-3">
+              {PROFILE.career.map((c) => (
+                <li key={c.date.ja} className="grid grid-cols-[5.5rem_minmax(0,1fr)] gap-x-4 text-[15px] leading-snug">
+                  <time className="text-neutral-500 tabular-nums">{c.date[lang]}</time>
+                  <span className="font-medium text-neutral-900">{c.text[lang]}</span>
+                </li>
+              ))}
+            </ol>
           </div>
         </GlassCard>
       </div>

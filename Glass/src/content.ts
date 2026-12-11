@@ -6,10 +6,17 @@ export const PROFILE = {
   name: { ja: 'Dan Akiyama', en: 'Dan Akiyama' },
   aka: { ja: 'Akihiro Matsuyama · あきどん', en: 'Akihiro Matsuyama · Akidon' },
   role: { ja: 'Software Engineer · Sansan, Inc.', en: 'Software Engineer · Sansan, Inc.' },
-  edu: {
-    ja: '徳島大学大学院 創成科学研究科 理工学専攻 応用化学システムコース · 2025年3月修了',
-    en: 'Tokushima University, Graduate School of Technology, Industrial and Social Sciences (Applied Chemistry System course) · Graduated March 2025',
-  },
+  // 経歴。古い順
+  career: [
+    {
+      date: { ja: '2025年3月', en: 'Mar 2025' },
+      text: {
+        ja: '徳島大学大学院 創成科学研究科 理工学専攻 応用化学システムコース 修了',
+        en: 'Completed the Applied Chemistry System course, Graduate School of Technology, Industrial and Social Sciences, Tokushima University',
+      },
+    },
+    { date: { ja: '2025年4月', en: 'Apr 2025' }, text: { ja: 'Sansan, Inc. 入社', en: 'Joined Sansan, Inc.' } },
+  ] as { date: Record<Lang, string>; text: Record<Lang, string> }[],
   handle: '@akidon0000',
   avatar: 'https://github.com/akidon0000.png?size=320',
 }
@@ -62,6 +69,7 @@ export const UI = {
     replay: '最初のあいさつをもう一度',
     github: 'GitHub で見る',
     community: '開いている勉強会',
+    career: '経歴',
   },
   en: {
     tabs: { me: 'Me', work: 'Events', make: 'Make', trip: 'Trips' },
@@ -82,6 +90,7 @@ export const UI = {
     replay: 'Play the greeting again',
     github: 'View on GitHub',
     community: 'Meetups I run',
+    career: 'Career',
   },
 } as const
 
