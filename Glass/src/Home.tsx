@@ -172,9 +172,9 @@ function Me({ lang, setLang, enterAt }: { lang: Lang; setLang: (l: Lang) => void
             <div className="min-w-0">
               <h1 className="text-[30px] leading-tight font-bold tracking-tight sm:text-[48px]">{PROFILE.name[lang]}</h1>
               <p className="mt-1 text-[15px] text-neutral-600 [word-break:keep-all]">{PROFILE.aka[lang]}</p>
+              <p className="mt-2 text-[15px] font-medium text-neutral-800">{PROFILE.role[lang]}</p>
             </div>
           </div>
-          <p className="mt-5 text-[15px] font-medium text-neutral-800">{PROFILE.role[lang]}</p>
           <div key={`${lang}-${depth}`} className="swap mt-6 space-y-3" style={{ fontSize: `${17 * SIZES[size].scale}px`, lineHeight: 1.65 }} aria-live="polite">
             {body.map((p) => <p key={p}>{p}</p>)}
           </div>
