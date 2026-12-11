@@ -30,7 +30,6 @@ export const ABOUT: Record<Lang, Record<Depth, string[]>> = {
     ],
     deep: [
       '徳島大学で化学を学びながら、学生向けのアプリ「トクメモ＋」を作りました。学生団体で運営し、卒業を前に徳島県の企業へ引き継いでいます。',
-      '2025年3月に、徳島大学大学院 創成科学研究科 理工学専攻を修了しました。研究室は、物質機能化学の安澤研究室（B3研究室）です。',
       '誰でも使えるアプリを目指して、アクセシビリティを学んでいます。2026 年は iOSDevUK で、Accessibility Challenge での取り組みについて話しました。',
       'iOSDC Japan では当日スタッフからコアスタッフになり、2027 年は try! Swift Tokyo のオーガナイザーを務めます。',
     ],
@@ -42,7 +41,6 @@ export const ABOUT: Record<Lang, Record<Depth, string[]>> = {
     ],
     deep: [
       'While studying chemistry at Tokushima University, I made TokuMemo+, an app for students. A student group ran it, and before graduating I handed it over to a company in Tokushima.',
-      'In March 2025 I completed the master’s program in Science and Technology at the Graduate School of Technology, Industrial and Social Sciences, Tokushima University, in the Yasuzawa Laboratory (Lab B3), which studies functional materials chemistry.',
       'I am learning accessibility so that anyone can use what I make. In 2026 I spoke at iOSDevUK about my work for the Accessibility Challenge.',
       'At iOSDC Japan I went from day staff to core staff, and in 2027 I am one of the organizers of try! Swift Tokyo.',
     ],
