@@ -183,6 +183,7 @@ function Me({ lang, setLang, enterAt }: { lang: Lang; setLang: (l: Lang) => void
             </div>
           </div>
           <p className="mt-5 text-[15px] font-medium text-neutral-800">{PROFILE.role[lang]}</p>
+          <p className="mt-1 text-[13px] leading-relaxed text-neutral-600">{PROFILE.edu[lang]}</p>
           <div key={`${lang}-${depth}`} className="swap mt-6 space-y-3" style={{ fontSize: `${17 * SIZES[size].scale}px`, lineHeight: 1.65 }} aria-live="polite">
             {body.map((p) => <p key={p}>{p}</p>)}
           </div>
@@ -210,7 +211,7 @@ function Work({ lang }: { lang: Lang }) {
   const t = UI[lang]
   const [i, setI] = useState(TIMELINE.length - 2)
   const y = TIMELINE[i]
-  const yearLabel = y.year === '学生のころ' && lang === 'en' ? 'Student days' : y.year
+  const yearLabel = lang === 'en' ? (y.yearEn ?? (y.year === '学生のころ' ? 'Student days' : y.year)) : y.year
   return (
     <div className="grid gap-6 lg:grid-cols-[340px_minmax(0,1fr)] lg:items-start">
       <aside className="space-y-4 rounded-[28px] bg-white/75 p-5 backdrop-blur sm:p-6">
@@ -218,7 +219,7 @@ function Work({ lang }: { lang: Lang }) {
         <p className="text-[14px] text-neutral-600">{t.timelineHint}</p>
         <RangeSlider theme="light" label={yearLabel} showValue={false} min={0} max={TIMELINE.length - 1} step={1} value={i} onChange={setI} size="lg" color="#ff9f0a" />
         <div className="flex justify-between text-[11px] text-neutral-500 tabular-nums" aria-hidden>
-          {TIMELINE.map((x) => <span key={x.year}>{x.year === '学生のころ' ? (lang === 'ja' ? '学生' : 'Uni') : x.year.slice(2)}</span>)}
+          {TIMELINE.map((x) => <span key={x.year}>{x.short ?? (x.year === '学生のころ' ? (lang === 'ja' ? '学生' : 'Uni') : x.year.slice(2))}</span>)}
         </div>
         <div className="border-t border-neutral-900/10 pt-4">
           <p className="text-[12px] font-semibold text-neutral-500">{t.community}</p>
