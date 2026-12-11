@@ -373,14 +373,15 @@ function Control({ label, children }: { label: string; children: ReactNode }) {
 }
 
 /**
- * 上のバーのぼかし。バーの下から 4 分の 1（上から 75% の高さ）で 0 から始まり、上にいくほど強くなって、上端で約 6px になる。
- * ぼかしの強さの違う 3 枚を重ね、それぞれ下に向かって消えるマスクを掛ける（重なるぼかしは足し合わさる）。
+ * 上のバーのぼかし。上端を 100%（約 6px）として、下の端で 20%（1.2px）、上から 50% の高さで 60%（3.6px）。下から上へ、まっすぐ強くなる。
+ * ぼかしの強さの違う 3 枚を重ね、2 枚目は下に向かって、3 枚目は上から 50% の高さで消えるマスクを掛ける。
+ * 重なるぼかしは二乗して足し合わさる: √(1.2² + 3.4² + 4.8²) ≒ 6、√(1.2² + 3.4²) ≒ 3.6。
  * ガラスのエンジンはマスクを読めないので、この層は読み飛ばす（data-glass-skip）。ガラスは、ぼかす前の後ろのページを曲げる。
  */
 const EDGE_BLUR = [
-  { px: 1.5, mask: 'linear-gradient(to bottom, #000 0%, #000 40%, transparent 75%)' },
-  { px: 2.5, mask: 'linear-gradient(to bottom, #000 0%, #000 20%, transparent 62%)' },
-  { px: 5, mask: 'linear-gradient(to bottom, #000 0%, #000 8%, transparent 50%)' },
+  { px: 1.2, mask: 'none' },
+  { px: 3.4, mask: 'linear-gradient(to bottom, #000 0%, #000 50%, transparent 100%)' },
+  { px: 4.8, mask: 'linear-gradient(to bottom, #000 0%, transparent 50%)' },
 ] as const
 function EdgeBlur() {
   return (
