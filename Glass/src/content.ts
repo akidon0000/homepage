@@ -1,6 +1,5 @@
 // サイトに載せる中身。公開している事実だけを書く（Site/ と同じ情報）。
 export type Lang = 'ja' | 'en'
-export type Depth = 'one' | 'plain' | 'deep'
 
 export const PROFILE = {
   name: { ja: 'Dan Akiyama', en: 'Dan Akiyama' },
@@ -21,39 +20,25 @@ export const PROFILE = {
   avatar: 'https://github.com/akidon0000.png?size=320',
 }
 
-// 自己紹介の長さ: ひとこと → ふつう → くわしく
-export const ABOUT: Record<Lang, Record<Depth, string[]>> = {
-  ja: {
-    one: ['iOS アプリを作っています。'],
-    plain: [
-      '誰でも使えるアプリを目指してアクセシビリティを学び、Swift の勉強会を開いたり、カンファレンスを手伝ったりしています。',
-    ],
-    deep: [
-      '徳島大学で化学を学びながら、学生向けのアプリ「トクメモ＋」を作りました。学生団体で運営し、卒業を前に徳島県の企業へ引き継いでいます。',
-      '誰でも使えるアプリを目指して、アクセシビリティを学んでいます。2026 年は iOSDevUK で、Accessibility Challenge での取り組みについて話しました。',
-      'iOSDC Japan では当日スタッフからコアスタッフになり、2027 年は try! Swift Tokyo のオーガナイザーを務めます。',
-    ],
-  },
-  en: {
-    one: ['I build iOS apps.'],
-    plain: [
-      'I am learning accessibility so that anyone can use what I make, and I run Swift meetups and help out at conferences.',
-    ],
-    deep: [
-      'While studying chemistry at Tokushima University, I made TokuMemo+, an app for students. A student group ran it, and before graduating I handed it over to a company in Tokushima.',
-      'I am learning accessibility so that anyone can use what I make. In 2026 I spoke at iOSDevUK about my work for the Accessibility Challenge.',
-      'At iOSDC Japan I went from day staff to core staff, and in 2027 I am one of the organizers of try! Swift Tokyo.',
-    ],
-  },
+// 自己紹介の本文
+export const ABOUT: Record<Lang, string[]> = {
+  ja: [
+    '徳島大学で化学を学びながら、学生向けのアプリ「トクメモ＋」を作りました。学生団体で運営し、卒業を前に徳島県の企業へ引き継いでいます。',
+    '誰でも使えるアプリを目指して、アクセシビリティを学んでいます。2026 年は iOSDevUK で、Accessibility Challenge での取り組みについて話しました。',
+    'iOSDC Japan では当日スタッフからコアスタッフになり、2027 年は try! Swift Tokyo のオーガナイザーを務めます。',
+  ],
+  en: [
+    'While studying chemistry at Tokushima University, I made TokuMemo+, an app for students. A student group ran it, and before graduating I handed it over to a company in Tokushima.',
+    'I am learning accessibility so that anyone can use what I make. In 2026 I spoke at iOSDevUK about my work for the Accessibility Challenge.',
+    'At iOSDC Japan I went from day staff to core staff, and in 2027 I am one of the organizers of try! Swift Tokyo.',
+  ],
 }
 
 export const UI = {
   ja: {
     tabs: { me: 'わたし', work: '活動', make: 'つくる', trip: '旅' },
-    depth: { one: 'ひとこと', plain: 'ふつう', deep: 'くわしく' },
     english: 'English',
     englishSub: '英語で読む',
-    size: '文字の大きさ',
     timeline: '年表をたどる',
     timelineHint: 'つまみを動かすと、その年のことが出てきます。',
     make: '作ったもの',
@@ -71,10 +56,8 @@ export const UI = {
   },
   en: {
     tabs: { me: 'Me', work: 'Events', make: 'Make', trip: 'Trips' },
-    depth: { one: 'Short', plain: 'Normal', deep: 'Detailed' },
     english: 'English',
     englishSub: 'Read in English',
-    size: 'Text size',
     timeline: 'Timeline',
     timelineHint: 'Move the thumb to see each year.',
     make: 'Things I made',

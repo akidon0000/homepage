@@ -1,6 +1,6 @@
 import { HugeiconsIcon } from '@hugeicons/react'
 import { Airplane01Icon, ArrowRight01Icon, Calendar01Icon, CodeIcon, Copy01Icon, Github01Icon, NewTwitterIcon, UserIcon } from '@hugeicons/core-free-icons'
-import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useMemo, useState, type CSSProperties } from 'react'
 
 import { GlassBadge, GlassButton, GlassButtonGroup, GlassButtonGroupItem, GlassCard, GlassSlideToConfirm, GlassTabs } from '@/components/liquid-glass'
 import { RangeSlider } from '@/components/liquid-glass/controls/RangeSlider'
@@ -8,7 +8,7 @@ import { Switch } from '@/components/liquid-glass/controls/Switch'
 import { GlassToaster, toast } from '@/components/liquid-glass/glass-toast'
 
 import { ACCENT } from './theme'
-import { ABOUT, COMMUNITY, LINKS, PROFILE, TIMELINE, TOOLS, TRIPS, UI, type Depth, type Lang } from './content'
+import { ABOUT, COMMUNITY, LINKS, PROFILE, TIMELINE, TOOLS, TRIPS, UI, type Lang } from './content'
 
 type Tab = 'me' | 'work' | 'make' | 'trip'
 // ページは縦に並べ、タブは「目次」。押すとその節へ飛び、スクロールに合わせてレンズが動く
@@ -16,9 +16,6 @@ const TABS: Tab[] = ['me', 'work', 'make', 'trip']
 const ID: Record<Tab, string> = { me: 'me', work: 'work', make: 'make', trip: 'trip' }
 // タブバーのアイコン（iOS のタブバーと同じく、アイコンと言葉を並べる）
 const TAB_ICON = { me: UserIcon, work: Calendar01Icon, make: CodeIcon, trip: Airplane01Icon }
-// 文字の大きさ（iOS の本文 17pt を基準に、Large から AX まで）
-const SIZES = [{ name: 'S', scale: 0.88 }, { name: 'M', scale: 1 }, { name: 'L', scale: 1.15 }, { name: 'XL', scale: 1.35 }, { name: 'AX', scale: 1.65 }]
-
 /** 入りの演出: ホームに来たときだけ、要素が右から順に流れ込む */
 const enter = (on: boolean, i: number) => (on ? { className: 'enter-x', style: { ['--d' as string]: `${120 + i * 90}ms` } as CSSProperties } : { className: '', style: undefined })
 
@@ -160,10 +157,8 @@ export function Home({ entering, onReplay }: { entering: boolean; onReplay: () =
 /* ---------- わたし ---------- */
 function Me({ lang, setLang, enterAt }: { lang: Lang; setLang: (l: Lang) => void; enterAt: ((i: number) => { className: string; style?: CSSProperties }) | null }) {
   const t = UI[lang]
-  const [depth, setDepth] = useState<Depth>('deep')
-  const [size, setSize] = useState(1)
   const at = (i: number) => enterAt?.(i) ?? { className: '', style: undefined }
-  const body = ABOUT[lang][depth]
+  const body = ABOUT[lang]
   return (
     <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_340px] lg:items-start">
       <div {...at(3)}>
@@ -176,7 +171,7 @@ function Me({ lang, setLang, enterAt }: { lang: Lang; setLang: (l: Lang) => void
               <p className="mt-2 text-[15px] text-neutral-700">{PROFILE.role[lang]}</p>
             </div>
           </div>
-          <div key={`${lang}-${depth}`} className="swap mt-6 space-y-3" style={{ fontSize: `${17 * SIZES[size].scale}px`, lineHeight: 1.65 }} aria-live="polite">
+          <div key={lang} className="swap mt-6 space-y-3 text-[17px] leading-[1.65]" aria-live="polite">
             {body.map((p) => <p key={p}>{p}</p>)}
           </div>
           <div className="mt-8 border-t border-neutral-900/10 pt-5">
@@ -193,17 +188,8 @@ function Me({ lang, setLang, enterAt }: { lang: Lang; setLang: (l: Lang) => void
         </GlassCard>
       </div>
 
-      <aside {...at(4)} className={`${at(4).className} space-y-5 rounded-[28px] bg-white/75 p-5 backdrop-blur sm:p-6`} aria-label={lang === 'ja' ? '説明を変える' : 'Change the description'}>
-        <Control label={lang === 'ja' ? '説明の長さ' : 'Length'}>
-          <GlassTabs
-            aria-label={lang === 'ja' ? '説明の長さ' : 'Length'}
-            value={depth}
-            onValueChange={(v) => v && setDepth(v as Depth)}
-            options={(['one', 'plain', 'deep'] as Depth[]).map((v) => ({ value: v, label: t.depth[v] }))}
-          />
-        </Control>
+      <aside {...at(4)} className={`${at(4).className} rounded-[28px] bg-white/75 p-5 backdrop-blur sm:p-6`} aria-label={lang === 'ja' ? '言葉' : 'Language'}>
         <Switch theme="light" label={t.english} description={t.englishSub} checked={lang === 'en'} onChange={(on) => setLang(on ? 'en' : 'ja')} />
-        <RangeSlider theme="light" label={`${t.size}  ${SIZES[size].name}`} showValue={false} min={0} max={SIZES.length - 1} step={1} value={size} onChange={setSize} />
       </aside>
     </div>
   )
@@ -364,14 +350,6 @@ function IconLink({ href, label, icon, image }: IconLinkProps) {
   )
 }
 
-function Control({ label, children }: { label: string; children: ReactNode }) {
-  return (
-    <div className="space-y-2">
-      <p className="text-[13px] font-semibold text-neutral-600">{label}</p>
-      {children}
-    </div>
-  )
-}
 
 /**
  * 上のバーのぼかし。上端（0%）で約 6px、上から 70% の高さで約 3.6px（上端の 60%）、下の端（100%）で約 1.2px（上端の 20%）。
