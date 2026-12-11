@@ -99,7 +99,7 @@ export function Home({ entering, onReplay }: { entering: boolean; onReplay: () =
     <div className="relative min-h-dvh overflow-x-clip">
       <PhotoWall />
 
-      <header className="sticky top-0 z-20 border-b border-black/5 bg-[#f4f2ee] px-4 pt-[max(12px,env(safe-area-inset-top))] pb-4 sm:px-8">
+      <header className="sticky top-0 z-20 border-b border-black/5 bg-[#f4f2ee]/70 px-4 pt-[max(12px,env(safe-area-inset-top))] pb-4 backdrop-blur-xl backdrop-saturate-150 sm:px-8">
         <div className="mx-auto flex max-w-6xl items-center gap-x-4">
           <div {...e(0)} className={`${e(0).className} flex min-w-0 items-center gap-3`}>
             <img src={PROFILE.avatar} alt="" className="size-9 shrink-0 rounded-full object-cover ring-2 ring-white" />
