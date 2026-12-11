@@ -102,7 +102,7 @@ export function Home({ entering, onReplay }: { entering: boolean; onReplay: () =
 /* ---------- わたし ---------- */
 function Me({ lang, setLang, enterAt }: { lang: Lang; setLang: (l: Lang) => void; enterAt: ((i: number) => { className: string; style?: CSSProperties }) | null }) {
   const t = UI[lang]
-  const [depth, setDepth] = useState<Depth>('plain')
+  const [depth, setDepth] = useState<Depth>('deep')
   const [size, setSize] = useState(1)
   const at = (i: number) => enterAt?.(i) ?? { className: '', style: undefined }
   const body = ABOUT[lang][depth]
