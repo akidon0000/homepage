@@ -19,11 +19,9 @@ export const ABOUT: Record<Lang, Record<Depth, string[]>> = {
   ja: {
     one: ['iOS アプリを作っています。'],
     plain: [
-      'Sansan, Inc. で iOS アプリを作っています。',
       '誰でも使えるアプリを目指してアクセシビリティを学び、Swift の勉強会を開いたり、カンファレンスを手伝ったりしています。',
     ],
     deep: [
-      'Sansan, Inc. で iOS アプリを作っています。',
       '徳島大学で化学を学びながら、学生向けのアプリ「トクメモ＋」を作りました。学生団体で運営し、卒業を前に徳島県の企業へ引き継いでいます。',
       '2025年3月に、徳島大学大学院 創成科学研究科 理工学専攻 応用化学システムコースを修了しました。研究室は、物質機能化学の安澤研究室（B3研究室）です。',
       '誰でも使えるアプリを目指して、アクセシビリティを学んでいます。2026 年は iOSDevUK で、Accessibility Challenge での取り組みについて話しました。',
@@ -33,11 +31,9 @@ export const ABOUT: Record<Lang, Record<Depth, string[]>> = {
   en: {
     one: ['I build iOS apps.'],
     plain: [
-      'I build iOS apps at Sansan, Inc.',
       'I am learning accessibility so that anyone can use what I make, and I run Swift meetups and help out at conferences.',
     ],
     deep: [
-      'I build iOS apps at Sansan, Inc.',
       'While studying chemistry at Tokushima University, I made TokuMemo+, an app for students. A student group ran it, and before graduating I handed it over to a company in Tokushima.',
       'In March 2025 I completed the Applied Chemistry System course of the Graduate School of Technology, Industrial and Social Sciences at Tokushima University, in the Yasuzawa Laboratory (Lab B3), which studies functional materials chemistry.',
       'I am learning accessibility so that anyone can use what I make. In 2026 I spoke at iOSDevUK about my work for the Accessibility Challenge.',
