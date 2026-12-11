@@ -22,3 +22,7 @@ apm_modules/
 
 # Python
 __pycache__/
+
+# Glass/（React + Vite のサイト。ADR 0012）
+/Glass/node_modules/
+/Glass/dist/
