@@ -1,5 +1,5 @@
 import { HugeiconsIcon } from '@hugeicons/react'
-import { Airplane01Icon, ArrowRight01Icon, Calendar01Icon, CodeIcon, Copy01Icon, Github01Icon, NewTwitterIcon, UserIcon } from '@hugeicons/core-free-icons'
+import { Airplane01Icon, ArrowRight01Icon, Calendar01Icon, Copy01Icon, Github01Icon, HammerIcon, NewTwitterIcon, UserIcon } from '@hugeicons/core-free-icons'
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 
 import { GlassBadge, GlassButton, GlassButtonGroup, GlassButtonGroupItem, GlassCard, GlassLens, GlassSlideToConfirm } from '@/components/liquid-glass'
@@ -16,7 +16,7 @@ export type Tab = 'me' | 'work' | 'make' | 'trip'
 const TABS: Tab[] = ['me', 'work', 'make', 'trip']
 const ID: Record<Tab, string> = { me: 'me', work: 'work', make: 'make', trip: 'trip' }
 // タブバーのアイコン（iOS のタブバーと同じく、アイコンと言葉を並べる）
-const TAB_ICON = { me: UserIcon, work: Calendar01Icon, make: CodeIcon, trip: Airplane01Icon }
+const TAB_ICON = { me: UserIcon, work: Calendar01Icon, make: HammerIcon, trip: Airplane01Icon }
 /** 入りの演出: ホームに来たときだけ、要素が右から順に流れ込む */
 const enter = (on: boolean, i: number) => (on ? { className: 'enter-x', style: { ['--d' as string]: `${120 + i * 90}ms` } as CSSProperties } : { className: '', style: undefined })
 
