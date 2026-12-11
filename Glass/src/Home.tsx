@@ -1,6 +1,6 @@
 import { HugeiconsIcon } from '@hugeicons/react'
 import { Airplane01Icon, ArrowRight01Icon, Calendar01Icon, CodeIcon, Copy01Icon, Github01Icon, NewTwitterIcon, UserIcon } from '@hugeicons/core-free-icons'
-import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 
 import { GlassBadge, GlassButton, GlassButtonGroup, GlassButtonGroupItem, GlassCard, GlassLens, GlassSlideToConfirm } from '@/components/liquid-glass'
 import { RangeSlider } from '@/components/liquid-glass/controls/RangeSlider'
@@ -29,13 +29,34 @@ const toggleSpot = (): ToggleSpot => {
 
 const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 
-/** 画面のどの節にいるか。上から 35% の線を越えた最後の節。いちばん下まで来たら最後の節 */
+/**
+ * 画面のどの節にいるか。上から 35% の線を越えた最後の節。いちばん下まで来たら最後の節。
+ * タブを押して動かしているあいだは、タップしたタブに固定する。固定しないと、なめらかなスクロールの途中で、
+ * 通り過ぎる節のタブへ、レンズが一瞬戻ったり動いたりする。固定は、スクロールが止まったあと、
+ * 利用者が自分でスクロールしたとき（止まった位置から離れたとき）に外す。
+ */
 function useActiveSection(): [Tab, (t: Tab) => void] {
   const [active, setActive] = useState<Tab>('me')
+  // lock: タップしたタブ。settledY: スクロールが止まった位置（動いている間は null）
+  const lock = useRef<{ tab: Tab; settledY: number | null } | null>(null)
+  const settle = useRef(0)
+
+  // スクロールが止まった（0.16 秒、動きがない）位置を記録する
+  const armSettle = () => {
+    window.clearTimeout(settle.current)
+    settle.current = window.setTimeout(() => { if (lock.current) lock.current.settledY = window.scrollY }, 160)
+  }
+
   useEffect(() => {
     let raf = 0
     const read = () => {
       raf = 0
+      const held = lock.current
+      if (held) {
+        // 止まったあと、自分でスクロールして離れたら外す。それまでは、タップしたタブのまま
+        if (held.settledY !== null && Math.abs(window.scrollY - held.settledY) > 8) lock.current = null
+        else { setActive(held.tab); if (held.settledY === null) armSettle(); return }
+      }
       const line = window.innerHeight * 0.35
       let cur: Tab = 'me'
       for (const t of TABS) {
@@ -49,7 +70,7 @@ function useActiveSection(): [Tab, (t: Tab) => void] {
     read()
     window.addEventListener('scroll', on, { passive: true })
     window.addEventListener('resize', on)
-    return () => { window.removeEventListener('scroll', on); window.removeEventListener('resize', on); if (raf) cancelAnimationFrame(raf) }
+    return () => { window.removeEventListener('scroll', on); window.removeEventListener('resize', on); if (raf) cancelAnimationFrame(raf); window.clearTimeout(settle.current) }
   }, [])
   // 住所の # を、いまの節に合わせる（先頭では付けない）
   useEffect(() => {
@@ -59,6 +80,8 @@ function useActiveSection(): [Tab, (t: Tab) => void] {
   const go = (t: Tab) => {
     const el = document.getElementById(ID[t])
     if (!el) return
+    lock.current = { tab: t, settledY: null }
+    armSettle()
     if (t === 'me') window.scrollTo({ top: 0, behavior: still() ? 'auto' : 'smooth' })
     else el.scrollIntoView({ behavior: still() ? 'auto' : 'smooth', block: 'start' })
     setActive(t)
