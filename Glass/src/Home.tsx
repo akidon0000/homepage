@@ -373,15 +373,15 @@ function Control({ label, children }: { label: string; children: ReactNode }) {
 }
 
 /**
- * 上のバーのぼかし。上端（0%）で約 6px、上から 40% の高さで約 3.6px（上端の 60%）、下の端（100%）で約 1.2px（上端の 20%）。
- * ぼかしの強さの違う 3 枚を重ねる。2 枚目は上から 40% まで全開で下に向かって消え、3 枚目は上端で全開、40% で消える。
- * 重なるぼかしは二乗して足し合わさる: √(1.2² + 3.4² + 4.8²) ≒ 6（上端）、√(1.2² + 3.4²) ≒ 3.6（40%）、1.2（下の端）。
+ * 上のバーのぼかし。上端（0%）で約 6px、上から 30% の高さで約 3.6px（上端の 60%）、下の端（100%）で約 1.2px（上端の 20%）。
+ * ぼかしの強さの違う 3 枚を重ねる。2 枚目は上から 30% まで全開で下に向かって消え、3 枚目は上端で全開、30% で消える。
+ * 重なるぼかしは二乗して足し合わさる: √(1.2² + 3.4² + 4.8²) ≒ 6（上端）、√(1.2² + 3.4²) ≒ 3.6（30%）、1.2（下の端）。
  * ガラスのエンジンはマスクを読めないので、この層は読み飛ばす（data-glass-skip）。ガラスは、ぼかす前の後ろのページを曲げる。
  */
 const EDGE_BLUR = [
   { px: 1.2, mask: 'none' },
-  { px: 3.4, mask: 'linear-gradient(to bottom, #000 0%, #000 40%, transparent 100%)' },
-  { px: 4.8, mask: 'linear-gradient(to bottom, #000 0%, transparent 40%)' },
+  { px: 3.4, mask: 'linear-gradient(to bottom, #000 0%, #000 30%, transparent 100%)' },
+  { px: 4.8, mask: 'linear-gradient(to bottom, #000 0%, transparent 30%)' },
 ] as const
 function EdgeBlur() {
   return (
