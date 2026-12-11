@@ -5,17 +5,17 @@ export type Depth = 'one' | 'plain' | 'deep'
 export const PROFILE = {
   name: { ja: 'Dan Akiyama', en: 'Dan Akiyama' },
   aka: { ja: 'Akihiro Matsuyama · あきどん', en: 'Akihiro Matsuyama · Akidon' },
-  role: { ja: 'Software Engineer · Sansan, Inc.', en: 'Software Engineer · Sansan, Inc.' },
+  role: { ja: 'Software Engineer · Sansan 株式会社', en: 'Software Engineer · Sansan, Inc.' },
   // 経歴。古い順
   career: [
     {
       date: { ja: '2025年3月', en: 'Mar 2025' },
       text: {
-        ja: '徳島大学大学院 創成科学研究科 理工学専攻 応用化学システムコース 修了',
-        en: 'Completed the Applied Chemistry System course, Graduate School of Technology, Industrial and Social Sciences, Tokushima University',
+        ja: '徳島大学大学院 創成科学研究科 理工学専攻 修了',
+        en: 'Completed the master’s program in Science and Technology, Graduate School of Technology, Industrial and Social Sciences, Tokushima University',
       },
     },
-    { date: { ja: '2025年4月', en: 'Apr 2025' }, text: { ja: 'Sansan, Inc. 入社', en: 'Joined Sansan, Inc.' } },
+    { date: { ja: '2025年4月', en: 'Apr 2025' }, text: { ja: 'Sansan 株式会社 入社', en: 'Joined Sansan, Inc.' } },
   ] as { date: Record<Lang, string>; text: Record<Lang, string> }[],
   handle: '@akidon0000',
   avatar: 'https://github.com/akidon0000.png?size=320',
@@ -30,7 +30,7 @@ export const ABOUT: Record<Lang, Record<Depth, string[]>> = {
     ],
     deep: [
       '徳島大学で化学を学びながら、学生向けのアプリ「トクメモ＋」を作りました。学生団体で運営し、卒業を前に徳島県の企業へ引き継いでいます。',
-      '2025年3月に、徳島大学大学院 創成科学研究科 理工学専攻 応用化学システムコースを修了しました。研究室は、物質機能化学の安澤研究室（B3研究室）です。',
+      '2025年3月に、徳島大学大学院 創成科学研究科 理工学専攻を修了しました。研究室は、物質機能化学の安澤研究室（B3研究室）です。',
       '誰でも使えるアプリを目指して、アクセシビリティを学んでいます。2026 年は iOSDevUK で、Accessibility Challenge での取り組みについて話しました。',
       'iOSDC Japan では当日スタッフからコアスタッフになり、2027 年は try! Swift Tokyo のオーガナイザーを務めます。',
     ],
@@ -42,7 +42,7 @@ export const ABOUT: Record<Lang, Record<Depth, string[]>> = {
     ],
     deep: [
       'While studying chemistry at Tokushima University, I made TokuMemo+, an app for students. A student group ran it, and before graduating I handed it over to a company in Tokushima.',
-      'In March 2025 I completed the Applied Chemistry System course of the Graduate School of Technology, Industrial and Social Sciences at Tokushima University, in the Yasuzawa Laboratory (Lab B3), which studies functional materials chemistry.',
+      'In March 2025 I completed the master’s program in Science and Technology at the Graduate School of Technology, Industrial and Social Sciences, Tokushima University, in the Yasuzawa Laboratory (Lab B3), which studies functional materials chemistry.',
       'I am learning accessibility so that anyone can use what I make. In 2026 I spoke at iOSDevUK about my work for the Accessibility Challenge.',
       'At iOSDC Japan I went from day staff to core staff, and in 2027 I am one of the organizers of try! Swift Tokyo.',
     ],
@@ -99,7 +99,7 @@ export const TIMELINE: Year[] = [
   { year: '学生のころ', title: { ja: 'トクメモ＋', en: 'TokuMemo+' }, text: { ja: '徳島大学で化学を学びながら、学生向けのアプリを作る。', en: 'Built an app for students while studying chemistry at Tokushima University.' } },
   { year: '2023', title: { ja: 'iOSDC Japan 2023', en: 'iOSDC Japan 2023' }, text: { ja: '初めての iOSDC。当日スタッフとして参加。', en: 'My first iOSDC, as day staff.' }, role: { ja: '当日スタッフ', en: 'Day staff' }, photo: 'https://pbs.twimg.com/media/F4-_pR2bwAAfzYF?format=jpg&name=medium' },
   { year: '2024', title: { ja: 'iOSDC Japan 2024', en: 'iOSDC Japan 2024' }, text: { ja: 'コアスタッフに。泊まりがけの神山.swift も開く。', en: 'Became core staff, and ran Kamiyama.swift, an overnight meetup.' }, role: { ja: 'コアスタッフ', en: 'Core staff' }, photo: 'https://pbs.twimg.com/media/GHvoqzIaUAAIorG?format=jpg&name=medium' },
-  { year: '2025年3月', yearEn: 'Mar 2025', short: '25/3', title: { ja: '徳島大学大学院を修了', en: 'Finished graduate school' }, text: { ja: '創成科学研究科 理工学専攻 応用化学システムコース。物質機能化学の安澤研究室（B3研究室。いまは無い研究室）で、化学を専攻。', en: 'Applied Chemistry System course at Tokushima University, in the Yasuzawa Laboratory (Lab B3, which no longer exists), studying functional materials chemistry.' }, role: { ja: '修了', en: 'Graduated' } },
+  { year: '2025年3月', yearEn: 'Mar 2025', short: '25/3', title: { ja: '徳島大学大学院を修了', en: 'Finished graduate school' }, text: { ja: '創成科学研究科 理工学専攻。物質機能化学の安澤研究室（B3研究室。いまは無い研究室）で、化学を専攻。', en: 'Master’s program in Science and Technology at Tokushima University, in the Yasuzawa Laboratory (Lab B3, which no longer exists), studying functional materials chemistry.' }, role: { ja: '修了', en: 'Graduated' } },
   { year: '2025', title: { ja: 'Okinawa.swift', en: 'Okinawa.swift' }, text: { ja: 'iOSDC Japan 2025 もコアスタッフ。沖縄のコラボ合宿にも参加。', en: 'Core staff at iOSDC Japan 2025 again, and joined a dev camp in Okinawa.' }, role: { ja: 'コアスタッフ', en: 'Core staff' }, photo: 'https://assets.st-note.com/img/1764380227-ftwd4FVpxX51e7q60TRWbu3U.jpg?width=800' },
   { year: '2026', title: { ja: 'iOSDevUK 2026', en: 'iOSDevUK 2026' }, text: { ja: 'イギリスでアクセシビリティについて話す。try! Swift Tokyo 2026 は当日スタッフ。', en: 'Talked about accessibility in the UK. Day staff at try! Swift Tokyo 2026.' }, role: { ja: '登壇', en: 'Speaker' }, photo: 'https://pbs.twimg.com/media/HRxYROcaQAA8t_J?format=jpg&name=medium' },
   { year: '2027', title: { ja: 'try! Swift Tokyo 2027', en: 'try! Swift Tokyo 2027' }, text: { ja: '3 月 2 日から 4 日、立川ステージガーデン。オーガナイザーを務める。', en: 'March 2–4 at Tachikawa Stage Garden, as an organizer.' }, role: { ja: 'オーガナイザー', en: 'Organizer' }, next: true },
