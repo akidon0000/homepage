@@ -38,7 +38,6 @@ export const UI = {
   ja: {
     tabs: { me: 'わたし', work: '活動', make: 'つくる', trip: '旅' },
     english: 'English',
-    englishSub: '英語で読む',
     timeline: '年表をたどる',
     timelineHint: 'つまみを動かすと、その年のことが出てきます。',
     make: '作ったもの',
@@ -57,7 +56,6 @@ export const UI = {
   en: {
     tabs: { me: 'Me', work: 'Events', make: 'Make', trip: 'Trips' },
     english: 'English',
-    englishSub: 'Read in English',
     timeline: 'Timeline',
     timelineHint: 'Move the thumb to see each year.',
     make: 'Things I made',
