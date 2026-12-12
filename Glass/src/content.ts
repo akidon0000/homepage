@@ -108,12 +108,21 @@ export const VOICES: { id: 'talks' | 'writing' | 'press'; items: Item[] }[] = [
   },
   {
     id: 'writing',
-    // Qiita で、いいねが 20 以上ついたものだけ。いいねの多い順。
+    // Sansan Tech Blog、note、Qiita。Qiita は、いいねが 20 以上ついたものだけ。新しい順。
     items: [
+      { date: '2026-09', title: '10年もののiOSアプリの通信層を止めずにKotlin Multiplatformへ移す5ステップ', source: 'Sansan Tech Blog', href: 'https://buildersbox.corp-sansan.com/entry/2026/09/30/110000' },
+      { date: '2026-03', title: 'App-based ライフサイクルからScene-based ライフサイクルへの移行対応で見つけた既存バグと学び', source: 'Sansan Tech Blog', href: 'https://buildersbox.corp-sansan.com/entry/2026/03/09/100000' },
+      { date: '2025-12', title: '10年ものプロダクトの技術負債: Realmのスレッド安全性を担保する', source: 'Sansan Tech Blog', href: 'https://buildersbox.corp-sansan.com/entry/2025/12/17/130000' },
+      { date: '2025-12', title: '生き急ぎと言われた新卒エンジニアの1年を振り返る', source: 'note', href: 'https://note.com/akidon0000/n/ncbf0ea9d4f61' },
+      { date: '2025-12', title: 'Okinawa.swift & Swift Kotlin愛好会', source: 'note', href: 'https://note.com/akidon0000/n/n40c0c54c05a1' },
+      { date: '2025-09', title: 'SansanはiOSDC Japan 2025にゴールドスポンサーとして協賛します！', source: 'Sansan Tech Blog', href: 'https://buildersbox.corp-sansan.com/entry/2025/09/10/150000' },
+      { date: '2025-09', title: '10回目の iOSDC Japan 2025', source: 'note', href: 'https://note.com/akidon0000/n/n0630397cef81' },
+      { date: '2025-04', title: 'Nagoya.swift#1 体験記', source: 'note', href: 'https://note.com/akidon0000/n/ncf3b4fb3b969' },
+      { date: '2024-09', title: '名刺の枠線が表示されない？〜枠線消失の原因について〜', source: 'Sansan Tech Blog', href: 'https://buildersbox.corp-sansan.com/entry/2024/09/30/110000' },
       { date: '2024-08', title: '学生の50％以上が使う大学非公認アプリを作った話', source: 'Qiita', href: 'https://qiita.com/akidon0000/items/5dab4e425796d6e32f8a' },
-      { date: '2021-02', title: '[競技プログラミング] C++ チートシート 灰〜茶まで', source: 'Qiita', href: 'https://qiita.com/akidon0000/items/019c1a6bcb494f0252ea' },
       { date: '2024-08', title: 'iOS開発における、ボタンなどのTintColorデフォルト値が青色である理由を考えてみた', source: 'Qiita', href: 'https://qiita.com/akidon0000/items/8451cc6e2e0b914337d7' },
       { date: '2023-12', title: 'GitHubとDiscordを連携させたい', source: 'Qiita', href: 'https://qiita.com/akidon0000/items/7804db3d0d7c6445967c' },
+      { date: '2021-02', title: '[競技プログラミング] C++ チートシート 灰〜茶まで', source: 'Qiita', href: 'https://qiita.com/akidon0000/items/019c1a6bcb494f0252ea' },
     ],
   },
   {
