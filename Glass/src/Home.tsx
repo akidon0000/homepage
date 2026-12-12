@@ -314,10 +314,10 @@ function Voices({ lang }: { lang: Lang }) {
   return (
     <div className="space-y-4 rounded-[28px] bg-white/75 p-5 backdrop-blur sm:p-6">
       <h2 className="text-[22px] font-semibold tracking-tight">{t.voices}</h2>
-      <div className="overflow-x-auto pb-1">
-        <GlassButtonGroup aria-label={t.voices} size="lg">
+      <div>
+        <GlassButtonGroup aria-label={t.voices} size="md" className="w-full !gap-0.5">
           {VOICES.map((x) => (
-            <GlassButtonGroupItem key={x.id} aria-pressed={x.id === gid} onClick={() => { setGid(x.id); setOpen(false) }} className={`whitespace-nowrap ${x.id === gid ? 'font-semibold' : 'text-neutral-600'}`}>
+            <GlassButtonGroupItem key={x.id} aria-pressed={x.id === gid} onClick={() => { setGid(x.id); setOpen(false) }} className={`flex-auto !px-0.5 text-[11.5px] whitespace-nowrap sm:text-[14px] ${x.id === gid ? 'font-semibold' : 'text-neutral-600'}`}>
               {t.voiceGroups[x.id]}
             </GlassButtonGroupItem>
           ))}
