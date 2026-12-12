@@ -378,11 +378,11 @@ type IconLinkProps = { href: string; label: string; className?: string } & ({ ic
 /** 下のタブバーの見た目。後ろの明るさ（light、写真などの mixed、dark）に合わせて、面と文字の色を替える */
 type Tone = 'light' | 'mixed' | 'dark'
 const SKIN: Record<Tone, { bar: string; idle: string; on: string; travel: string; highlight: string }> = {
-  // 縁の線は、ほとんど見えない薄さ。外側のぼかしとなだらかにつなぐ（EdgeFeather）
-  light: { bar: 'border-white/25 bg-white/40 shadow-[0_8px_30px_rgba(0,0,0,.10),inset_0_1px_0_rgba(255,255,255,.4)]', idle: 'text-neutral-600 hover:text-neutral-900', on: 'text-neutral-900', travel: '[[data-glass-traveling]_&]:text-neutral-500', highlight: 'bg-white/55 backdrop-blur-[10px] shadow-[inset_0_1px_0_rgba(255,255,255,.6)]' },
-  // 写真など、明るさがまちまちの後ろ: 白を濃くして、どの色の上でも読めるようにする
-  mixed: { bar: 'border-white/30 bg-white/75 shadow-[0_8px_30px_rgba(0,0,0,.14),inset_0_1px_0_rgba(255,255,255,.5)]', idle: 'text-neutral-600 hover:text-neutral-900', on: 'text-neutral-900', travel: '[[data-glass-traveling]_&]:text-neutral-500', highlight: 'bg-white/70 backdrop-blur-[10px] shadow-[inset_0_1px_0_rgba(255,255,255,.7)]' },
-  dark: { bar: 'border-white/10 bg-neutral-900/45 shadow-[0_8px_30px_rgba(0,0,0,.28),inset_0_1px_0_rgba(255,255,255,.18)]', idle: 'text-white/70 hover:text-white', on: 'text-white', travel: '[[data-glass-traveling]_&]:text-white/60', highlight: 'bg-white/22 backdrop-blur-[10px] shadow-[inset_0_1px_0_rgba(255,255,255,.25)]' },
+  // iOS 26 のタブバーに寄せる: 面は一枚のすりガラス。縁は細い白い線だけで、外側にぼかしの輪は付けない。選ばれた所は、ぼかさず、わずかに沈める
+  light: { bar: 'border-white/50 bg-white/35 shadow-[0_6px_24px_rgba(0,0,0,.12),inset_0_0.5px_0_rgba(255,255,255,.8)]', idle: 'text-neutral-600 hover:text-neutral-900', on: 'text-neutral-900', travel: '[[data-glass-traveling]_&]:text-neutral-500', highlight: 'bg-black/[.07]' },
+  // 写真など、明るさがまちまちの後ろ: 白を少し濃くして、どの色の上でも読めるようにする
+  mixed: { bar: 'border-white/50 bg-white/60 shadow-[0_6px_24px_rgba(0,0,0,.16),inset_0_0.5px_0_rgba(255,255,255,.8)]', idle: 'text-neutral-600 hover:text-neutral-900', on: 'text-neutral-900', travel: '[[data-glass-traveling]_&]:text-neutral-500', highlight: 'bg-black/[.08]' },
+  dark: { bar: 'border-white/15 bg-neutral-900/40 shadow-[0_6px_24px_rgba(0,0,0,.3),inset_0_0.5px_0_rgba(255,255,255,.25)]', idle: 'text-white/70 hover:text-white', on: 'text-white', travel: '[[data-glass-traveling]_&]:text-white/60', highlight: 'bg-white/[.16]' },
 }
 
 /**
@@ -431,8 +431,7 @@ function TabBar({ tab, go, label, t }: { tab: Tab; go: (t: Tab) => void; label: 
   }
   return (
     <div className="relative w-full max-w-[480px]">
-      <EdgeFeather />
-      <div ref={ref} role="tablist" aria-label={label} data-glass-host="" className={`relative isolate flex w-full items-center rounded-full border p-1 backdrop-blur-[14px] backdrop-saturate-[1.7] transition-[background-color,border-color,box-shadow] duration-300 ${skin.bar}`}>
+      <div ref={ref} role="tablist" aria-label={label} data-glass-host="" className={`relative isolate flex w-full items-center rounded-full border p-1 backdrop-blur-[20px] backdrop-saturate-[1.8] transition-[background-color,border-color,box-shadow] duration-300 ${skin.bar}`}>
         <GlassLens value={tab} />
         {TABS.map((v, i) => {
           const selected = v === tab
@@ -461,24 +460,6 @@ function TabBar({ tab, go, label, t }: { tab: Tab; go: (t: Tab) => void; label: 
         })}
       </div>
     </div>
-  )
-}
-
-/**
- * タブバーの外側の、弱いぼかし。縁から 14px の幅で、外へ向かって消える。
- * バーの縁で、ぼかしが 0 から 14px へ急に変わらず、なだらかにつながるようにする。
- * 横と縦のマスクを intersect で重ねて、四辺とも消える。ガラスのエンジンはマスクを読めないので、読み飛ばす。
- */
-function EdgeFeather() {
-  const fade = (dir: string) => `linear-gradient(${dir}, transparent, #000 14px, #000 calc(100% - 14px), transparent)`
-  const mask = `${fade('to right')}, ${fade('to bottom')}`
-  return (
-    <div
-      aria-hidden
-      data-glass-skip
-      className="pointer-events-none absolute -inset-3.5 rounded-[48px]"
-      style={{ backdropFilter: 'blur(5px)', WebkitBackdropFilter: 'blur(5px)', maskImage: mask, WebkitMaskImage: mask, maskComposite: 'intersect', WebkitMaskComposite: 'source-in' }}
-    />
   )
 }
 
