@@ -299,29 +299,43 @@ function Work({ lang }: { lang: Lang }) {
 }
 
 /* ---------- 登壇と記事 ---------- */
+// 種類を選ぶと、新しい順に 3 件。残りは「ほかも見る」で開く。
+const VOICES_SHOWN = 3
 function Voices({ lang }: { lang: Lang }) {
   const t = UI[lang]
+  const [gid, setGid] = useState(VOICES[0].id)
+  const [open, setOpen] = useState(false)
+  const g = VOICES.find((x) => x.id === gid)!
+  const rest = g.items.length - VOICES_SHOWN
+  const items = open ? g.items : g.items.slice(0, VOICES_SHOWN)
   return (
-    <div className="space-y-6 rounded-[28px] bg-white/75 p-5 backdrop-blur sm:p-6">
+    <div className="space-y-4 rounded-[28px] bg-white/75 p-5 backdrop-blur sm:p-6">
       <h2 className="text-[22px] font-semibold tracking-tight">{t.voices}</h2>
-      {VOICES.map((g) => (
-        <div key={g.id}>
-          <p className="text-[12px] font-semibold text-neutral-500">{t.voiceGroups[g.id]}</p>
-          <ul className="mt-1 divide-y divide-neutral-900/10">
-            {g.items.map((x) => (
-              <li key={x.href}>
-                <a href={x.href} target="_blank" rel="noreferrer" className="group flex gap-4 py-3 transition-colors hover:text-[#0a6cff]">
-                  <span className="w-[4.5rem] shrink-0 pt-0.5 text-[13px] text-neutral-500 tabular-nums">{x.date.replace('-', '/')}</span>
-                  <span className="min-w-0">
-                    <span className="block text-[16px] leading-snug font-medium">{x.title}</span>
-                    <span className="mt-0.5 block text-[12px] text-neutral-500">{x.source}</span>
-                  </span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      ))}
+      <GlassButtonGroup aria-label={t.voices} size="lg">
+        {VOICES.map((x) => (
+          <GlassButtonGroupItem key={x.id} aria-pressed={x.id === gid} onClick={() => { setGid(x.id); setOpen(false) }} className={x.id === gid ? 'font-semibold' : 'text-neutral-600'}>
+            {t.voiceGroups[x.id]}
+          </GlassButtonGroupItem>
+        ))}
+      </GlassButtonGroup>
+      <ul key={gid} className="swap divide-y divide-neutral-900/10">
+        {items.map((x) => (
+          <li key={x.href}>
+            <a href={x.href} target="_blank" rel="noreferrer" className="flex gap-4 py-3 transition-colors hover:text-[#0a6cff]">
+              <span className="w-[4.5rem] shrink-0 pt-0.5 text-[13px] text-neutral-500 tabular-nums">{x.date.replace('-', '/')}</span>
+              <span className="min-w-0">
+                <span className="block text-[16px] leading-snug font-medium">{x.title}</span>
+                <span className="mt-0.5 block text-[12px] text-neutral-500">{x.source}</span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      {rest > 0 && (
+        <button type="button" aria-expanded={open} onClick={() => setOpen(!open)} className="text-[14px] font-medium text-[#0a6cff] transition-opacity hover:opacity-70">
+          {open ? t.voiceLess : `${t.voiceMore}（${rest}）`}
+        </button>
+      )}
     </div>
   )
 }
