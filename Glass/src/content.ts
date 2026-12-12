@@ -110,7 +110,7 @@ export const VOICES: { id: VoiceGroup; items: Item[] }[] = [
       { date: '2025-07', title: 'iOS開発スターターキットの作り方', source: 'Sansan Mobile勉強会 #21', href: 'https://sansan.connpass.com/event/360227/', deck: 'https://speakerdeck.com/akidon0000/ioskai-fa-sutatakitutonozuo-rifang' },
       { date: '2025-05', title: '継続戦闘能力', source: 'Progate BAR 出張編（Sansan 主催）', href: 'https://sansan.connpass.com/event/353130/', deck: 'https://speakerdeck.com/sansantech/20250529-2' },
       { date: '2025-04', title: '個人開発の学生アプリが企業譲渡されるまで', source: 'Nagoya.swift #1', href: 'https://japan-region-swift.connpass.com/event/343345/', deck: 'https://speakerdeck.com/akidon0000/nagoya-swift-1' },
-      { date: '2024-07', title: 'APIのない大学ログインWebサービスをWKWebViewとJavaScriptでアプリ化した話', source: '', href: 'https://speakerdeck.com/akidon0000/apinonaida-xue-rokuinwebsahisuwowkwebviewtojavascriptteahurihua-sitahua' },
+      { date: '2024-07', title: 'APIのない大学ログインWebサービスをWKWebViewとJavaScriptでアプリ化した話', source: '神山.swift', href: 'https://kamiyama-swift.connpass.com/event/319105/', deck: 'https://speakerdeck.com/akidon0000/apinonaida-xue-rokuinwebsahisuwowkwebviewtojavascriptteahurihua-sitahua' },
       { date: '2024-04', title: 'try!Swift Tokyo 2024 参加報告 LT', source: '徳島 カンファレンス動画鑑賞会 第24回', href: 'https://tokushima-app.connpass.com/event/313035/', deck: 'https://speakerdeck.com/akidon0000/tryswiftcan-jia-lt' },
     ],
   },
