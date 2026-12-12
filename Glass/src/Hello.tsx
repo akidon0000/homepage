@@ -4,10 +4,12 @@ import { flushSync } from 'react-dom'
 import { SWEEP, sweepFrom, sweepPage } from '@/components/liquid-glass/glass-sweep'
 
 import { GREETINGS } from './content'
-import { GREETING_SIZE } from './greetings'
+import { GREETING_SHAPE } from './greetings'
 
 // 横から押し寄せる波の色（奥から手前へ: 濃い、鮮やか、明るい、淡い）
 const WAVE = ['#0b3d91', '#2f7cf6', '#8ec5ff', '#e8f3ff'] as const
+// 文字の色（落ち着いた色）。最初と最後は同じ色にして、一周でつなぐ
+const INK = ['#f2a98b', '#ec9bb4', '#c4a4ee', '#94b3f2', '#8fd0d6', '#f2a98b'] as const
 const STEP = 5000
 
 /** 角を丸めた長方形のスライダー。つまみを右端まで滑らせると onConfirm が呼ばれる。 */
@@ -129,8 +131,7 @@ export function Hello({ onDone }: { onDone: () => void }) {
     onDone()
   }
 
-  const key = GREETINGS[i].lang
-  const size = GREETING_SIZE[key]
+  const shape = GREETING_SHAPE[GREETINGS[i].lang]
   return (
     <main className="fixed inset-0 overflow-hidden bg-black text-white">
       {/* 背景の光。ガラスのつまみが曲げるものにもなる */}
@@ -142,17 +143,26 @@ export function Hello({ onDone }: { onDone: () => void }) {
 
       <div className="relative flex h-full flex-col items-center justify-center px-6">
         <h1 className="sr-only">Dan Akiyama（Akihiro Matsuyama、あきどん）のページ</h1>
-        {/* 文字は画像（輪郭の SVG）にしてある。フォントに頼らないので、どのブラウザでも同じ書体で見える。
-            色は、その画像で型抜きした虹色のグラデーション（ゆっくり流れる） */}
-        {/* 枠の高さは、どの言語でも同じ（いちばん高い画像に合わせる）。言語が替わっても、下の名前が動かない */}
-        <div className="grid place-items-center text-[clamp(56px,14vw,168px)]" style={{ height: `${Math.max(...Object.values(GREETING_SIZE).map((v) => v.h))}em` }}>
-          <span
+        {/* 文字は輪郭の図形（SVG）にしてある。フォントも画像も読み込まないので、どのブラウザでも同じ書体で見える */}
+        {/* 枠の高さは、どの言語でも同じ（いちばん高い図形に合わせる）。言語が替わっても、下の名前が動かない */}
+        <div className="grid place-items-center text-[clamp(56px,14vw,168px)]" style={{ height: `${Math.max(...Object.values(GREETING_SHAPE).map((v) => v.h))}em` }}>
+          <svg
             key={i}
+            viewBox={shape.box}
             role="presentation"
             aria-hidden
-            className="hello-word hello-ink max-w-full"
-            style={{ width: `${size.w}em`, height: `${size.h}em`, ['--mask' as string]: `url(/greetings/${key}.svg)` }}
-          />
+            className="hello-word max-w-full"
+            style={{ width: `${shape.w}em`, height: `${shape.h}em` }}
+          >
+            <defs>
+              {/* 色は、文字の幅で一周する。幅ぶん動かすと、元の色に戻る（つなぎ目が出ない） */}
+              <linearGradient id="hello-ink" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2={shape.vw} y2="0" spreadMethod="repeat">
+                {INK.map((c, k) => <stop key={k} offset={k / (INK.length - 1)} stopColor={c} />)}
+                <animateTransform attributeName="gradientTransform" type="translate" from="0 0" to={`${shape.vw} 0`} dur="10s" repeatCount="indefinite" />
+              </linearGradient>
+            </defs>
+            <path d={shape.d} fill="url(#hello-ink)" />
+          </svg>
         </div>
         <p className="rise mt-8 text-center text-[15px] text-white/70" style={{ ['--d' as string]: '400ms' }}>
           Dan Akiyama · Akihiro Matsuyama

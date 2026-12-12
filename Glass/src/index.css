@@ -24,22 +24,6 @@ body {
 }
 
 /* ---------- あいさつ ---------- */
-/* 文字の形（SVG）で型抜きした、落ち着いた色のグラデーション。色が一周して、元の色に戻りつづける */
-.hello-word.hello-ink {
-  display: block;
-  background: linear-gradient(100deg, #f2a98b, #ec9bb4, #c4a4ee, #94b3f2, #8fd0d6, #f2a98b);
-  background-size: 250% 100%;
-  -webkit-mask: var(--mask) center / contain no-repeat;
-  mask: var(--mask) center / contain no-repeat;
-  animation: hello-in 5s var(--ease-out) both, hello-flow 10s linear infinite;
-}
-@keyframes hello-flow {
-  from { background-position: 0% 0; }
-  to { background-position: -250% 0; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .hello-word.hello-ink { animation: none; }
-}
 .hello-word {
   animation: hello-in 5s var(--ease-out) both;
 }
