@@ -73,7 +73,7 @@ function RoundSlide({ label, onConfirm }: { label: string; onConfirm: () => void
       <span ref={text} className="absolute inset-0 flex items-center justify-center pl-12 text-[15px] font-medium text-white/80">
         {label}
       </span>
-      <span ref={thumb} className="absolute top-1 left-1 grid size-12 place-items-center rounded-xl bg-white text-neutral-900 shadow-[0_1px_2px_rgb(0_0_0/0.2),0_4px_12px_rgb(0_0_0/0.25)]">
+      <span ref={thumb} className="absolute top-1 left-1 grid size-12 place-items-center rounded-full bg-white text-neutral-900 shadow-[0_1px_2px_rgb(0_0_0/0.2),0_4px_12px_rgb(0_0_0/0.25)]">
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
           <path d="M9 5l7 7-7 7" />
         </svg>
