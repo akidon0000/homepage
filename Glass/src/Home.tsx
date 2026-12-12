@@ -179,7 +179,7 @@ export function Home({ entering, onReplay }: { entering: boolean; onReplay: () =
       </footer>
 
       {/* iOS のタブバーのように、どの画面の幅でも、画面の下に浮かせる */}
-      <nav aria-label={pages} className="fixed inset-x-0 bottom-[max(14px,env(safe-area-inset-bottom))] z-30 flex justify-center px-4">{tabs}</nav>
+      <nav aria-label={pages} className="fixed inset-x-0 bottom-[max(21px,env(safe-area-inset-bottom))] z-30 flex justify-center px-[21px]">{tabs}</nav>
 
       {spot === 'c' && (
         <div className="fixed right-4 bottom-[calc(max(14px,env(safe-area-inset-bottom))+84px)] z-30 rounded-full border border-white/70 bg-white/40 p-1 shadow-[0_10px_34px_rgba(0,0,0,.14),inset_0_1px_0_rgba(255,255,255,.9)] backdrop-blur-[14px] backdrop-saturate-[1.7] sm:right-8">
@@ -430,7 +430,7 @@ function TabBar({ tab, go, label, t }: { tab: Tab; go: (t: Tab) => void; label: 
     requestAnimationFrame(() => document.getElementById(`tab-${next}`)?.focus())
   }
   return (
-    <div className="relative w-full max-w-[480px]">
+    <div className="relative w-full max-w-[400px]">
       <div ref={ref} role="tablist" aria-label={label} data-glass-host="" className={`relative isolate flex w-full items-center rounded-full p-1 backdrop-blur-[6px] backdrop-brightness-[1.05] backdrop-saturate-[1.3] transition-[background-color,border-color,box-shadow] duration-300 ${skin.bar}`}>
         <GlassLens value={tab} />
         <Rim dim={skin === SKIN.dark} />
@@ -449,7 +449,7 @@ function TabBar({ tab, go, label, t }: { tab: Tab; go: (t: Tab) => void; label: 
                 if (e.key === 'ArrowRight') { e.preventDefault(); move(i, 1) }
                 if (e.key === 'ArrowLeft') { e.preventDefault(); move(i, -1) }
               }}
-              className={`relative inline-flex min-w-0 flex-1 cursor-pointer flex-col items-center justify-center gap-[3px] rounded-full py-[7px] text-[10px] leading-none font-semibold whitespace-nowrap transition-colors duration-200 outline-none select-none focus-visible:ring-2 focus-visible:ring-[#3291FF] sm:text-[11px] [&_svg]:size-6 [&_svg]:shrink-0 [[data-glass-moving]_&]:transition-none ${
+              className={`relative inline-flex min-w-0 flex-1 cursor-pointer flex-col items-center justify-center gap-1 rounded-full py-1.5 text-[10px] leading-none font-semibold whitespace-nowrap transition-colors duration-200 outline-none select-none focus-visible:ring-2 focus-visible:ring-[#3291FF] sm:text-[11px] [&_svg]:size-[26px] [&_svg]:shrink-0 [[data-glass-moving]_&]:transition-none ${
                 selected ? `${skin.on} ${skin.travel}` : skin.idle
               }`}
             >
