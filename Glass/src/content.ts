@@ -1,89 +1,81 @@
 // サイトに載せる中身。公開している事実だけを書く（Site/ と同じ情報）。
 export type Lang = 'ja' | 'en'
-export type Depth = 'one' | 'plain' | 'deep'
 
 export const PROFILE = {
-  name: { ja: 'Matsuyama Akihiro', en: 'Matsuyama Akihiro' },
-  aka: { ja: 'aka Dan Akiyama · あきどん', en: 'aka Dan Akiyama · Akidon' },
-  role: { ja: 'Software Engineer · Sansan, Inc.', en: 'Software Engineer · Sansan, Inc.' },
+  name: { ja: 'Dan Akiyama', en: 'Dan Akiyama' },
+  aka: { ja: 'Akihiro Matsuyama · あきどん', en: 'Akihiro Matsuyama · Akidon' },
+  role: { ja: 'Software Engineer', en: 'Software Engineer' },
+  // 経歴。古い順
+  career: [
+    {
+      date: { ja: '2025年3月', en: 'Mar 2025' },
+      text: {
+        ja: '徳島大学大学院 創成科学研究科 理工学専攻 修了',
+        en: 'Completed the master’s program in Science and Technology, Graduate School of Technology, Industrial and Social Sciences, Tokushima University',
+      },
+    },
+    { date: { ja: '2025年4月', en: 'Apr 2025' }, text: { ja: 'Sansan, Inc. 入社', en: 'Joined Sansan, Inc.' } },
+  ] as { date: Record<Lang, string>; text: Record<Lang, string> }[],
   handle: '@akidon0000',
   avatar: 'https://github.com/akidon0000.png?size=320',
 }
 
-// 自己紹介の長さ: ひとこと → ふつう → くわしく
-export const ABOUT: Record<Lang, Record<Depth, string[]>> = {
-  ja: {
-    one: ['iOS アプリを作っています。'],
-    plain: [
-      'Sansan, Inc. で iOS アプリを作っています。',
-      '誰でも使えるアプリを目指してアクセシビリティを学び、Swift の勉強会を開いたり、カンファレンスを手伝ったりしています。',
-    ],
-    deep: [
-      'Sansan, Inc. で iOS アプリを作っています。',
-      '徳島大学で化学を学びながら、学生向けのアプリ「トクメモ＋」を作りました。学生団体で運営し、卒業を前に徳島県の企業へ引き継いでいます。',
-      '誰でも使えるアプリを目指して、アクセシビリティを学んでいます。2026 年は iOSDevUK で、Accessibility Challenge での取り組みについて話しました。',
-      'iOSDC Japan では当日スタッフからコアスタッフになり、2027 年は try! Swift Tokyo のオーガナイザーを務めます。',
-    ],
-  },
-  en: {
-    one: ['I build iOS apps.'],
-    plain: [
-      'I build iOS apps at Sansan, Inc.',
-      'I am learning accessibility so that anyone can use what I make, and I run Swift meetups and help out at conferences.',
-    ],
-    deep: [
-      'I build iOS apps at Sansan, Inc.',
-      'While studying chemistry at Tokushima University, I made TokuMemo+, an app for students. A student group ran it, and before graduating I handed it over to a company in Tokushima.',
-      'I am learning accessibility so that anyone can use what I make. In 2026 I spoke at iOSDevUK about my work for the Accessibility Challenge.',
-      'At iOSDC Japan I went from day staff to core staff, and in 2027 I am one of the organizers of try! Swift Tokyo.',
-    ],
-  },
+// 自己紹介の本文
+export const ABOUT: Record<Lang, string[]> = {
+  ja: [
+    '徳島大学で化学を学びながら、学生向けのアプリ「トクメモ＋」を作りました。学生団体で運営し、卒業を前に徳島県の企業へ引き継いでいます。',
+    '誰でも使えるアプリを目指して、アクセシビリティを学んでいます。2026 年は iOSDevUK で、Accessibility Challenge での取り組みについて話しました。',
+    'iOSDC Japan では当日スタッフからコアスタッフになり、2027 年は try! Swift Tokyo のオーガナイザーを務めます。',
+  ],
+  en: [
+    'While studying chemistry at Tokushima University, I made TokuMemo+, an app for students. A student group ran it, and before graduating I handed it over to a company in Tokushima.',
+    'I am learning accessibility so that anyone can use what I make. In 2026 I spoke at iOSDevUK about my work for the Accessibility Challenge.',
+    'At iOSDC Japan I went from day staff to core staff, and in 2027 I am one of the organizers of try! Swift Tokyo.',
+  ],
 }
 
 export const UI = {
   ja: {
     tabs: { me: 'わたし', work: '活動', make: 'つくる', trip: '旅' },
-    depth: { one: 'ひとこと', plain: 'ふつう', deep: 'くわしく' },
     english: 'English',
-    englishSub: '英語で読む',
-    size: '文字の大きさ',
     timeline: '年表をたどる',
     timelineHint: 'つまみを動かすと、その年のことが出てきます。',
+    voices: '登壇と記事',
+    voiceGroups: { conference: 'カンファレンス', meetup: 'その他登壇', tech: 'Tech記事', other: 'その他記事', press: '取材' },
+    voiceMore: 'ほかも見る',
+    voiceLess: '閉じる',
     make: '作ったもの',
-    makeHint: '選ぶと、中身が変わります。',
-    trip: '旅をたどる',
-    tripHint: 'つまみで写真の列を動かせます。',
+    makeHint: 'アプリと道具です。横にスライドできます。',
+    trip: 'フォトライブラリ',
+    tripHint: 'X に投稿した写真です。横にスライドできます。',
     follow: 'スライドして X でつながる',
     following: 'X を開きます',
-    copy: 'ID をコピー',
-    copied: '@akidon0000 をコピーしました',
-    replay: '最初のあいさつをもう一度',
     github: 'GitHub で見る',
     community: '開いている勉強会',
+    career: '経歴',
   },
   en: {
     tabs: { me: 'Me', work: 'Events', make: 'Make', trip: 'Trips' },
-    depth: { one: 'Short', plain: 'Normal', deep: 'Detailed' },
     english: 'English',
-    englishSub: 'Read in English',
-    size: 'Text size',
     timeline: 'Timeline',
     timelineHint: 'Move the thumb to see each year.',
+    voices: 'Talks & writing',
+    voiceGroups: { conference: 'Conferences', meetup: 'Other talks', tech: 'Tech articles', other: 'Other articles', press: 'Interviews' },
+    voiceMore: 'Show more',
+    voiceLess: 'Show less',
     make: 'Things I made',
-    makeHint: 'Pick one to read about it.',
-    trip: 'Trips',
-    tripHint: 'Move the thumb to scroll the photos.',
+    makeHint: 'Apps and tools. Swipe sideways.',
+    trip: 'Photo library',
+    tripHint: 'Photos I posted on X. Swipe sideways.',
     follow: 'Slide to follow on X',
     following: 'Opening X',
-    copy: 'Copy ID',
-    copied: 'Copied @akidon0000',
-    replay: 'Play the greeting again',
     github: 'View on GitHub',
     community: 'Meetups I run',
+    career: 'Career',
   },
 } as const
 
-export type Year = { year: string; title: Record<Lang, string>; text: Record<Lang, string>; role?: Record<Lang, string>; photo?: string; next?: boolean }
+export type Year = { year: string; yearEn?: string; short?: string; title: Record<Lang, string>; text: Record<Lang, string>; role?: Record<Lang, string>; photo?: string; next?: boolean }
 export const TIMELINE: Year[] = [
   { year: '学生のころ', title: { ja: 'トクメモ＋', en: 'TokuMemo+' }, text: { ja: '徳島大学で化学を学びながら、学生向けのアプリを作る。', en: 'Built an app for students while studying chemistry at Tokushima University.' } },
   { year: '2023', title: { ja: 'iOSDC Japan 2023', en: 'iOSDC Japan 2023' }, text: { ja: '初めての iOSDC。当日スタッフとして参加。', en: 'My first iOSDC, as day staff.' }, role: { ja: '当日スタッフ', en: 'Day staff' }, photo: 'https://pbs.twimg.com/media/F4-_pR2bwAAfzYF?format=jpg&name=medium' },
@@ -95,24 +87,85 @@ export const TIMELINE: Year[] = [
 
 export const COMMUNITY = ['extension DC', 'Kanagawa.swift', 'TamaRiver.swift', 'iOS・Swift しわしわ輪読会']
 
-export type Tool = { id: string; name: string; kind: string; text: Record<Lang, string>; detail: Record<Lang, string>; href: string; color: string }
+// 登壇・記事・取材。公開されているものだけ。日付は公開日（登壇は資料の公開日）。各グループは新しい順。
+// href は開く先（イベントのページがあればそこ）。deck は資料の Speaker Deck で、views を数えるのに使う
+export type Item = { date: string; title: string; source: string; href: string; deck?: string }
+export type VoiceGroup = 'conference' | 'meetup' | 'tech' | 'other' | 'press'
+export const VOICES: { id: VoiceGroup; items: Item[] }[] = [
+  {
+    id: 'conference',
+    items: [
+      { date: '2026-09', title: 'My award-winning scheme for accessibility', source: 'iOSDevUK 2026', href: 'https://www.iosdevuk.com/speakers', deck: 'https://speakerdeck.com/akidon0000/iosdevuk-my-award-winning-scheme-for-accessibility' },
+      { date: '2024-08', title: 'なぜデフォルトが青色！？ Tint Colorの理由に迫る', source: 'iOSDC Japan 2024', href: 'https://fortee.jp/iosdc-japan-2024/proposal/1b7698c6-31fb-433f-ba71-66ab19c4f14d', deck: 'https://speakerdeck.com/akidon0000/nazedehuorutogaqing-se-tint-colornoli-you-nipo-ru' },
+    ],
+  },
+  {
+    id: 'meetup',
+    items: [
+      { date: '2026-02', title: 'I went to go iOS Conf SG', source: 'Hakodate.swift #1', href: 'https://japan-region-swift.connpass.com/event/371217/', deck: 'https://speakerdeck.com/akidon0000/i-went-to-go-ios-conf-sg' },
+      { date: '2026-01', title: 'SwiftDataを覗き見る', source: '横浜 iPhone 開発者勉強会 第30回', href: 'https://yidev4.connpass.com/event/377507/', deck: 'https://speakerdeck.com/akidon0000/lets-see-swiftdata' },
+      { date: '2025-11', title: 'XcodePreview', source: 'Okinawa.swift 開発合宿', href: 'https://japan-region-swift.connpass.com/event/370422/', deck: 'https://speakerdeck.com/akidon0000/xcodepreview' },
+      { date: '2025-10', title: 'SwiftDataを使って10万件のデータを読み書きする', source: '横浜 iPhone 開発者勉強会 第29回 第3部', href: 'https://yidev3.connpass.com/event/366947/', deck: 'https://speakerdeck.com/akidon0000/swiftdatawoshi-tute10mo-jian-notetawodu-mishu-kisuru' },
+      { date: '2025-09', title: '個人開発で徳島大学生60％以上の心を掴んだアプリ、そして手放した話', source: 'iOSDC Japan 2025 提案の資料', href: 'https://fortee.jp/iosdc-japan-2025/proposal/dd064b81-9e76-496c-891f-ec02d35160e1', deck: 'https://speakerdeck.com/akidon0000/ge-ren-kai-fa-dede-dao-da-xue-sheng-60-percent-yi-shang-noxin-woguo-ndaapuri-sositeshou-fang-sitahua' },
+      { date: '2025-07', title: 'iOS開発スターターキットの作り方', source: 'Sansan Mobile勉強会 #21', href: 'https://sansan.connpass.com/event/360227/', deck: 'https://speakerdeck.com/akidon0000/ioskai-fa-sutatakitutonozuo-rifang' },
+      { date: '2025-05', title: '継続戦闘能力', source: 'Progate BAR 出張編（Sansan 主催）', href: 'https://sansan.connpass.com/event/353130/', deck: 'https://speakerdeck.com/sansantech/20250529-2' },
+      { date: '2025-04', title: '個人開発の学生アプリが企業譲渡されるまで', source: 'Nagoya.swift #1', href: 'https://japan-region-swift.connpass.com/event/343345/', deck: 'https://speakerdeck.com/akidon0000/nagoya-swift-1' },
+      { date: '2024-07', title: 'APIのない大学ログインWebサービスをWKWebViewとJavaScriptでアプリ化した話', source: '神山.swift', href: 'https://kamiyama-swift.connpass.com/event/319105/', deck: 'https://speakerdeck.com/akidon0000/apinonaida-xue-rokuinwebsahisuwowkwebviewtojavascriptteahurihua-sitahua' },
+      { date: '2024-04', title: 'try!Swift Tokyo 2024 参加報告 LT', source: '徳島 カンファレンス動画鑑賞会 第24回', href: 'https://tokushima-app.connpass.com/event/313035/', deck: 'https://speakerdeck.com/akidon0000/tryswiftcan-jia-lt' },
+    ],
+  },
+  {
+    id: 'tech',
+    items: [
+      { date: '2026-09', title: '10年もののiOSアプリの通信層を止めずにKotlin Multiplatformへ移す5ステップ', source: 'Sansan Tech Blog', href: 'https://buildersbox.corp-sansan.com/entry/2026/09/30/110000' },
+      { date: '2026-03', title: 'App-based ライフサイクルからScene-based ライフサイクルへの移行対応で見つけた既存バグと学び', source: 'Sansan Tech Blog', href: 'https://buildersbox.corp-sansan.com/entry/2026/03/09/100000' },
+      { date: '2025-12', title: '10年ものプロダクトの技術負債: Realmのスレッド安全性を担保する', source: 'Sansan Tech Blog', href: 'https://buildersbox.corp-sansan.com/entry/2025/12/17/130000' },
+      { date: '2024-09', title: '名刺の枠線が表示されない？〜枠線消失の原因について〜', source: 'Sansan Tech Blog', href: 'https://buildersbox.corp-sansan.com/entry/2024/09/30/110000' },
+      { date: '2024-08', title: 'iOS開発における、ボタンなどのTintColorデフォルト値が青色である理由を考えてみた', source: 'Qiita', href: 'https://qiita.com/akidon0000/items/8451cc6e2e0b914337d7' },
+      { date: '2023-12', title: 'GitHubとDiscordを連携させたい', source: 'Qiita', href: 'https://qiita.com/akidon0000/items/7804db3d0d7c6445967c' },
+      { date: '2021-02', title: '[競技プログラミング] C++ チートシート 灰〜茶まで', source: 'Qiita', href: 'https://qiita.com/akidon0000/items/019c1a6bcb494f0252ea' },
+    ],
+  },
+  {
+    id: 'other',
+    items: [
+      { date: '2025-12', title: '生き急ぎと言われた新卒エンジニアの1年を振り返る', source: 'note', href: 'https://note.com/akidon0000/n/ncbf0ea9d4f61' },
+      { date: '2025-12', title: 'Okinawa.swift & Swift Kotlin愛好会', source: 'note', href: 'https://note.com/akidon0000/n/n40c0c54c05a1' },
+      { date: '2025-09', title: '10回目の iOSDC Japan 2025', source: 'note', href: 'https://note.com/akidon0000/n/n0630397cef81' },
+      { date: '2025-04', title: 'Nagoya.swift#1 体験記', source: 'note', href: 'https://note.com/akidon0000/n/ncf3b4fb3b969' },
+      { date: '2024-08', title: '学生の50％以上が使う大学非公認アプリを作った話', source: 'Qiita', href: 'https://qiita.com/akidon0000/items/5dab4e425796d6e32f8a' },
+    ],
+  },
+  {
+    id: 'press',
+    items: [
+      { date: '2026-02', title: '壁にぶつかってもあきらめたくない――大学非公認アプリを開発した徳島大学院生が、前向きに取り組み続けられる理由とは？', source: 'マイナビ 学生の窓口', href: 'https://gakumado.mynavi.jp/gmd/articles/76918' },
+      { date: '2025-12', title: '二人に一人は使っている？学生発のアプリプロジェクト「トクメモ＋」の開発秘話に迫る', source: 'とくだいウェブ（徳島大学）', href: 'https://www.tokushima-u.ac.jp/tokudaiweb/student-activities/extracurricular-activities/69283.html' },
+      { date: '2024-06', title: 'ビジネスをリードするエンジニアへの第一歩。Sansanのエンジニア職インターンシップとは', source: 'Sansan新卒採用note', href: 'https://note.com/sansan_newgrads/n/nb85012a199e8' },
+    ],
+  },
+]
+
+export type Tool = { id: string; name: string; kind: string; text: Record<Lang, string>; detail: Record<Lang, string>; href?: string; cta?: Record<Lang, string> }
 export const TOOLS: Tool[] = [
-  { id: 'ax', name: 'AXSimulator', kind: 'macOS', color: '#0a84ff',
+  { id: 'ax', name: 'AXSimulator', kind: 'macOS',
     text: { ja: 'VoiceOver の読み上げ順を、シミュレーターに重ねて見せる。', en: 'Overlays the VoiceOver reading order on the Simulator.' },
     detail: { ja: '読み上げの順番がずれていても、実機を持たずに気づけます。アクセシビリティを学ぶなかで作りました。', en: 'You can spot a wrong reading order without a device. I made it while learning accessibility.' },
-    href: 'https://github.com/akidon0000/ax-simulator' },
-  { id: 'cam', name: 'iSimCameraTool', kind: 'CLI', color: '#ff9f0a',
-    text: { ja: 'シミュレーターに、Mac のカメラの映像を映す。', en: 'Shows the Mac camera feed in the iOS Simulator.' },
-    detail: { ja: 'カメラを使う画面を、実機なしで試せます。Homebrew で入れられます。', en: 'Try camera screens without a device. Install it with Homebrew.' },
-    href: 'https://github.com/akidon0000/iSimCameraTool' },
-  { id: 'gen', name: 'XprojGen', kind: 'CLI', color: '#30d158',
-    text: { ja: 'SwiftUI のプロジェクトを、決まった形で生成する。', en: 'Generates a SwiftUI project in a fixed shape.' },
-    detail: { ja: 'R.swift と SwiftLint を入れた状態の Xcode プロジェクトを作ります。Mint で動きます。', en: 'Creates an Xcode project with R.swift and SwiftLint set up. Runs with Mint.' },
-    href: 'https://github.com/akidon0000/XprojGen' },
-  { id: 'llm', name: 'LocalLLMChat', kind: 'iOS', color: '#bf5af2',
+    // リポジトリが非公開なので、リンクは付けない（公開したら href を足す）
+  },
+  { id: 'pip', name: 'pip-awake', kind: 'iOS',
+    text: { ja: 'PiP で、iPhone の画面を点けたままにする。', en: 'Keeps the iPhone screen on with Picture in Picture.' },
+    detail: { ja: '業務用の iPhone は、自動ロックが 1 分に固定されていることがあります。iOS は動画の再生中は画面を消さないので、経過時間と給電状況を映した映像を PiP で流し続けます。長時間の効果は、まだ確かめていません。', en: 'Work iPhones can have auto-lock fixed at one minute. iOS keeps the screen on while a video plays, so this keeps a clock video running in Picture in Picture. I have not yet confirmed the effect over long runs.' },
+    href: 'https://github.com/akidon0000/pip-awake' },
+  { id: 'llm', name: 'LocalLLMChat', kind: 'iOS',
     text: { ja: 'LLM を iPhone の中だけで動かして話す。', en: 'Chat with an LLM that runs only on the iPhone.' },
     detail: { ja: 'MLX のモデルと端末内の基盤モデルを切り替えて試せます。iPhone 17 Pro では Qwen3.5 2B の 4bit がいちばん釣り合いがよさそうでした。', en: 'Switch between MLX models and the on-device foundation model. On iPhone 17 Pro, Qwen3.5 2B at 4 bit felt like the best balance.' },
     href: 'https://github.com/akidon0000/LocalLLMChat' },
+  { id: 'toku', name: 'トクメモ＋', kind: 'iOS',
+    text: { ja: '徳島大学の学生向けに作った、学修サポートのアプリ。', en: 'A study-support app I built for Tokushima University students.' },
+    detail: { ja: '学生団体で作って運営し、卒業を前に徳島県の企業へ引き継ぎました。個人開発で、徳島大学の学生の 6 割以上に使ってもらいました。', en: 'Built and run by a student group, then handed over to a company in Tokushima before I graduated. As a personal project, it reached over 60% of Tokushima University students.' },
+    href: 'https://www.tokushima-u.ac.jp/tokudaiweb/student-activities/extracurricular-activities/69283.html',
+    cta: { ja: '開発秘話を読む', en: 'Read the story' } },
 ]
 
 export type Trip = { place: Record<Lang, string>; date: string; note: Record<Lang, string>; photo: string; href: string }
@@ -130,6 +183,7 @@ export const TRIPS: Trip[] = [
 
 export const LINKS = {
   github: 'https://github.com/akidon0000',
+  sponsors: 'https://github.com/sponsors/akidon0000',
   x: 'https://x.com/akidon0000',
   note: 'https://note.com/akidon0000',
   speakerdeck: 'https://speakerdeck.com/akidon0000',

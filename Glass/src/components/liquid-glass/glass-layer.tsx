@@ -109,6 +109,8 @@ export type GlassOptics = {
   bendDepth?: number
   /** How sharply the bend falls off from the rim inwards, an exponent (default 1.6; higher = tighter to the rim). */
   bendCurve?: number
+  /** LOCAL PATCH (not upstream), with `bendMode: 'radial'`: within this many px of the rim the picture is mirrored across the rim (it flips); deeper it shows as it is. 0 = off. */
+  fold?: number
   /** Colour split at the rim (default 0.12). */
   dispersion?: number
   /** Magnification of the middle (default 0). */
@@ -963,6 +965,7 @@ export function GlassLayer({
             mirror: o.mirror,
             bendCurve: o.bendCurve,
             bendDepth: o.bendDepth,
+            fold: o.fold,
             saturation: o.saturation,
             frostEdge: o.frostEdge,
           },

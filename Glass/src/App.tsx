@@ -20,5 +20,5 @@ export function App() {
     setPhase('home')
     window.scrollTo(0, 0)
   }
-  return phase === 'hello' ? <Hello onDone={done} /> : <Home entering={entering} onReplay={() => { setEntering(false); setPhase('hello') }} />
+  return phase === 'hello' ? <Hello onDone={done} /> : <Home entering={entering} />
 }
