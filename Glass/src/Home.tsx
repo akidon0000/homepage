@@ -382,7 +382,7 @@ const SKIN: Record<Tone, { bar: string; idle: string; on: string; travel: string
   light: { bar: 'bg-white/45 shadow-[inset_0_0_16px_rgba(255,255,255,.6),inset_0_-1px_2px_rgba(0,0,0,.07)]', idle: 'text-neutral-600 hover:text-neutral-900', on: 'text-neutral-900', travel: '[[data-glass-traveling]_&]:text-neutral-500', highlight: 'bg-[rgba(120,120,128,.16)] shadow-[inset_0_0_0_1px_rgba(255,255,255,.35)]' },
   // 写真など、明るさがまちまちの後ろ: 白を少し濃くして、どの色の上でも読めるようにする
   mixed: { bar: 'bg-white/60 shadow-[inset_0_0_16px_rgba(255,255,255,.6),inset_0_-1px_2px_rgba(0,0,0,.08)]', idle: 'text-neutral-600 hover:text-neutral-900', on: 'text-neutral-900', travel: '[[data-glass-traveling]_&]:text-neutral-500', highlight: 'bg-[rgba(120,120,128,.20)] shadow-[inset_0_0_0_1px_rgba(255,255,255,.35)]' },
-  dark: { bar: 'bg-black/[.18] ', idle: 'text-white/70 hover:text-white', on: 'text-white', travel: '[[data-glass-traveling]_&]:text-white/60', highlight: 'bg-white/[.16]' },
+  dark: { bar: 'bg-white/60 shadow-[inset_0_0_16px_rgba(255,255,255,.6),inset_0_-1px_2px_rgba(0,0,0,.08)]', idle: 'text-neutral-600 hover:text-neutral-900', on: 'text-neutral-900', travel: '[[data-glass-traveling]_&]:text-neutral-500', highlight: 'bg-[rgba(120,120,128,.20)] shadow-[inset_0_0_0_1px_rgba(255,255,255,.35)]' },
 }
 
 /**
@@ -417,7 +417,7 @@ function useToneBehind(ref: RefObject<HTMLElement | null>): Tone {
 }
 
 /** タブバーのガラス。録画の iOS に合わせて、後ろの絵は縁で曲がり、面は白っぽく、細い明るい縁の線が回る */
-const BAR_TINT: Record<Tone, number> = { light: 0.3, mixed: 0.5, dark: 0.2 }
+const BAR_TINT: Record<Tone, number> = { light: 0.3, mixed: 0.5, dark: 0.6 }
 const BAR_SHADOW = '0 10px 30px rgba(0, 0, 0, 0.13)'
 const BAR_OPTICS: GlassOptics = {
   // radial: 縁から中心へ吸い付く。曲がりを大きくして、縁に入ったばかりの絵が折り返して（上下が反転して）映るようにする
