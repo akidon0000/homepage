@@ -41,6 +41,9 @@ export const UI = {
     timeline: '年表をたどる',
     timelineHint: 'つまみを動かすと、その年のことが出てきます。',
     voices: '登壇と記事',
+    organizing: 'スタッフと運営',
+    staffTitle: 'カンファレンスのスタッフ',
+    eventsTitle: 'イベントの運営',
     voiceGroups: { conference: 'カンファレンス', meetup: 'その他登壇', tech: 'Tech記事', other: 'その他記事', press: '取材' },
     voiceMore: 'ほかも見る',
     voiceLess: '閉じる',
@@ -60,6 +63,9 @@ export const UI = {
     timeline: 'Timeline',
     timelineHint: 'Move the thumb to see each year.',
     voices: 'Talks & writing',
+    organizing: 'Staff & organizing',
+    staffTitle: 'Conference staff',
+    eventsTitle: 'Events I run',
     voiceGroups: { conference: 'Conferences', meetup: 'Other talks', tech: 'Tech articles', other: 'Other articles', press: 'Interviews' },
     voiceMore: 'Show more',
     voiceLess: 'Show less',
@@ -86,6 +92,24 @@ export const TIMELINE: Year[] = [
 ]
 
 export const COMMUNITY = ['extension DC', 'Kanagawa.swift', 'TamaRiver.swift', 'iOS・Swift しわしわ輪読会']
+
+// スタッフと運営。日付は開催の年月（年だけ分かるものは年）。各グループは新しい順
+export type Duty = { date: string; title: string; role: Record<Lang, string>; href: string }
+export const STAFF: Duty[] = [
+  { date: '2027-03', title: 'try! Swift Tokyo 2027', role: { ja: 'オーガナイザー', en: 'Organizer' }, href: 'https://tryswift.jp/' },
+  { date: '2026', title: 'try! Swift Tokyo 2026', role: { ja: '当日スタッフ', en: 'Day staff' }, href: 'https://tryswift.jp/' },
+  { date: '2025-09', title: 'iOSDC Japan 2025', role: { ja: 'コアスタッフ', en: 'Core staff' }, href: 'https://iosdc.jp/2025/' },
+  { date: '2024-08', title: 'iOSDC Japan 2024', role: { ja: 'コアスタッフ', en: 'Core staff' }, href: 'https://iosdc.jp/2024/' },
+  { date: '2023-09', title: 'iOSDC Japan 2023', role: { ja: '当日スタッフ', en: 'Day staff' }, href: 'https://iosdc.jp/2023/' },
+]
+export const EVENTS: Duty[] = [
+  { date: '2026-10', title: 'Kanagawa.swift #3', role: { ja: '運営', en: 'Organizer' }, href: 'https://japan-region-swift.connpass.com/event/389036/' },
+  { date: '2026-09', title: 'extension DC 2026', role: { ja: '運営', en: 'Organizer' }, href: 'https://extension-dc.connpass.com/event/391184/' },
+  { date: '2026-08', title: 'TamaRiver.swift #2', role: { ja: '運営', en: 'Organizer' }, href: 'https://japan-region-swift.connpass.com/event/394189/' },
+  { date: '2026-04', title: 'Sakura.swift #1', role: { ja: '運営', en: 'Organizer' }, href: 'https://sakuraswift.connpass.com/event/385856/' },
+  { date: '2024-07', title: '神山.swift', role: { ja: '運営と登壇（泊まりがけ）', en: 'Organizer and speaker (overnight)' }, href: 'https://kamiyama-swift.connpass.com/event/319105/' },
+  { date: '2024-', title: 'iOS・Swift しわしわ輪読会', role: { ja: '運営（オンライン、続いている）', en: 'Organizer (online, ongoing)' }, href: 'https://ios-swift-reading-circle.connpass.com/' },
+]
 
 // 登壇・記事・取材。公開されているものだけ。日付は公開日（登壇は資料の公開日）。各グループは新しい順。
 // href は開く先（イベントのページがあればそこ）。deck は資料の Speaker Deck で、views を数えるのに使う
