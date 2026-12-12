@@ -420,15 +420,10 @@ function useToneBehind(ref: RefObject<HTMLElement | null>): Tone {
 const BAR_TINT: Record<Tone, number> = { light: 0.2, mixed: 0.35, dark: 0.15 }
 const BAR_SHADOW = '0 10px 30px rgba(0, 0, 0, 0.13)'
 const BAR_OPTICS: GlassOptics = {
-  // bezel: 縁の丸みを光が通るように曲げる。縁に入ったばかりの所は、絵が裏返って（上下が反転して）映る
-  bendMode: 'bezel',
-  bendDepth: 0.45,
-  refraction: 3,
-  zoom: 1,
-  dispersion: 0.15,
-  rimShine: 0.7,
+  // radial: 縁から中心へ吸い付く。曲がりを大きくして、縁に入ったばかりの絵が折り返して（上下が反転して）映るようにする
+  bendMode: 'radial',
   borderColor: '#ffffff',
-  borderAlpha: 0.5,
+  borderAlpha: 0.7,
   borderWidth: 1,
   outlineAlpha: 0,
   // 縁だけがぼけて中へ吸い付く。中央はほぼ素通し
@@ -437,6 +432,11 @@ const BAR_OPTICS: GlassOptics = {
   clearBlur: 0.2,
   clearBlurEdge: 3.2,
   saturation: 1.3,
+  refraction: 2.2,
+  bendDepth: 0.8,
+  bendCurve: 8,
+  dispersion: 0,
+  magnify: 0,
   light: 0,
   cursorLight: false,
   shadow: 0,
