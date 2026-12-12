@@ -257,11 +257,11 @@ function Work({ lang }: { lang: Lang }) {
       </aside>
 
       <div className="relative">
-        <GlassCard className="overflow-hidden rounded-[36px]">
+        <GlassCard tint={0.55} blur={4} optics={{ borderColor: '#ffffff', borderAlpha: 0.7, borderWidth: 1, refraction: 1.2 }} className="overflow-hidden rounded-[36px]">
           <div key={i} className="swap">
             {y.photo
               ? <img src={y.photo} alt={y.title[lang]} data-tone="mixed" className="h-56 w-full object-cover sm:h-80" />
-              : <div data-tone="dark" className="flex h-56 items-end bg-[#111] p-7 sm:h-80"><span className="text-[64px] leading-none font-semibold tracking-tight text-white sm:text-[96px]">2027</span></div>}
+              : <div data-tone="dark" className="flex h-56 items-end bg-[#111] p-7 sm:h-80"><span className={`leading-none font-semibold tracking-tight text-white ${yearLabel.length > 6 ? 'text-[40px] sm:text-[56px]' : 'text-[64px] sm:text-[96px]'}`}>{yearLabel}</span></div>}
             <div className="p-7 sm:p-9">
               <p className="text-[15px] font-semibold text-[#0a6cff] tabular-nums">{yearLabel}</p>
               <h3 className="mt-1 text-[28px] leading-tight font-semibold tracking-tight sm:text-[34px]">{y.title[lang]}</h3>
