@@ -158,7 +158,7 @@ export function Hello({ onDone }: { onDone: () => void }) {
               {/* 色は、文字の幅で一周する。幅ぶん動かすと、元の色に戻る（つなぎ目が出ない） */}
               <linearGradient id="hello-ink" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2={shape.vw} y2="0" spreadMethod="repeat">
                 {INK.map((c, k) => <stop key={k} offset={k / (INK.length - 1)} stopColor={c} />)}
-                <animateTransform attributeName="gradientTransform" type="translate" from="0 0" to={`${shape.vw} 0`} dur="10s" repeatCount="indefinite" />
+                <animateTransform attributeName="gradientTransform" type="translate" from="0 0" to={`${shape.vw} 0`} dur="6s" repeatCount="indefinite" />
               </linearGradient>
             </defs>
             <path d={shape.d} fill="url(#hello-ink)" />
