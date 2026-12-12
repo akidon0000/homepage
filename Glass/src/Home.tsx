@@ -9,7 +9,7 @@ import { GlassToaster, toast } from '@/components/liquid-glass/glass-toast'
 
 import { FILLED_TAB_ICON } from './TabIcons'
 import { ACCENT, SWITCH_ON } from './theme'
-import { ABOUT, LINKS, PROFILE, TIMELINE, TOOLS, TRIPS, UI, type Lang } from './content'
+import { ABOUT, LINKS, PROFILE, TIMELINE, TOOLS, TRIPS, UI, VOICES, type Lang } from './content'
 
 export type Tab = 'me' | 'work' | 'make' | 'trip'
 // ページは縦に並べ、タブは「目次」。押すとその節へ飛び、スクロールに合わせてレンズが動く
@@ -143,6 +143,9 @@ export function Home({ entering, onReplay }: { entering: boolean; onReplay: () =
         </section>
         <section id={ID.work} aria-label={t.tabs.work} className="scroll-mt-24 py-6 sm:py-10">
           <Work lang={lang} />
+        </section>
+        <section id="voices" aria-label={t.voices} className="scroll-mt-24 py-6 sm:py-10">
+          <Voices lang={lang} />
         </section>
         <section id={ID.make} aria-label={t.tabs.make} className="scroll-mt-24 py-6 sm:py-10">
           <Make lang={lang} />
@@ -291,6 +294,34 @@ function Work({ lang }: { lang: Lang }) {
         </div>
       </section>
       {y.next && <GlassBadge className="absolute -top-2.5 -right-1 bg-[#0a6cff] text-white">Next</GlassBadge>}
+    </div>
+  )
+}
+
+/* ---------- 登壇と記事 ---------- */
+function Voices({ lang }: { lang: Lang }) {
+  const t = UI[lang]
+  return (
+    <div className="space-y-6 rounded-[28px] bg-white/75 p-5 backdrop-blur sm:p-6">
+      <h2 className="text-[22px] font-semibold tracking-tight">{t.voices}</h2>
+      {VOICES.map((g) => (
+        <div key={g.id}>
+          <p className="text-[12px] font-semibold text-neutral-500">{t.voiceGroups[g.id]}</p>
+          <ul className="mt-1 divide-y divide-neutral-900/10">
+            {g.items.map((x) => (
+              <li key={x.href}>
+                <a href={x.href} target="_blank" rel="noreferrer" className="group flex gap-4 py-3 transition-colors hover:text-[#0a6cff]">
+                  <span className="w-[4.5rem] shrink-0 pt-0.5 text-[13px] text-neutral-500 tabular-nums">{x.date.replace('-', '/')}</span>
+                  <span className="min-w-0">
+                    <span className="block text-[16px] leading-snug font-medium">{x.title}</span>
+                    <span className="mt-0.5 block text-[12px] text-neutral-500">{x.source}</span>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
     </div>
   )
 }

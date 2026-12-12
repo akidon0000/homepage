@@ -40,6 +40,8 @@ export const UI = {
     english: 'English',
     timeline: '年表をたどる',
     timelineHint: 'つまみを動かすと、その年のことが出てきます。',
+    voices: '登壇と記事',
+    voiceGroups: { talks: '登壇', writing: '記事', press: '取材' },
     make: '作ったもの',
     makeHint: '選ぶと、中身が変わります。',
     trip: '旅をたどる',
@@ -58,6 +60,8 @@ export const UI = {
     english: 'English',
     timeline: 'Timeline',
     timelineHint: 'Move the thumb to see each year.',
+    voices: 'Talks & writing',
+    voiceGroups: { talks: 'Talks', writing: 'Articles', press: 'Interviews' },
     make: 'Things I made',
     makeHint: 'Pick one to read about it.',
     trip: 'Trips',
@@ -84,6 +88,42 @@ export const TIMELINE: Year[] = [
 ]
 
 export const COMMUNITY = ['extension DC', 'Kanagawa.swift', 'TamaRiver.swift', 'iOS・Swift しわしわ輪読会']
+
+// 登壇・記事・取材。公開されているものだけ。日付は公開日（登壇は資料の公開日）。
+export type Item = { date: string; title: string; source: string; href: string }
+export const VOICES: { id: 'talks' | 'writing' | 'press'; items: Item[] }[] = [
+  {
+    id: 'talks',
+    items: [
+      { date: '2026-09', title: 'iOSDevUK: My award-winning scheme for accessibility', source: 'Speaker Deck', href: 'https://speakerdeck.com/akidon0000/iosdevuk-my-award-winning-scheme-for-accessibility' },
+      { date: '2026-02', title: 'I went to go iOS Conf SG', source: 'Speaker Deck', href: 'https://speakerdeck.com/akidon0000/i-went-to-go-ios-conf-sg' },
+      { date: '2026-01', title: 'SwiftDataを覗き見る', source: 'Speaker Deck', href: 'https://speakerdeck.com/akidon0000/lets-see-swiftdata' },
+      { date: '2025-04', title: '個人開発の学生アプリが企業譲渡されるまで', source: 'Nagoya.swift', href: 'https://speakerdeck.com/akidon0000/nagoya-swift-1' },
+      { date: '2024-04', title: 'try!Swift Tokyo 2024 参加報告 LT', source: 'Speaker Deck', href: 'https://speakerdeck.com/akidon0000/tryswiftcan-jia-lt' },
+    ],
+  },
+  {
+    id: 'writing',
+    items: [
+      { date: '2026-09', title: '10年もののiOSアプリの通信層を止めずにKotlin Multiplatformへ移す5ステップ', source: 'Sansan Tech Blog', href: 'https://buildersbox.corp-sansan.com/entry/2026/09/30/110000' },
+      { date: '2026-03', title: 'App-based ライフサイクルからScene-based ライフサイクルへの移行対応で見つけた既存バグと学び', source: 'Sansan Tech Blog', href: 'https://buildersbox.corp-sansan.com/entry/2026/03/09/100000' },
+      { date: '2025-12', title: '10年ものプロダクトの技術負債: Realmのスレッド安全性を担保する', source: 'Sansan Tech Blog', href: 'https://buildersbox.corp-sansan.com/entry/2025/12/17/130000' },
+      { date: '2025-12', title: '生き急ぎと言われた新卒エンジニアの1年を振り返る', source: 'note', href: 'https://note.com/akidon0000/n/ncbf0ea9d4f61' },
+      { date: '2025-12', title: 'Okinawa.swift & Swift Kotlin愛好会', source: 'note', href: 'https://note.com/akidon0000/n/n40c0c54c05a1' },
+      { date: '2025-09', title: 'SansanはiOSDC Japan 2025にゴールドスポンサーとして協賛します！', source: 'Sansan Tech Blog', href: 'https://buildersbox.corp-sansan.com/entry/2025/09/10/150000' },
+      { date: '2025-09', title: '10回目の iOSDC Japan 2025', source: 'note', href: 'https://note.com/akidon0000/n/n0630397cef81' },
+      { date: '2025-04', title: 'Nagoya.swift#1 体験記', source: 'note', href: 'https://note.com/akidon0000/n/ncf3b4fb3b969' },
+      { date: '2024-09', title: '名刺の枠線が表示されない？〜枠線消失の原因について〜', source: 'Sansan Tech Blog', href: 'https://buildersbox.corp-sansan.com/entry/2024/09/30/110000' },
+    ],
+  },
+  {
+    id: 'press',
+    items: [
+      { date: '2026-02', title: '壁にぶつかってもあきらめたくない――大学非公認アプリを開発した徳島大学院生が、前向きに取り組み続けられる理由とは？', source: 'マイナビ 学生の窓口', href: 'https://gakumado.mynavi.jp/gmd/articles/76918' },
+      { date: '2024-06', title: 'ビジネスをリードするエンジニアへの第一歩。Sansanのエンジニア職インターンシップとは', source: 'Sansan新卒採用note', href: 'https://note.com/sansan_newgrads/n/nb85012a199e8' },
+    ],
+  },
+]
 
 export type Tool = { id: string; name: string; kind: string; text: Record<Lang, string>; detail: Record<Lang, string>; href: string }
 export const TOOLS: Tool[] = [
