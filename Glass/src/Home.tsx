@@ -1,11 +1,10 @@
 import { HugeiconsIcon } from '@hugeicons/react'
-import { Airplane01Icon, ArrowLeft01Icon, ArrowRight01Icon, Calendar01Icon, Copy01Icon, Github01Icon, HammerIcon, NewTwitterIcon, UserIcon } from '@hugeicons/core-free-icons'
+import { Airplane01Icon, ArrowLeft01Icon, ArrowRight01Icon, Calendar01Icon, Github01Icon, HammerIcon, NewTwitterIcon, UserIcon } from '@hugeicons/core-free-icons'
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from 'react'
 
 import { GlassBadge, GlassButton, GlassButtonGroup, GlassButtonGroupItem, GlassCard, GlassLayer, GlassLens, type GlassOptics, GlassSlideToConfirm } from '@/components/liquid-glass'
 import { RangeSlider } from '@/components/liquid-glass/controls/RangeSlider'
 import { Switch } from '@/components/liquid-glass/controls/Switch'
-import { GlassToaster, toast } from '@/components/liquid-glass/glass-toast'
 
 import { FILLED_TAB_ICON } from './TabIcons'
 import { ACCENT, SWITCH_ON } from './theme'
@@ -90,7 +89,7 @@ function useActiveSection(): [Tab, (t: Tab) => void] {
   return [active, go]
 }
 
-export function Home({ entering, onReplay }: { entering: boolean; onReplay: () => void }) {
+export function Home({ entering }: { entering: boolean }) {
   const [tab, go] = useActiveSection()
   const [lang, setLang] = useState<Lang>('ja')
   const spot = useMemo(toggleSpot, [])
@@ -163,21 +162,6 @@ export function Home({ entering, onReplay }: { entering: boolean; onReplay: () =
               {t.follow}
             </GlassSlideToConfirm>
           </div>
-          <div className="flex items-center gap-2 sm:ml-auto">
-            <GlassButton
-              icon={<HugeiconsIcon icon={Copy01Icon} />}
-              iconPosition="start"
-              onClick={async () => {
-                try { await navigator.clipboard.writeText(PROFILE.handle) } catch { /* 写せなくても知らせる文は出す */ }
-                toast({ title: t.copied })
-              }}
-            >
-              {t.copy}
-            </GlassButton>
-            <button type="button" onClick={onReplay} className="rounded-full px-3 py-2 text-[13px] text-neutral-500 hover:text-neutral-900 focus-visible:ring-2 focus-visible:ring-[#3291FF] focus-visible:outline-none">
-              {t.replay}
-            </button>
-          </div>
         </div>
         <p className="mt-4 text-center text-[12px] text-neutral-500">Copyright © 2026 akidon0000.</p>
       </footer>
@@ -193,7 +177,6 @@ export function Home({ entering, onReplay }: { entering: boolean; onReplay: () =
         </div>
       )}
 
-      <GlassToaster title={lang === 'ja' ? 'お知らせ' : 'Notifications'} />
     </div>
   )
 }
