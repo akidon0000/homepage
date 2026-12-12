@@ -216,15 +216,8 @@ export const LINKS = {
 // 初めの「こんにちは」。いろいろな言葉で順に出す。
 export const GREETINGS = [
   { text: 'こんにちは', lang: 'ja' },
-  { text: 'hello', lang: 'en' },
-  { text: 'bonjour', lang: 'fr' },
-  { text: 'hola', lang: 'es' },
-  { text: '你好', lang: 'zh' },
   { text: '안녕하세요', lang: 'ko' },
-  { text: 'ciao', lang: 'it' },
-  { text: 'hallo', lang: 'de' },
-  { text: 'olá', lang: 'pt' },
-  { text: 'merhaba', lang: 'tr' },
-  { text: 'xin chào', lang: 'vi' },
-  { text: 'สวัสดี', lang: 'th' },
+  { text: '你好', lang: 'zh' },
+  { text: 'hello', lang: 'en' },
+  { text: 'hola', lang: 'es' },
 ]
