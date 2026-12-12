@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""登壇・記事の反響（note のスキ、はてなブックマーク数、Speaker Deck の閲覧数）を集めて Glass/src/reach.json に書く。
+"""登壇・記事の反響（Qiita・note のいいね、はてなブックマーク数、Speaker Deck の閲覧数）を集めて Glass/src/reach.json に書く。
 
 公開されている API だけを使う。0 や取れなかった分は書かない。
 使い方: python3 Tools/collect_reach.py
@@ -51,6 +51,18 @@ def main() -> None:
     result: dict[str, dict[str, int]] = {}
     for u in urls():
         row: dict[str, int] = {}
+        q = re.match(r"https://qiita\.com/[^/]+/items/(\w+)", u)
+        if q:
+            d = get_json(f"https://qiita.com/api/v2/items/{q.group(1)}")
+            if d is None:
+                if "likes" in old.get(u, {}):
+                    row["likes"] = old[u]["likes"]
+            elif d.get("likes_count"):
+                row["likes"] = d["likes_count"]
+            if row:
+                result[u] = row
+            print(u, row)
+            continue
         m = re.match(r"https://note\.com/[^/]+/n/(\w+)", u)
         if m:
             d = get_json(f"https://note.com/api/v3/notes/{m.group(1)}")
