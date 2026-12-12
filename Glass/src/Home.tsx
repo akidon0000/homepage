@@ -314,20 +314,22 @@ function Voices({ lang }: { lang: Lang }) {
   return (
     <div className="space-y-4 rounded-[28px] bg-white/75 p-5 backdrop-blur sm:p-6">
       <h2 className="text-[22px] font-semibold tracking-tight">{t.voices}</h2>
-      <GlassButtonGroup aria-label={t.voices} size="lg">
-        {VOICES.map((x) => (
-          <GlassButtonGroupItem key={x.id} aria-pressed={x.id === gid} onClick={() => { setGid(x.id); setOpen(false) }} className={x.id === gid ? 'font-semibold' : 'text-neutral-600'}>
-            {t.voiceGroups[x.id]}
-          </GlassButtonGroupItem>
-        ))}
-      </GlassButtonGroup>
+      <div className="overflow-x-auto pb-1">
+        <GlassButtonGroup aria-label={t.voices} size="lg">
+          {VOICES.map((x) => (
+            <GlassButtonGroupItem key={x.id} aria-pressed={x.id === gid} onClick={() => { setGid(x.id); setOpen(false) }} className={`whitespace-nowrap ${x.id === gid ? 'font-semibold' : 'text-neutral-600'}`}>
+              {t.voiceGroups[x.id]}
+            </GlassButtonGroupItem>
+          ))}
+        </GlassButtonGroup>
+      </div>
       <ul key={gid} className="swap divide-y divide-neutral-900/10">
         {items.map((x) => (
           <li key={x.href}>
             <a href={x.href} target="_blank" rel="noreferrer" className="flex gap-4 py-3 transition-colors hover:text-[#0a6cff]">
               <span className="w-[4.5rem] shrink-0 pt-0.5 text-[13px] text-neutral-500 tabular-nums">{x.date.replace('-', '/')}</span>
               <span className="min-w-0">
-                <span className="block text-[16px] leading-snug font-medium">{x.title}</span>
+                <span className="line-clamp-2 block min-h-[2.75em] text-[16px] leading-snug font-medium">{x.title}</span>
                 <span className="mt-0.5 flex flex-wrap gap-x-3 text-[12px] text-neutral-500">
                   <span>{x.source}</span>
                   {(reach as Reach)[x.href]?.views && <span>{(reach as Reach)[x.href].views!.toLocaleString()} views</span>}

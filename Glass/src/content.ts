@@ -41,7 +41,7 @@ export const UI = {
     timeline: '年表をたどる',
     timelineHint: 'つまみを動かすと、その年のことが出てきます。',
     voices: '登壇と記事',
-    voiceGroups: { talks: '登壇', writing: '記事', press: '取材' },
+    voiceGroups: { conference: 'カンファレンス登壇', meetup: '勉強会登壇', tech: 'Tech記事', other: 'その他の記事', press: '取材' },
     voiceMore: 'ほかも見る',
     voiceLess: '閉じる',
     make: '作ったもの',
@@ -63,7 +63,7 @@ export const UI = {
     timeline: 'Timeline',
     timelineHint: 'Move the thumb to see each year.',
     voices: 'Talks & writing',
-    voiceGroups: { talks: 'Talks', writing: 'Articles', press: 'Interviews' },
+    voiceGroups: { conference: 'Conference talks', meetup: 'Meetup talks', tech: 'Tech articles', other: 'Other articles', press: 'Interviews' },
     voiceMore: 'Show more',
     voiceLess: 'Show less',
     make: 'Things I made',
@@ -93,13 +93,19 @@ export const TIMELINE: Year[] = [
 
 export const COMMUNITY = ['extension DC', 'Kanagawa.swift', 'TamaRiver.swift', 'iOS・Swift しわしわ輪読会']
 
-// 登壇・記事・取材。公開されているものだけ。日付は公開日（登壇は資料の公開日）。
+// 登壇・記事・取材。公開されているものだけ。日付は公開日（登壇は資料の公開日）。各グループは新しい順。
 export type Item = { date: string; title: string; source: string; href: string }
-export const VOICES: { id: 'talks' | 'writing' | 'press'; items: Item[] }[] = [
+export type VoiceGroup = 'conference' | 'meetup' | 'tech' | 'other' | 'press'
+export const VOICES: { id: VoiceGroup; items: Item[] }[] = [
   {
-    id: 'talks',
+    id: 'conference',
     items: [
       { date: '2026-09', title: 'My award-winning scheme for accessibility', source: 'iOSDevUK 2026', href: 'https://speakerdeck.com/akidon0000/iosdevuk-my-award-winning-scheme-for-accessibility' },
+    ],
+  },
+  {
+    id: 'meetup',
+    items: [
       { date: '2026-02', title: 'I went to go iOS Conf SG', source: 'Hakodate.swift #1', href: 'https://speakerdeck.com/akidon0000/i-went-to-go-ios-conf-sg' },
       { date: '2026-01', title: 'SwiftDataを覗き見る', source: '横浜 iPhone 開発者勉強会 第30回', href: 'https://speakerdeck.com/akidon0000/lets-see-swiftdata' },
       { date: '2025-05', title: '継続戦闘能力', source: 'Progate BAR 出張編（Sansan 主催）', href: 'https://speakerdeck.com/sansantech/20250529-2' },
@@ -108,29 +114,32 @@ export const VOICES: { id: 'talks' | 'writing' | 'press'; items: Item[] }[] = [
     ],
   },
   {
-    id: 'writing',
-    // Sansan Tech Blog、note、Qiita。Qiita は、いいねが 20 以上ついたものだけ。新しい順。
+    id: 'tech',
     items: [
       { date: '2026-09', title: '10年もののiOSアプリの通信層を止めずにKotlin Multiplatformへ移す5ステップ', source: 'Sansan Tech Blog', href: 'https://buildersbox.corp-sansan.com/entry/2026/09/30/110000' },
       { date: '2026-03', title: 'App-based ライフサイクルからScene-based ライフサイクルへの移行対応で見つけた既存バグと学び', source: 'Sansan Tech Blog', href: 'https://buildersbox.corp-sansan.com/entry/2026/03/09/100000' },
       { date: '2025-12', title: '10年ものプロダクトの技術負債: Realmのスレッド安全性を担保する', source: 'Sansan Tech Blog', href: 'https://buildersbox.corp-sansan.com/entry/2025/12/17/130000' },
-      { date: '2025-12', title: '生き急ぎと言われた新卒エンジニアの1年を振り返る', source: 'note', href: 'https://note.com/akidon0000/n/ncbf0ea9d4f61' },
-      { date: '2025-12', title: 'Okinawa.swift & Swift Kotlin愛好会', source: 'note', href: 'https://note.com/akidon0000/n/n40c0c54c05a1' },
-      { date: '2025-09', title: 'SansanはiOSDC Japan 2025にゴールドスポンサーとして協賛します！', source: 'Sansan Tech Blog', href: 'https://buildersbox.corp-sansan.com/entry/2025/09/10/150000' },
-      { date: '2025-09', title: '10回目の iOSDC Japan 2025', source: 'note', href: 'https://note.com/akidon0000/n/n0630397cef81' },
-      { date: '2025-04', title: 'Nagoya.swift#1 体験記', source: 'note', href: 'https://note.com/akidon0000/n/ncf3b4fb3b969' },
       { date: '2024-09', title: '名刺の枠線が表示されない？〜枠線消失の原因について〜', source: 'Sansan Tech Blog', href: 'https://buildersbox.corp-sansan.com/entry/2024/09/30/110000' },
-      { date: '2024-08', title: '学生の50％以上が使う大学非公認アプリを作った話', source: 'Qiita', href: 'https://qiita.com/akidon0000/items/5dab4e425796d6e32f8a' },
       { date: '2024-08', title: 'iOS開発における、ボタンなどのTintColorデフォルト値が青色である理由を考えてみた', source: 'Qiita', href: 'https://qiita.com/akidon0000/items/8451cc6e2e0b914337d7' },
       { date: '2023-12', title: 'GitHubとDiscordを連携させたい', source: 'Qiita', href: 'https://qiita.com/akidon0000/items/7804db3d0d7c6445967c' },
       { date: '2021-02', title: '[競技プログラミング] C++ チートシート 灰〜茶まで', source: 'Qiita', href: 'https://qiita.com/akidon0000/items/019c1a6bcb494f0252ea' },
     ],
   },
   {
+    id: 'other',
+    items: [
+      { date: '2025-12', title: '生き急ぎと言われた新卒エンジニアの1年を振り返る', source: 'note', href: 'https://note.com/akidon0000/n/ncbf0ea9d4f61' },
+      { date: '2025-12', title: 'Okinawa.swift & Swift Kotlin愛好会', source: 'note', href: 'https://note.com/akidon0000/n/n40c0c54c05a1' },
+      { date: '2025-09', title: '10回目の iOSDC Japan 2025', source: 'note', href: 'https://note.com/akidon0000/n/n0630397cef81' },
+      { date: '2025-04', title: 'Nagoya.swift#1 体験記', source: 'note', href: 'https://note.com/akidon0000/n/ncf3b4fb3b969' },
+      { date: '2024-08', title: '学生の50％以上が使う大学非公認アプリを作った話', source: 'Qiita', href: 'https://qiita.com/akidon0000/items/5dab4e425796d6e32f8a' },
+    ],
+  },
+  {
     id: 'press',
     items: [
-      { date: '2025-12', title: '二人に一人は使っている？学生発のアプリプロジェクト「トクメモ＋」の開発秘話に迫る', source: 'とくだいウェブ（徳島大学）', href: 'https://www.tokushima-u.ac.jp/tokudaiweb/student-activities/extracurricular-activities/69283.html' },
       { date: '2026-02', title: '壁にぶつかってもあきらめたくない――大学非公認アプリを開発した徳島大学院生が、前向きに取り組み続けられる理由とは？', source: 'マイナビ 学生の窓口', href: 'https://gakumado.mynavi.jp/gmd/articles/76918' },
+      { date: '2025-12', title: '二人に一人は使っている？学生発のアプリプロジェクト「トクメモ＋」の開発秘話に迫る', source: 'とくだいウェブ（徳島大学）', href: 'https://www.tokushima-u.ac.jp/tokudaiweb/student-activities/extracurricular-activities/69283.html' },
       { date: '2024-06', title: 'ビジネスをリードするエンジニアへの第一歩。Sansanのエンジニア職インターンシップとは', source: 'Sansan新卒採用note', href: 'https://note.com/sansan_newgrads/n/nb85012a199e8' },
     ],
   },
