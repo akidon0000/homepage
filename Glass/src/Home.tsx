@@ -1,5 +1,5 @@
 import { HugeiconsIcon } from '@hugeicons/react'
-import { Airplane01Icon, ArrowLeft01Icon, ArrowRight01Icon, Calendar01Icon, Github01Icon, HammerIcon, NewTwitterIcon, UserIcon } from '@hugeicons/core-free-icons'
+import { Airplane01Icon, ArrowLeft01Icon, ArrowRight01Icon, Calendar01Icon, Github01Icon, HammerIcon, UserIcon } from '@hugeicons/core-free-icons'
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from 'react'
 
 import { GlassBadge, GlassButton, GlassButtonGroup, GlassButtonGroupItem, GlassCard, GlassLayer, GlassLens, type GlassOptics, GlassSlideToConfirm } from '@/components/liquid-glass'
@@ -129,11 +129,7 @@ export function Home({ entering }: { entering: boolean }) {
             <span className="text-[17px] font-semibold tracking-tight">akidon</span>
           </button>
           <div {...e(2)} className={`${e(2).className} ml-auto flex items-center gap-2`}>
-            {spot === 'a' && <div className="mr-1 sm:mr-3">{toggle}</div>}
-            <IconLink href={LINKS.github} label="GitHub" icon={Github01Icon} />
-            <IconLink href={LINKS.x} label="X" icon={NewTwitterIcon} />
-            <IconLink href={LINKS.note} label="note" image="icons/note.png" />
-            <IconLink href={LINKS.speakerdeck} label="Speaker Deck" image="icons/speakerdeck.png" className={spot === 'a' ? 'max-[430px]:hidden' : ''} />
+            {spot === 'a' && toggle}
           </div>
         </div>
       </header>
@@ -459,8 +455,6 @@ function Trips({ lang }: { lang: Lang }) {
 }
 
 /* ---------- 部品 ---------- */
-type IconLinkProps = { href: string; label: string; className?: string } & ({ icon: Parameters<typeof HugeiconsIcon>[0]['icon']; image?: never } | { image: string; icon?: never })
-
 /** 下のタブバーの見た目。後ろの明るさ（light、写真などの mixed、dark）に合わせて、面と文字の色を替える */
 type Tone = 'light' | 'mixed' | 'dark'
 const SKIN: Record<Tone, { bar: string; idle: string; on: string; travel: string; highlight: string }> = {
@@ -594,19 +588,6 @@ function LangToggle({ lang, setLang }: { lang: Lang; setLang: (l: Lang) => void 
 }
 
 /** アイコンだけのリンク。GitHub と X は線のアイコン、note と Speaker Deck はそれぞれのサイトのアイコンの画像を使う */
-function IconLink({ href, label, icon, image, className = '' }: IconLinkProps) {
-  return (
-    <GlassButton asChild className={`w-10 !px-0 ${className}`} aria-label={label}>
-      <a href={href} target="_blank" rel="noopener" aria-label={label}>
-        {image
-          ? <img src={`${import.meta.env.BASE_URL}${image}`} alt="" width={22} height={22} className="size-[22px] rounded-md object-cover" />
-          : icon && <HugeiconsIcon icon={icon} />}
-      </a>
-    </GlassButton>
-  )
-}
-
-
 /**
  * 上のバーのぼかし。上端（0%）で約 6px、上から 70% の高さで約 3.6px（上端の 60%）、下の端（100%）で約 1.2px（上端の 20%）。
  * ぼかしの強さの違う 3 枚を重ねる。2 枚目は上から 70% まで全開で下に向かって消え、3 枚目は上端で全開、70% で消える。
