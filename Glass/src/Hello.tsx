@@ -10,6 +10,8 @@ import { GREETING_SHAPE } from './greetings'
 const WAVE = ['#0b3d91', '#2f7cf6', '#8ec5ff', '#e8f3ff'] as const
 // 文字の色（落ち着いた色）。最初と最後は同じ色にして、一周でつなぐ
 const INK = ['#f2a98b', '#ec9bb4', '#c4a4ee', '#94b3f2', '#8fd0d6', '#f2a98b'] as const
+// 背景の写真（自分の投稿。旅の写真と同じ置き場）。ぼかすので、人や看板が写らないものを選ぶ
+const BACKDROP = 'https://pbs.twimg.com/media/HXn-Of9bgAAFDJI?format=jpg&name=large'
 const STEP = 8000
 
 /** 角を丸めた長方形のスライダー。つまみを右端まで滑らせると onConfirm が呼ばれる。 */
@@ -134,11 +136,11 @@ export function Hello({ onDone }: { onDone: () => void }) {
   const shape = GREETING_SHAPE[GREETINGS[i].lang]
   return (
     <main className="fixed inset-0 overflow-hidden bg-black text-white">
-      {/* 背景の光。ガラスのつまみが曲げるものにもなる */}
-      <div aria-hidden className="aurora absolute inset-0">
-        <span style={{ left: '-10%', top: '-20%', width: '60vw', height: '60vw', background: 'radial-gradient(circle, rgba(47,124,246,.55), transparent 62%)', ['--dx' as string]: '12vw', ['--dy' as string]: '8vh' }} />
-        <span style={{ right: '-15%', top: '10%', width: '55vw', height: '55vw', background: 'radial-gradient(circle, rgba(10,108,255,.38), transparent 62%)', ['--dx' as string]: '-10vw', ['--dy' as string]: '6vh' }} />
-        <span style={{ left: '20%', bottom: '-30%', width: '70vw', height: '70vw', background: 'radial-gradient(circle, rgba(50,145,255,.28), transparent 62%)', ['--dx' as string]: '6vw', ['--dy' as string]: '-10vh' }} />
+      {/* 背景は、旅の写真を大きくぼかしたもの。ゆっくり拡大して、止まった絵に見えないようにする。上から暗くして、文字の色を読みやすくする */}
+      <div aria-hidden className="absolute inset-0">
+        <img src={BACKDROP} alt="" className="hello-backdrop absolute inset-0 size-full object-cover" />
+        <div className="absolute inset-0 bg-black/20" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-black/45" />
       </div>
 
       <div className="relative flex h-full flex-col items-center justify-center px-6">

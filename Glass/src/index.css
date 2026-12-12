@@ -33,6 +33,9 @@ body {
   90% { opacity: 1; filter: blur(0); transform: none; }
   100% { opacity: 0; filter: blur(14px); transform: scale(1.03) translateY(-6px); }
 }
+/* あいさつの背景の写真。ぼかして、ゆっくり拡大する（端がぼけで欠けないよう、大きめに置く） */
+.hello-backdrop { filter: blur(40px) saturate(1.6) brightness(1.1); transform: scale(1.2); animation: backdrop-zoom 24s ease-in-out infinite alternate; }
+@keyframes backdrop-zoom { to { transform: scale(1.45) translate(-2%, 1%); } }
 /* 色の光（背景）。ガラスが曲げるものになる */
 .aurora span {
   position: absolute;
@@ -81,6 +84,7 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .hello-backdrop { animation: none; }
   .hello-word, .rise, .enter-x, .swap, .swap-next, .swap-prev { animation: fade 0.2s ease-out both; filter: none; }
   .aurora span { animation: none; }
   .track { transition: none; }
