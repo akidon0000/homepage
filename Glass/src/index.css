@@ -25,20 +25,13 @@ body {
 
 /* ---------- あいさつ ---------- */
 .hello-word {
-  animation: hello-in 1.5s var(--ease-out) both;
+  animation: hello-in 8s var(--ease-out) both;
 }
 @keyframes hello-in {
-  0% { opacity: 0; filter: blur(18px); transform: scale(0.94) translateY(8px); letter-spacing: 0.04em; }
-  22% { opacity: 1; filter: blur(0); transform: none; letter-spacing: -0.02em; }
-  78% { opacity: 1; filter: blur(0); transform: none; }
-  100% { opacity: 0; filter: blur(14px); transform: scale(1.03) translateY(-6px); }
-}
-.hello-word.hold {
-  animation: hello-hold 1s var(--ease-out) both;
-}
-@keyframes hello-hold {
   0% { opacity: 0; filter: blur(18px); transform: scale(0.94) translateY(8px); }
-  100% { opacity: 1; filter: blur(0); transform: none; }
+  10% { opacity: 1; filter: blur(0); transform: none; }
+  90% { opacity: 1; filter: blur(0); transform: none; }
+  100% { opacity: 0; filter: blur(14px); transform: scale(1.03) translateY(-6px); }
 }
 /* 色の光（背景）。ガラスが曲げるものになる */
 .aurora span {
@@ -88,7 +81,7 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hello-word, .hello-word.hold, .rise, .enter-x, .swap, .swap-next, .swap-prev { animation: fade 0.2s ease-out both; filter: none; }
+  .hello-word, .rise, .enter-x, .swap, .swap-next, .swap-prev { animation: fade 0.2s ease-out both; filter: none; }
   .aurora span { animation: none; }
   .track { transition: none; }
 }

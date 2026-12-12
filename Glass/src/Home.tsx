@@ -90,7 +90,7 @@ function useActiveSection(): [Tab, (t: Tab) => void] {
   return [active, go]
 }
 
-export function Home({ entering }: { entering: boolean }) {
+export function Home({ entering, onReplay }: { entering: boolean; onReplay: () => void }) {
   const [tab, go] = useActiveSection()
   const [lang, setLang] = useState<Lang>('ja')
   const spot = useMemo(toggleSpot, [])
@@ -121,8 +121,8 @@ export function Home({ entering }: { entering: boolean }) {
           <button
             type="button"
             {...e(0)}
-            onClick={() => go('me')}
-            aria-label={lang === 'ja' ? 'akidon、ホームのいちばん上へ' : 'akidon, back to the top'}
+            onClick={onReplay}
+            aria-label={lang === 'ja' ? 'akidon、最初のあいさつをもう一度' : 'akidon, replay the greeting'}
             className={`${e(0).className} flex min-w-0 cursor-pointer items-center gap-3 rounded-full py-0.5 pr-3 focus-visible:ring-2 focus-visible:ring-[#3291FF] focus-visible:outline-none`}
           >
             <img src={PROFILE.avatar} alt="" className="size-9 shrink-0 rounded-full object-cover ring-2 ring-white" />
