@@ -11,7 +11,12 @@ const WAVE = ['#0b3d91', '#2f7cf6', '#8ec5ff', '#e8f3ff'] as const
 // 文字の色（落ち着いた色）。最初と最後は同じ色にして、一周でつなぐ
 const INK = ['#f2a98b', '#ec9bb4', '#c4a4ee', '#94b3f2', '#8fd0d6', '#f2a98b'] as const
 // 背景の写真（自分の投稿。旅の写真と同じ置き場）。開くたびに 1 枚を選ぶ。ぼかすので、人の顔や看板が大きく写るものは入れない
-const BACKDROPS = ['HXn-Of9bgAAFDJI', 'HSMHdTibkAAcdgq', 'HRg_-p3WQAAlsS4', 'HBsOaqRaUAAShQT', 'G_GALi0XAAAaEeC']
+const BACKDROPS = [
+  'HXn-Of9bgAAFDJI', 'HSMHdTibkAAcdgq', 'HRg_-p3WQAAlsS4', 'HBsOaqRaUAAShQT', 'G_GALi0XAAAaEeC',
+  'HXn-Of8a8AA65fR', 'HRiobDKakAANE-Q', 'HRhDGCiWgAEBTda', 'HRZBuglacAAXL6o', 'HRToUmzXsAMgxEI',
+  'G6m_UgSbEAAidqH', 'G6m_UgUawAIoWxG', 'G6m_UgYakAAReJX', 'Gx65sWeakAAGkPp', 'HBsOaqXbAAA9tEq',
+  'GHvoqzJaUAArzz1', 'GHvoqzGaUAAJ3St', 'F7VEsfKaYAAcPlH', 'F2S4ieNbEAEt58h', 'F3uMSMbaYAASCMM',
+]
 const STEP = 8000
 
 /** 角を丸めた長方形のスライダー。つまみを右端まで滑らせると onConfirm が呼ばれる。 */
