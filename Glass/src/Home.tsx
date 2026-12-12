@@ -324,6 +324,8 @@ function Voices({ lang }: { lang: Lang }) {
           </li>
         ))}
       </ul>
+      {/* 「ほかも見る」が無い切り替えでも、同じ高さを取る */}
+      {rest <= 0 && <span aria-hidden className="block h-6" />}
       {rest > 0 && (
         <button type="button" aria-expanded={open} onClick={() => setOpen(!open)} className="text-[14px] font-medium text-[#0a6cff] transition-opacity hover:opacity-70">
           {open ? t.voiceLess : `${t.voiceMore}（${rest}）`}
