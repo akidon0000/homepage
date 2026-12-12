@@ -45,7 +45,7 @@ export const UI = {
     voiceMore: 'ほかも見る',
     voiceLess: '閉じる',
     make: '作ったもの',
-    makeHint: '選ぶと、中身が変わります。',
+    makeHint: 'アプリと道具です。増えたら足していきます。',
     trip: 'フォトライブラリ',
     tripHint: 'X に投稿した写真です。横にスライドできます。',
     follow: 'スライドして X でつながる',
@@ -64,7 +64,7 @@ export const UI = {
     voiceMore: 'Show more',
     voiceLess: 'Show less',
     make: 'Things I made',
-    makeHint: 'Pick one to read about it.',
+    makeHint: 'Apps and tools. I add more as I make them.',
     trip: 'Photo library',
     tripHint: 'Photos I posted on X. Swipe sideways.',
     follow: 'Slide to follow on X',
@@ -146,24 +146,25 @@ export const VOICES: { id: VoiceGroup; items: Item[] }[] = [
   },
 ]
 
-export type Tool = { id: string; name: string; kind: string; text: Record<Lang, string>; detail: Record<Lang, string>; href: string }
+export type Tool = { id: string; name: string; kind: string; text: Record<Lang, string>; detail: Record<Lang, string>; href: string; cta?: Record<Lang, string> }
 export const TOOLS: Tool[] = [
   { id: 'ax', name: 'AXSimulator', kind: 'macOS',
     text: { ja: 'VoiceOver の読み上げ順を、シミュレーターに重ねて見せる。', en: 'Overlays the VoiceOver reading order on the Simulator.' },
     detail: { ja: '読み上げの順番がずれていても、実機を持たずに気づけます。アクセシビリティを学ぶなかで作りました。', en: 'You can spot a wrong reading order without a device. I made it while learning accessibility.' },
     href: 'https://github.com/akidon0000/ax-simulator' },
-  { id: 'cam', name: 'iSimCameraTool', kind: 'CLI',
-    text: { ja: 'シミュレーターに、Mac のカメラの映像を映す。', en: 'Shows the Mac camera feed in the iOS Simulator.' },
-    detail: { ja: 'カメラを使う画面を、実機なしで試せます。Homebrew で入れられます。', en: 'Try camera screens without a device. Install it with Homebrew.' },
-    href: 'https://github.com/akidon0000/iSimCameraTool' },
-  { id: 'gen', name: 'XprojGen', kind: 'CLI',
-    text: { ja: 'SwiftUI のプロジェクトを、決まった形で生成する。', en: 'Generates a SwiftUI project in a fixed shape.' },
-    detail: { ja: 'R.swift と SwiftLint を入れた状態の Xcode プロジェクトを作ります。Mint で動きます。', en: 'Creates an Xcode project with R.swift and SwiftLint set up. Runs with Mint.' },
-    href: 'https://github.com/akidon0000/XprojGen' },
+  { id: 'pip', name: 'pip-awake', kind: 'iOS',
+    text: { ja: 'PiP で、iPhone の画面を点けたままにする。', en: 'Keeps the iPhone screen on with Picture in Picture.' },
+    detail: { ja: '業務用の iPhone は、自動ロックが 1 分に固定されていることがあります。iOS は動画の再生中は画面を消さないので、経過時間と給電状況を映した映像を PiP で流し続けます。長時間の効果は、まだ確かめていません。', en: 'Work iPhones can have auto-lock fixed at one minute. iOS keeps the screen on while a video plays, so this keeps a clock video running in Picture in Picture. I have not yet confirmed the effect over long runs.' },
+    href: 'https://github.com/akidon0000/pip-awake' },
   { id: 'llm', name: 'LocalLLMChat', kind: 'iOS',
     text: { ja: 'LLM を iPhone の中だけで動かして話す。', en: 'Chat with an LLM that runs only on the iPhone.' },
     detail: { ja: 'MLX のモデルと端末内の基盤モデルを切り替えて試せます。iPhone 17 Pro では Qwen3.5 2B の 4bit がいちばん釣り合いがよさそうでした。', en: 'Switch between MLX models and the on-device foundation model. On iPhone 17 Pro, Qwen3.5 2B at 4 bit felt like the best balance.' },
     href: 'https://github.com/akidon0000/LocalLLMChat' },
+  { id: 'toku', name: 'トクメモ＋', kind: 'iOS',
+    text: { ja: '徳島大学の学生向けに作った、学修サポートのアプリ。', en: 'A study-support app I built for Tokushima University students.' },
+    detail: { ja: '学生団体で作って運営し、卒業を前に徳島県の企業へ引き継ぎました。個人開発で、徳島大学の学生の 6 割以上に使ってもらいました。', en: 'Built and run by a student group, then handed over to a company in Tokushima before I graduated. As a personal project, it reached over 60% of Tokushima University students.' },
+    href: 'https://www.tokushima-u.ac.jp/tokudaiweb/student-activities/extracurricular-activities/69283.html',
+    cta: { ja: '開発秘話を読む', en: 'Read the story' } },
 ]
 
 export type Trip = { place: Record<Lang, string>; date: string; note: Record<Lang, string>; photo: string; href: string }

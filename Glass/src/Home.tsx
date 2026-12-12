@@ -333,45 +333,34 @@ function Voices({ lang }: { lang: Lang }) {
 /* ---------- つくる ---------- */
 function Make({ lang }: { lang: Lang }) {
   const t = UI[lang]
-  const [id, setId] = useState(TOOLS[0].id)
-  const tool = TOOLS.find((x) => x.id === id)!
+  // 作ったものは増えていくので、切り替えのタブにはせず、カードを並べる（狭い画面では 1 列、広いと 2 列）
   return (
     <div className="space-y-6">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <h2 className="text-[22px] font-semibold tracking-tight">{t.make}</h2>
-          <p className="mt-1 text-[14px] text-neutral-600">{t.makeHint}</p>
-        </div>
-        <div className="overflow-x-auto pb-1">
-          <GlassButtonGroup aria-label={t.make} size="lg">
-            {TOOLS.map((x) => (
-              <GlassButtonGroupItem key={x.id} aria-pressed={x.id === id} onClick={() => setId(x.id)} className={x.id === id ? 'font-semibold' : 'text-neutral-600'}>
-                {x.name}
-              </GlassButtonGroupItem>
-            ))}
-          </GlassButtonGroup>
-        </div>
+      <div>
+        <h2 className="text-[22px] font-semibold tracking-tight">{t.make}</h2>
+        <p className="mt-1 text-[14px] text-neutral-600">{t.makeHint}</p>
       </div>
-
-      <GlassCard className="overflow-hidden rounded-[36px]">
-        <div key={id} className="swap grid sm:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
-          <div data-tone="dark" className="relative flex min-h-56 items-end p-7 sm:min-h-80" style={{ background: `radial-gradient(120% 120% at 0% 0%, ${ACCENT}, #111 70%)` }}>
-            <div>
-              <span className="rounded-full bg-white/20 px-3 py-1 text-[12px] font-semibold text-white">{tool.kind}</span>
-              <p className="mt-3 text-[34px] leading-none font-semibold tracking-tight text-white sm:text-[44px]">{tool.name}</p>
-            </div>
-          </div>
-          <div className="p-7 sm:p-9">
-            <p className="text-[21px] leading-snug font-semibold tracking-tight">{tool.text[lang]}</p>
-            <p className="mt-4 text-[16px] leading-relaxed text-neutral-700">{tool.detail[lang]}</p>
-            <div className="mt-7">
-              <GlassButton asChild material="tinted" size="lg" className="bg-neutral-900 text-white" icon={<HugeiconsIcon icon={ArrowRight01Icon} />}>
-                <a href={tool.href} target="_blank" rel="noopener">{t.github}</a>
-              </GlassButton>
-            </div>
-          </div>
-        </div>
-      </GlassCard>
+      <ul className="grid gap-4 sm:grid-cols-2">
+        {TOOLS.map((tool) => (
+          <li key={tool.id}>
+            <GlassCard className="flex h-full flex-col overflow-hidden rounded-[28px]">
+              <div data-tone="dark" className="relative flex items-end justify-between gap-3 p-5" style={{ background: `radial-gradient(120% 140% at 0% 0%, ${ACCENT}, #111 72%)` }}>
+                <p className="text-[24px] leading-tight font-semibold tracking-tight text-white">{tool.name}</p>
+                <span className="shrink-0 rounded-full bg-white/20 px-3 py-1 text-[12px] font-semibold text-white">{tool.kind}</span>
+              </div>
+              <div className="flex flex-1 flex-col p-5">
+                <p className="text-[17px] leading-snug font-semibold tracking-tight">{tool.text[lang]}</p>
+                <p className="mt-2 text-[14px] leading-relaxed text-neutral-700">{tool.detail[lang]}</p>
+                <div className="mt-auto pt-5">
+                  <GlassButton asChild material="tinted" size="md" className="bg-neutral-900 text-white" icon={<HugeiconsIcon icon={ArrowRight01Icon} />}>
+                    <a href={tool.href} target="_blank" rel="noopener">{tool.cta?.[lang] ?? t.github}</a>
+                  </GlassButton>
+                </div>
+              </div>
+            </GlassCard>
+          </li>
+        ))}
+      </ul>
     </div>
   )
 }
