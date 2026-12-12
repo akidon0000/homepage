@@ -144,13 +144,16 @@ export function Hello({ onDone }: { onDone: () => void }) {
         <h1 className="sr-only">Dan Akiyama（Akihiro Matsuyama、あきどん）のページ</h1>
         {/* 文字は画像（輪郭の SVG）にしてある。フォントに頼らないので、どのブラウザでも同じ書体で見える。
             色は、その画像で型抜きした虹色のグラデーション（ゆっくり流れる） */}
-        <span
-          key={i}
-          role="presentation"
-          aria-hidden
-          className={`hello-word hello-ink max-w-full text-[clamp(56px,14vw,168px)]`}
-          style={{ width: `${size.w}em`, height: `${size.h}em`, ['--mask' as string]: `url(/greetings/${key}.svg)` }}
-        />
+        {/* 枠の高さは、どの言語でも同じ（いちばん高い画像に合わせる）。言語が替わっても、下の名前が動かない */}
+        <div className="grid place-items-center text-[clamp(56px,14vw,168px)]" style={{ height: `${Math.max(...Object.values(GREETING_SIZE).map((v) => v.h))}em` }}>
+          <span
+            key={i}
+            role="presentation"
+            aria-hidden
+            className="hello-word hello-ink max-w-full"
+            style={{ width: `${size.w}em`, height: `${size.h}em`, ['--mask' as string]: `url(/greetings/${key}.svg)` }}
+          />
+        </div>
         <p className="rise mt-8 text-center text-[15px] text-white/70" style={{ ['--d' as string]: '400ms' }}>
           Dan Akiyama · Akihiro Matsuyama
         </p>
