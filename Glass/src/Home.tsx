@@ -306,15 +306,15 @@ function Voices({ lang }: { lang: Lang }) {
           ))}
         </GlassButtonGroup>
       </div>
-      <ul key={gid} className="swap divide-y divide-neutral-900/10">
+      <ul key={gid} className="swap min-h-[266px] divide-y divide-neutral-900/10">
         {items.map((x) => (
           <li key={x.href}>
             <a href={x.href} target="_blank" rel="noreferrer" className="flex gap-4 py-3 transition-colors hover:text-[#0a6cff]">
               <span className="w-[4.5rem] shrink-0 pt-0.5 text-[13px] text-neutral-500 tabular-nums">{x.date.replace('-', '/')}</span>
               <span className="min-w-0">
-                <span className="line-clamp-2 block min-h-[2.75em] text-[16px] leading-snug font-medium">{x.title}</span>
-                <span className="mt-0.5 flex flex-wrap gap-x-3 text-[12px] text-neutral-500">
-                  {x.source && <span>{x.source}</span>}
+                <span className="line-clamp-2 min-h-[2.75em] text-[16px] leading-snug font-medium">{x.title}</span>
+                <span className="mt-0.5 flex gap-x-3 text-[12px] text-neutral-500 [&>span]:shrink-0">
+                  {x.source && <span className="!shrink min-w-0 truncate">{x.source}</span>}
                   {(reach as Reach)[x.deck ?? x.href]?.views && <span>{(reach as Reach)[x.deck ?? x.href].views!.toLocaleString()} views</span>}
                   {(reach as Reach)[x.deck ?? x.href]?.likes && <span aria-label={`いいね ${(reach as Reach)[x.deck ?? x.href].likes}`}>♥ {(reach as Reach)[x.deck ?? x.href].likes}</span>}
                   {(reach as Reach)[x.deck ?? x.href]?.bookmarks && <span aria-label={`ブックマーク ${(reach as Reach)[x.deck ?? x.href].bookmarks}`}>B! {(reach as Reach)[x.deck ?? x.href].bookmarks}</span>}
