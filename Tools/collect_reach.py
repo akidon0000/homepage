@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""登壇・記事の反響（note のスキ、はてなブックマーク数）を集めて Glass/src/reach.json に書く。
+"""登壇・記事の反響（note のスキ、はてなブックマーク数、Speaker Deck の閲覧数）を集めて Glass/src/reach.json に書く。
 
 公開されている API だけを使う。0 や取れなかった分は書かない。
 使い方: python3 Tools/collect_reach.py
@@ -26,6 +26,19 @@ def get_json(url: str):
         return None
 
 
+def speakerdeck_views(url: str) -> int | None:
+    """デッキのページ先頭にある `title="1,818 views"` を読む。"""
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+    try:
+        with urllib.request.urlopen(req, timeout=25) as r:
+            html = r.read().decode("utf-8", "ignore")
+    except Exception as e:
+        print(f"  取れなかった: {url} ({e})", file=sys.stderr)
+        return None
+    m = re.search(r'title="([\d,]+) views"', html)
+    return int(m.group(1).replace(",", "")) if m else None
+
+
 def urls() -> list[str]:
     text = CONTENT.read_text(encoding="utf-8")
     block = text[text.index("export const VOICES") : text.index("export type Tool")]
@@ -46,6 +59,17 @@ def main() -> None:
                     row["likes"] = old[u]["likes"]
             elif d.get("data", {}).get("like_count"):
                 row["likes"] = d["data"]["like_count"]
+        if u.startswith("https://speakerdeck.com/"):
+            v = speakerdeck_views(u)
+            if v is None:
+                if "views" in old.get(u, {}):
+                    row["views"] = old[u]["views"]
+            elif v > 0:
+                row["views"] = v
+            if row:
+                result[u] = row
+            print(u, row)
+            continue
         b = get_json("https://bookmark.hatenaapis.com/count/entry?url=" + urllib.parse.quote(u, safe=""))
         if b is None:
             if "bookmarks" in old.get(u, {}):

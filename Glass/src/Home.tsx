@@ -302,7 +302,7 @@ function Work({ lang }: { lang: Lang }) {
 /* ---------- 登壇と記事 ---------- */
 // 種類を選ぶと、新しい順に 3 件。残りは「ほかも見る」で開く。
 // 反響の数字は Tools/collect_reach.py が reach.json に書く（取れなかった分、0 の分は出さない）
-type Reach = Record<string, { likes?: number; bookmarks?: number }>
+type Reach = Record<string, { likes?: number; bookmarks?: number; views?: number }>
 const VOICES_SHOWN = 3
 function Voices({ lang }: { lang: Lang }) {
   const t = UI[lang]
@@ -330,6 +330,7 @@ function Voices({ lang }: { lang: Lang }) {
                 <span className="block text-[16px] leading-snug font-medium">{x.title}</span>
                 <span className="mt-0.5 flex flex-wrap gap-x-3 text-[12px] text-neutral-500">
                   <span>{x.source}</span>
+                  {(reach as Reach)[x.href]?.views && <span>{(reach as Reach)[x.href].views!.toLocaleString()} {lang === 'ja' ? '閲覧' : 'views'}</span>}
                   {(reach as Reach)[x.href]?.likes && <span aria-label={`スキ ${(reach as Reach)[x.href].likes}`}>♥ {(reach as Reach)[x.href].likes}</span>}
                   {(reach as Reach)[x.href]?.bookmarks && <span aria-label={`ブックマーク ${(reach as Reach)[x.href].bookmarks}`}>B! {(reach as Reach)[x.href].bookmarks}</span>}
                 </span>

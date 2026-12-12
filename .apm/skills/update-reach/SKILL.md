@@ -1,6 +1,6 @@
 ---
 name: update-reach
-description: homepage の「登壇と記事」に出す反響の数字（note のスキ、はてなブックマーク数）を集め直して reach.json を更新し、コミットして push する。「反響を更新して」「スキの数を更新」「登壇と記事の数字を最新にして」などの依頼や、定期実行（毎日 1 回）で使う。
+description: homepage の「登壇と記事」に出す反響の数字（note のスキ、はてなブックマーク数、Speaker Deck の閲覧数）を集め直して reach.json を更新し、コミットして push する。「反響を更新して」「スキの数を更新」「登壇と記事の数字を最新にして」などの依頼や、定期実行（毎日 1 回）で使う。
 ---
 
 # 反響の数字を更新する
@@ -38,7 +38,7 @@ description: homepage の「登壇と記事」に出す反響の数字（note �
 
 - 触るのは `Glass/src/reach.json` だけ。`content.ts` や画面のコードは、このスキルでは直さない。
 - 数字の 0 と、取れなかった分は、ファイルに書かない（画面にも出さない）。
-- 取れる数字は note のスキとはてなブックマーク数だけ。Speaker Deck の閲覧数は、HTML から取れない。
+- 取れる数字は、note のスキ、はてなブックマーク数、Speaker Deck の閲覧数（デッキのページ先頭の `N views`）。
 - force push はしない。push 先は `akidon0000` のリポジトリだけ。
 
 ## 正本
