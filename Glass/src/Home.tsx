@@ -433,8 +433,8 @@ const BAR_OPTICS: GlassOptics = {
   clearBlurEdge: 0.3,
   saturation: 1,
   refraction: 1.6,
-  // 縁から 12px は、縁の外の絵を縁で折り返して（上下反転して）見せる。その内側は、反転せずそのまま
-  fold: 12,
+  // 縁から 8px は、縁の外の絵を縁で折り返して（上下反転して）見せる。その内側は、反転せずそのまま
+  fold: 8,
   bendDepth: 0.6,
   bendCurve: 10,
   dispersion: 0,
@@ -463,7 +463,7 @@ function TabBar({ tab, go, label, t }: { tab: Tab; go: (t: Tab) => void; label: 
       {/* 面は本物のガラス（GlassLayer）。縁で後ろの絵が曲がる。描画できるまで、と WebGL2 が無いときは、CSS の面が代わりに出る */}
       <div ref={ref} data-glass-host="" className={`relative isolate rounded-full backdrop-blur-[6px] backdrop-brightness-[1.05] backdrop-saturate-[1.3] transition-[background-color] duration-300 ${skin.bar}`}>
         {/* ガラスの層は、入れ物の最初の子 */}
-        <GlassLayer material="clear" tint={BAR_TINT[tone]} blur={6} swell={false} slack={{ y: 24 }} optics={import.meta.env.DEV ? { ...BAR_OPTICS, ...(window as unknown as { __BAR?: GlassOptics }).__BAR } : BAR_OPTICS} />
+        <GlassLayer material="clear" tint={BAR_TINT[tone]} blur={6} swell={false} slack={{ y: 16 }} optics={import.meta.env.DEV ? { ...BAR_OPTICS, ...(window as unknown as { __BAR?: GlassOptics }).__BAR } : BAR_OPTICS} />
         <span aria-hidden className="pointer-events-none absolute inset-0 rounded-[inherit]" style={{ zIndex: -2, boxShadow: BAR_SHADOW }} />
         <div role="tablist" aria-label={label} data-glass-host="" className="relative isolate flex w-full items-center rounded-full p-1">
         <GlassLens value={tab} />
