@@ -157,14 +157,7 @@ export function Home({ entering }: { entering: boolean }) {
       </main>
 
       <footer {...e(6)} className={`${e(6).className} relative z-10 mx-auto max-w-6xl px-4 pt-4 pb-[calc(108px+env(safe-area-inset-bottom))] sm:px-8`}>
-        <div className="flex flex-col items-stretch gap-4 rounded-[28px] bg-white/70 p-5 backdrop-blur sm:flex-row sm:items-center sm:p-6">
-          <div className="w-full sm:max-w-sm">
-            <GlassSlideToConfirm size="md" successLabel={t.following} resetAfter={2400} onConfirm={() => { window.open(LINKS.x, '_blank', 'noopener') }}>
-              {t.follow}
-            </GlassSlideToConfirm>
-          </div>
-        </div>
-        <p className="mt-4 text-center text-[12px] text-neutral-500">Copyright © 2026 akidon0000.</p>
+        <p className="text-center text-[12px] text-neutral-500">Copyright © 2026 akidon0000.</p>
       </footer>
 
       {/* iOS のタブバーのように、どの画面の幅でも、画面の下に浮かせる */}
@@ -437,6 +430,11 @@ function Trips({ lang }: { lang: Lang }) {
           ))}
         </div>
         <p className="pt-2 text-center text-[12px] text-neutral-500 tabular-nums" aria-hidden>{Math.min(page + 1, pages)} / {pages}</p>
+        <div className="px-1 pt-2 pb-1">
+          <GlassSlideToConfirm size="md" successLabel={t.following} resetAfter={2400} onConfirm={() => { window.open(LINKS.x, '_blank', 'noopener') }}>
+            {t.follow}
+          </GlassSlideToConfirm>
+        </div>
       </div>
 
       {cur && open !== null && (
