@@ -9,7 +9,7 @@ import { GlassToaster, toast } from '@/components/liquid-glass/glass-toast'
 
 import { FILLED_TAB_ICON } from './TabIcons'
 import { ACCENT, SWITCH_ON } from './theme'
-import { ABOUT, COMMUNITY, LINKS, PROFILE, TIMELINE, TOOLS, TRIPS, UI, type Lang } from './content'
+import { ABOUT, LINKS, PROFILE, TIMELINE, TOOLS, TRIPS, UI, type Lang } from './content'
 
 export type Tab = 'me' | 'work' | 'make' | 'trip'
 // ページは縦に並べ、タブは「目次」。押すとその節へ飛び、スクロールに合わせてレンズが動く
@@ -240,44 +240,36 @@ function Work({ lang }: { lang: Lang }) {
   const y = TIMELINE[i]
   const yearLabel = lang === 'en' ? (y.yearEn ?? (y.year === '学生のころ' ? 'Student days' : y.year)) : y.year
   return (
-    <div className="grid gap-6 lg:grid-cols-[340px_minmax(0,1fr)] lg:items-start">
-      <aside className="space-y-4 rounded-[28px] bg-white/75 p-5 backdrop-blur sm:p-6">
+    <div className="relative">
+      <section className="space-y-4 rounded-[28px] bg-white/75 p-5 backdrop-blur sm:p-6">
         <h2 className="text-[22px] font-semibold tracking-tight">{t.timeline}</h2>
-        <p className="text-[14px] text-neutral-600">{t.timelineHint}</p>
-        <RangeSlider theme="light" label={yearLabel} showValue={false} min={0} max={TIMELINE.length - 1} step={1} value={i} onChange={setI} size="sm" restFrost={0} color="#6b6b70" />
-        {/* 目盛りの点。ガラスの玉の中心は、両端で 16.5px 内側に止まるので、点も同じ範囲に置く */}
-        <div className="relative -mt-1 h-3" aria-hidden>
-          {TIMELINE.map((x, k) => (
-            <span key={x.year} className="absolute top-0 size-1 -translate-x-1/2 rounded-full bg-neutral-900/20" style={{ left: `clamp(16.5px, ${(k / (TIMELINE.length - 1)) * 100}%, calc(100% - 16.5px))` }} />
-          ))}
+        {/* スライダーの上に、その年の中身が出る */}
+        <div key={i} className="swap overflow-hidden rounded-[22px] bg-white/70">
+          {y.photo
+            ? <img src={y.photo} alt={y.title[lang]} data-tone="mixed" className="h-44 w-full object-cover sm:h-72" />
+            : <div data-tone="dark" className="flex h-44 items-end bg-[#111] p-6 sm:h-72"><span className={`leading-none font-semibold tracking-tight text-white ${yearLabel.length > 6 ? 'text-[36px] sm:text-[56px]' : 'text-[56px] sm:text-[96px]'}`}>{yearLabel}</span></div>}
+          <div className="p-5 sm:p-7">
+            <p className="text-[14px] font-semibold text-[#0a6cff] tabular-nums">{yearLabel}</p>
+            <h3 className="mt-1 text-[24px] leading-tight font-semibold tracking-tight sm:text-[30px]">{y.title[lang]}</h3>
+            <p className="mt-2 text-[16px] leading-relaxed text-neutral-700">{y.text[lang]}</p>
+            {y.role && <span className="mt-4 inline-block rounded-full bg-neutral-900 px-3 py-1 text-[13px] font-medium text-white">{y.role[lang]}</span>}
+          </div>
         </div>
-        <div className="flex justify-between text-[11px] text-neutral-500 tabular-nums" aria-hidden>
-          {TIMELINE.map((x) => <span key={x.year}>{x.short ?? (x.year === '学生のころ' ? (lang === 'ja' ? '学生' : 'Uni') : x.year.slice(2))}</span>)}
-        </div>
-        <div className="border-t border-neutral-900/10 pt-4">
-          <p className="text-[12px] font-semibold text-neutral-500">{t.community}</p>
-          <ul className="mt-2 flex flex-wrap gap-2">
-            {COMMUNITY.map((c) => <li key={c} className="rounded-full bg-neutral-900/5 px-3 py-1 text-[13px]">{c}</li>)}
-          </ul>
-        </div>
-      </aside>
-
-      <div className="relative">
-        <GlassCard tint={0.55} blur={4} optics={{ borderColor: '#ffffff', borderAlpha: 0.7, borderWidth: 1, refraction: 1.2 }} className="overflow-hidden rounded-[36px]">
-          <div key={i} className="swap">
-            {y.photo
-              ? <img src={y.photo} alt={y.title[lang]} data-tone="mixed" className="h-56 w-full object-cover sm:h-80" />
-              : <div data-tone="dark" className="flex h-56 items-end bg-[#111] p-7 sm:h-80"><span className={`leading-none font-semibold tracking-tight text-white ${yearLabel.length > 6 ? 'text-[40px] sm:text-[56px]' : 'text-[64px] sm:text-[96px]'}`}>{yearLabel}</span></div>}
-            <div className="p-7 sm:p-9">
-              <p className="text-[15px] font-semibold text-[#0a6cff] tabular-nums">{yearLabel}</p>
-              <h3 className="mt-1 text-[28px] leading-tight font-semibold tracking-tight sm:text-[34px]">{y.title[lang]}</h3>
-              <p className="mt-3 text-[17px] leading-relaxed text-neutral-700">{y.text[lang]}</p>
-              {y.role && <span className="mt-5 inline-block rounded-full bg-neutral-900 px-3 py-1 text-[13px] font-medium text-white">{y.role[lang]}</span>}
+        <div className="flex items-start gap-3">
+          <span className="mt-[26px] w-7 shrink-0 text-[12px] text-neutral-500" aria-hidden>{lang === 'ja' ? '昔' : 'Old'}</span>
+          <div className="min-w-0 flex-1">
+            <RangeSlider theme="light" label={yearLabel} showValue={false} min={0} max={TIMELINE.length - 1} step={1} value={i} onChange={setI} size="sm" restFrost={0} color="#6b6b70" />
+            {/* 目盛りの点。ガラスの玉の中心は、両端で 16.5px 内側に止まるので、点も同じ範囲に置く */}
+            <div className="relative -mt-0.5 h-3" aria-hidden>
+              {TIMELINE.map((x, k) => (
+                <span key={x.year} className="absolute top-0 size-1 -translate-x-1/2 rounded-full bg-neutral-900/20" style={{ left: `clamp(16.5px, ${(k / (TIMELINE.length - 1)) * 100}%, calc(100% - 16.5px))` }} />
+              ))}
             </div>
           </div>
-        </GlassCard>
-        {y.next && <GlassBadge className="absolute -top-2.5 -right-1 bg-[#0a6cff] text-white">Next</GlassBadge>}
-      </div>
+          <span className="mt-[26px] w-7 shrink-0 text-right text-[12px] text-neutral-500" aria-hidden>{lang === 'ja' ? '今' : 'New'}</span>
+        </div>
+      </section>
+      {y.next && <GlassBadge className="absolute -top-2.5 -right-1 bg-[#0a6cff] text-white">Next</GlassBadge>}
     </div>
   )
 }
