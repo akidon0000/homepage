@@ -417,7 +417,7 @@ function useToneBehind(ref: RefObject<HTMLElement | null>): Tone {
 }
 
 /** タブバーのガラス。録画の iOS に合わせて、後ろの絵は縁で曲がり、面は白っぽく、細い明るい縁の線が回る */
-const BAR_TINT: Record<Tone, number> = { light: 0.3, mixed: 0.5, dark: 0.85 }
+const BAR_TINT: Record<Tone, number> = { light: 0.3, mixed: 0.5, dark: 1 }
 const BAR_SHADOW = '0 10px 30px rgba(0, 0, 0, 0.13)'
 const BAR_OPTICS: GlassOptics = {
   // radial: 縁から中心へ吸い付く。曲がりを大きくして、縁に入ったばかりの絵が折り返して（上下が反転して）映るようにする
@@ -426,15 +426,15 @@ const BAR_OPTICS: GlassOptics = {
   borderAlpha: 0.7,
   borderWidth: 1,
   outlineAlpha: 0,
-  // 縁だけがぼけて中へ吸い付く。中央はほぼ素通し
+  // 縁の帯は、ぼかさずくっきり曲げる。中央だけをぼかす（録画の iOS は、縁に入った文字がくっきり歪み、中央では柔らかく読める）
   frostMix: 0.9,
-  frostEdge: 3,
+  frostEdge: 0,
   clearBlur: 1.2,
-  clearBlurEdge: 3.2,
-  saturation: 1.3,
-  refraction: 1.3,
-  bendDepth: 0.4,
-  bendCurve: 30,
+  clearBlurEdge: 0.3,
+  saturation: 1,
+  refraction: 1.6,
+  bendDepth: 0.6,
+  bendCurve: 10,
   dispersion: 0,
   magnify: 0,
   light: 0,
