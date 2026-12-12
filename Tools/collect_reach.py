@@ -42,7 +42,7 @@ def speakerdeck_views(url: str) -> int | None:
 def urls() -> list[str]:
     text = CONTENT.read_text(encoding="utf-8")
     block = text[text.index("export const VOICES") : text.index("export type Tool")]
-    return re.findall(r"href: '([^']+)'", block)
+    return re.findall(r"(?:href|deck): '([^']+)'", block)
 
 
 def main() -> None:

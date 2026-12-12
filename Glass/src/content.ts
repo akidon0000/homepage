@@ -88,29 +88,30 @@ export const TIMELINE: Year[] = [
 export const COMMUNITY = ['extension DC', 'Kanagawa.swift', 'TamaRiver.swift', 'iOS・Swift しわしわ輪読会']
 
 // 登壇・記事・取材。公開されているものだけ。日付は公開日（登壇は資料の公開日）。各グループは新しい順。
-export type Item = { date: string; title: string; source: string; href: string }
+// href は開く先（イベントのページがあればそこ）。deck は資料の Speaker Deck で、views を数えるのに使う
+export type Item = { date: string; title: string; source: string; href: string; deck?: string }
 export type VoiceGroup = 'conference' | 'meetup' | 'tech' | 'other' | 'press'
 export const VOICES: { id: VoiceGroup; items: Item[] }[] = [
   {
     id: 'conference',
     items: [
-      { date: '2026-09', title: 'My award-winning scheme for accessibility', source: 'iOSDevUK 2026', href: 'https://speakerdeck.com/akidon0000/iosdevuk-my-award-winning-scheme-for-accessibility' },
-      { date: '2024-08', title: 'なぜデフォルトが青色！？ Tint Colorの理由に迫る', source: 'iOSDC Japan 2024', href: 'https://speakerdeck.com/akidon0000/nazedehuorutogaqing-se-tint-colornoli-you-nipo-ru' },
+      { date: '2026-09', title: 'My award-winning scheme for accessibility', source: 'iOSDevUK 2026', href: 'https://www.iosdevuk.com/speakers', deck: 'https://speakerdeck.com/akidon0000/iosdevuk-my-award-winning-scheme-for-accessibility' },
+      { date: '2024-08', title: 'なぜデフォルトが青色！？ Tint Colorの理由に迫る', source: 'iOSDC Japan 2024', href: 'https://fortee.jp/iosdc-japan-2024/proposal/1b7698c6-31fb-433f-ba71-66ab19c4f14d', deck: 'https://speakerdeck.com/akidon0000/nazedehuorutogaqing-se-tint-colornoli-you-nipo-ru' },
     ],
   },
   {
     id: 'meetup',
     items: [
-      { date: '2026-02', title: 'I went to go iOS Conf SG', source: 'Hakodate.swift #1', href: 'https://speakerdeck.com/akidon0000/i-went-to-go-ios-conf-sg' },
-      { date: '2026-01', title: 'SwiftDataを覗き見る', source: '横浜 iPhone 開発者勉強会 第30回', href: 'https://speakerdeck.com/akidon0000/lets-see-swiftdata' },
-      { date: '2025-11', title: 'XcodePreview', source: '', href: 'https://speakerdeck.com/akidon0000/xcodepreview' },
-      { date: '2025-10', title: 'SwiftDataを使って10万件のデータを読み書きする', source: '横浜 iPhone 開発者勉強会 第29回 第3部', href: 'https://speakerdeck.com/akidon0000/swiftdatawoshi-tute10mo-jian-notetawodu-mishu-kisuru' },
-      { date: '2025-09', title: '個人開発で徳島大学生60％以上の心を掴んだアプリ、そして手放した話', source: 'iOSDC Japan 2025 提案の資料', href: 'https://speakerdeck.com/akidon0000/ge-ren-kai-fa-dede-dao-da-xue-sheng-60-percent-yi-shang-noxin-woguo-ndaapuri-sositeshou-fang-sitahua' },
-      { date: '2025-07', title: 'iOS開発スターターキットの作り方', source: 'Sansan 主催イベント', href: 'https://speakerdeck.com/akidon0000/ioskai-fa-sutatakitutonozuo-rifang' },
-      { date: '2025-05', title: '継続戦闘能力', source: 'Progate BAR 出張編（Sansan 主催）', href: 'https://speakerdeck.com/sansantech/20250529-2' },
-      { date: '2025-04', title: '個人開発の学生アプリが企業譲渡されるまで', source: 'Nagoya.swift #1', href: 'https://speakerdeck.com/akidon0000/nagoya-swift-1' },
+      { date: '2026-02', title: 'I went to go iOS Conf SG', source: 'Hakodate.swift #1', href: 'https://japan-region-swift.connpass.com/event/371217/', deck: 'https://speakerdeck.com/akidon0000/i-went-to-go-ios-conf-sg' },
+      { date: '2026-01', title: 'SwiftDataを覗き見る', source: '横浜 iPhone 開発者勉強会 第30回', href: 'https://yidev4.connpass.com/event/377507/', deck: 'https://speakerdeck.com/akidon0000/lets-see-swiftdata' },
+      { date: '2025-11', title: 'XcodePreview', source: 'Okinawa.swift 開発合宿', href: 'https://japan-region-swift.connpass.com/event/370422/', deck: 'https://speakerdeck.com/akidon0000/xcodepreview' },
+      { date: '2025-10', title: 'SwiftDataを使って10万件のデータを読み書きする', source: '横浜 iPhone 開発者勉強会 第29回 第3部', href: 'https://yidev3.connpass.com/event/366947/', deck: 'https://speakerdeck.com/akidon0000/swiftdatawoshi-tute10mo-jian-notetawodu-mishu-kisuru' },
+      { date: '2025-09', title: '個人開発で徳島大学生60％以上の心を掴んだアプリ、そして手放した話', source: 'iOSDC Japan 2025 提案の資料', href: 'https://fortee.jp/iosdc-japan-2025/proposal/dd064b81-9e76-496c-891f-ec02d35160e1', deck: 'https://speakerdeck.com/akidon0000/ge-ren-kai-fa-dede-dao-da-xue-sheng-60-percent-yi-shang-noxin-woguo-ndaapuri-sositeshou-fang-sitahua' },
+      { date: '2025-07', title: 'iOS開発スターターキットの作り方', source: 'Sansan Mobile勉強会 #21', href: 'https://sansan.connpass.com/event/360227/', deck: 'https://speakerdeck.com/akidon0000/ioskai-fa-sutatakitutonozuo-rifang' },
+      { date: '2025-05', title: '継続戦闘能力', source: 'Progate BAR 出張編（Sansan 主催）', href: 'https://sansan.connpass.com/event/353130/', deck: 'https://speakerdeck.com/sansantech/20250529-2' },
+      { date: '2025-04', title: '個人開発の学生アプリが企業譲渡されるまで', source: 'Nagoya.swift #1', href: 'https://japan-region-swift.connpass.com/event/343345/', deck: 'https://speakerdeck.com/akidon0000/nagoya-swift-1' },
       { date: '2024-07', title: 'APIのない大学ログインWebサービスをWKWebViewとJavaScriptでアプリ化した話', source: '', href: 'https://speakerdeck.com/akidon0000/apinonaida-xue-rokuinwebsahisuwowkwebviewtojavascriptteahurihua-sitahua' },
-      { date: '2024-04', title: 'try!Swift Tokyo 2024 参加報告 LT', source: '徳島 カンファレンス動画鑑賞会 第24回', href: 'https://speakerdeck.com/akidon0000/tryswiftcan-jia-lt' },
+      { date: '2024-04', title: 'try!Swift Tokyo 2024 参加報告 LT', source: '徳島 カンファレンス動画鑑賞会 第24回', href: 'https://tokushima-app.connpass.com/event/313035/', deck: 'https://speakerdeck.com/akidon0000/tryswiftcan-jia-lt' },
     ],
   },
   {
