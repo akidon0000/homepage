@@ -4,6 +4,7 @@ import { flushSync } from 'react-dom'
 import { SWEEP, sweepFrom, sweepPage } from '@/components/liquid-glass/glass-sweep'
 
 import { GREETINGS } from './content'
+import { GREETING_SIZE } from './greetings'
 
 // 横から押し寄せる波の色（奥から手前へ: 濃い、鮮やか、明るい、淡い）
 const WAVE = ['#0b3d91', '#2f7cf6', '#8ec5ff', '#e8f3ff'] as const
@@ -114,7 +115,8 @@ export function Hello({ onDone }: { onDone: () => void }) {
     onDone()
   }
 
-  const g = GREETINGS[i]
+  const key = looped ? 'ja' : GREETINGS[i].lang
+  const size = GREETING_SIZE[key]
   return (
     <main className="fixed inset-0 overflow-hidden bg-black text-white">
       {/* 背景の光。ガラスのつまみが曲げるものにもなる */}
@@ -130,14 +132,16 @@ export function Hello({ onDone }: { onDone: () => void }) {
 
       <div className="relative flex h-full flex-col items-center justify-center px-6">
         <h1 className="sr-only">Dan Akiyama（Akihiro Matsuyama、あきどん）のページ</h1>
-        <p
+        {/* 文字は画像（輪郭の SVG）にしてある。フォントに頼らないので、どのブラウザでも同じ書体で見える */}
+        <img
           key={looped ? 'hold' : i}
-          lang={looped ? 'ja' : g.lang}
+          src={`/greetings/${key}.svg`}
+          alt=""
           aria-hidden
-          className={`hello-word text-center font-semibold text-[clamp(56px,14vw,168px)] leading-none ${looped ? 'hold' : ''}`}
-        >
-          {looped ? 'こんにちは' : g.text}
-        </p>
+          draggable={false}
+          className={`hello-word max-w-full select-none text-[clamp(56px,14vw,168px)] ${looped ? 'hold' : ''}`}
+          style={{ width: `${size.w}em`, height: `${size.h}em` }}
+        />
         <p className="rise mt-8 text-center text-[15px] text-white/70" style={{ ['--d' as string]: '400ms' }}>
           Dan Akiyama · Akihiro Matsuyama
         </p>

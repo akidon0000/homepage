@@ -24,20 +24,12 @@ body {
 }
 
 /* ---------- あいさつ ---------- */
-/* Klee One（SIL OFL）。あいさつの文字だけを切り出した約 6 KB。GREETINGS に文字を足したら作り直す。 */
-@font-face {
-  font-family: 'Klee One';
-  font-weight: 600;
-  font-display: swap;
-  src: url('/fonts/klee-one-greeting.woff2') format('woff2');
-}
 .hello-word {
-  font-family: 'Klee One', var(--font-sans);
   animation: hello-in 2.6s var(--ease-out) both;
 }
 @keyframes hello-in {
-  0% { opacity: 0; filter: blur(18px); transform: scale(0.94) translateY(8px); letter-spacing: 0.04em; }
-  14% { opacity: 1; filter: blur(0); transform: none; letter-spacing: -0.02em; }
+  0% { opacity: 0; filter: blur(18px); transform: scale(0.94) translateY(8px); }
+  14% { opacity: 1; filter: blur(0); transform: none; }
   86% { opacity: 1; filter: blur(0); transform: none; }
   100% { opacity: 0; filter: blur(14px); transform: scale(1.03) translateY(-6px); }
 }
