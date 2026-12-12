@@ -270,7 +270,7 @@ function Work({ lang }: { lang: Lang }) {
               aria-label={d < 0 ? (lang === 'ja' ? '前の年' : 'Previous') : (lang === 'ja' ? '次の年' : 'Next')}
               disabled={i + d < 0 || i + d > TIMELINE.length - 1}
               onClick={() => go(i + d)}
-              className={`absolute top-1/2 grid size-8 -translate-y-1/2 place-items-center rounded-full bg-white/80 text-neutral-900 shadow-[0_4px_14px_rgba(0,0,0,.18),inset_0_0_0_1px_rgba(255,255,255,.8)] backdrop-blur-md transition duration-200 ease-out hover:bg-white active:scale-90 disabled:pointer-events-none disabled:opacity-0 ${d < 0 ? '-left-3' : '-right-3'}`}
+              className={`absolute top-44 grid size-8 sm:top-72 -translate-y-1/2 place-items-center rounded-full bg-white/80 text-neutral-900 shadow-[0_4px_14px_rgba(0,0,0,.18),inset_0_0_0_1px_rgba(255,255,255,.8)] backdrop-blur-md transition duration-200 ease-out hover:bg-white active:scale-90 disabled:pointer-events-none disabled:opacity-0 ${d < 0 ? '-left-3' : '-right-3'}`}
             >
               <HugeiconsIcon icon={d < 0 ? ArrowLeft01Icon : ArrowRight01Icon} size={18} />
             </button>
