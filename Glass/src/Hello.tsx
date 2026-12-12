@@ -165,7 +165,7 @@ export function Hello({ onDone }: { onDone: () => void }) {
           </svg>
         </div>
         <p className="rise mt-8 text-center text-[15px] text-white/70" style={{ ['--d' as string]: '400ms' }}>
-          Dan Akiyama · Akihiro Matsuyama
+          Dan Akiyama · Akidon・Akihiro Matsuyama
         </p>
       </div>
 
