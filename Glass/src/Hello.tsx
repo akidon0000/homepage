@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 
-import { pullPage, SWEEP, sweepFrom, sweepPage } from '@/components/liquid-glass/glass-sweep'
+import { SWEEP, sweepFrom, sweepPage } from '@/components/liquid-glass/glass-sweep'
 
 import { GREETINGS } from './content'
 
@@ -51,7 +51,7 @@ function RoundSlide({ label, onConfirm }: { label: string; onConfirm: () => void
       aria-valuemin={0}
       aria-valuemax={100}
       aria-valuenow={0}
-      className="relative h-14 w-full cursor-grab touch-pan-y overflow-hidden rounded-full bg-white/10 ring-1 ring-white/20 backdrop-blur-xl select-none focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:outline-none"
+      className="relative h-14 w-full cursor-grab touch-pan-y overflow-hidden rounded-full bg-white/10 ring-1 ring-white/20 select-none focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:outline-none"
       onPointerDown={(e) => {
         if (done.current) return
         e.currentTarget.setPointerCapture(e.pointerId)
@@ -104,16 +104,11 @@ export function Hello({ onDone }: { onDone: () => void }) {
     return () => window.clearInterval(id)
   }, [])
 
-  // つまみを引くあいだ、ページが少しずつ寄ってくる（キットの pullPage）
-  useEffect(() => {
-    const pill = slide.current?.querySelector('[role="slider"]')
-    if (pill) return pullPage(pill, 'left')
-  }, [])
-
   const enter = async () => {
     const pill = slide.current?.querySelector('[role="slider"]')
     const work = new Promise((done) => window.setTimeout(done, SWEEP.gather))
-    if (pill && sweepPage({ ...sweepFrom(pill, 'left'), under: null, colors: WAVE, work, change: () => flushSync(onDone) })) return work
+    // keep を外す: 枠の中身を残すと、白い波の上に黒い枠が四角く浮く
+    if (pill && sweepPage({ ...sweepFrom(pill, 'left'), keep: undefined, under: null, colors: WAVE, work, change: () => flushSync(onDone) })) return work
     // 波が出せないとき（動きを減らす設定、WebGL がない）: チェックを少し見せてから切り替える
     await new Promise((done) => window.setTimeout(done, 480))
     onDone()
@@ -149,7 +144,7 @@ export function Hello({ onDone }: { onDone: () => void }) {
       </div>
 
       <div className="absolute inset-x-0 bottom-[max(40px,env(safe-area-inset-bottom))] flex justify-center px-6">
-        <div ref={slide} data-sweep-keep="" className="rise w-full max-w-sm" style={{ ['--d' as string]: '900ms' }}>
+        <div ref={slide} className="rise w-full max-w-sm" style={{ ['--d' as string]: '900ms' }}>
           <RoundSlide label="スライドしてはじめる" onConfirm={enter} />
         </div>
       </div>
