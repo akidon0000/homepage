@@ -333,31 +333,36 @@ function Voices({ lang }: { lang: Lang }) {
 /* ---------- つくる ---------- */
 function Make({ lang }: { lang: Lang }) {
   const t = UI[lang]
-  // 作ったものは増えていくので、切り替えのタブにはせず、カードを並べる（狭い画面では 1 列、広いと 2 列）
+  // 作ったものは増えていく。iOS のストアのように、角の丸いタイルを横に並べ、次のタイルを少し見せて、スナップで止める。
+  // タイルには種類、名前、ひと言だけを載せる（詳しいことはリンク先で読む）
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
       <div>
         <h2 className="text-[22px] font-semibold tracking-tight">{t.make}</h2>
         <p className="mt-1 text-[14px] text-neutral-600">{t.makeHint}</p>
       </div>
-      <ul className="grid gap-4 sm:grid-cols-2">
+      <ul className="-mx-4 grid snap-x snap-mandatory auto-cols-[78%] grid-flow-col grid-rows-1 gap-3 overflow-x-auto overscroll-x-contain scroll-pl-4 px-4 pb-2 [scrollbar-width:none] sm:-mx-8 sm:auto-cols-[300px] sm:scroll-pl-8 sm:px-8 [&::-webkit-scrollbar]:hidden">
         {TOOLS.map((tool) => (
-          <li key={tool.id}>
-            <GlassCard className="flex h-full flex-col overflow-hidden rounded-[28px]">
-              <div data-tone="dark" className="relative flex items-end justify-between gap-3 p-5" style={{ background: `radial-gradient(120% 140% at 0% 0%, ${ACCENT}, #111 72%)` }}>
-                <p className="text-[24px] leading-tight font-semibold tracking-tight text-white">{tool.name}</p>
-                <span className="shrink-0 rounded-full bg-white/20 px-3 py-1 text-[12px] font-semibold text-white">{tool.kind}</span>
+          <li key={tool.id} className="snap-start">
+            <a
+              href={tool.href}
+              target="_blank"
+              rel="noopener"
+              aria-label={`${tool.name}、${tool.kind}。${tool.text[lang]}`}
+              className="group flex h-[340px] flex-col justify-between rounded-[28px] bg-white/80 p-6 backdrop-blur transition-transform duration-300 hover:-translate-y-0.5 focus-visible:ring-4 focus-visible:ring-[#3291FF] focus-visible:outline-none"
+            >
+              <div>
+                <p className="text-[12px] font-semibold tracking-wide text-[#0a6cff]">{tool.kind}</p>
+                <p className="mt-1 text-[30px] leading-[1.1] font-semibold tracking-tight break-words">{tool.name}</p>
+                <p className="mt-3 text-[16px] leading-snug text-neutral-600">{tool.text[lang]}</p>
               </div>
-              <div className="flex flex-1 flex-col p-5">
-                <p className="text-[17px] leading-snug font-semibold tracking-tight">{tool.text[lang]}</p>
-                <p className="mt-2 text-[14px] leading-relaxed text-neutral-700">{tool.detail[lang]}</p>
-                <div className="mt-auto pt-5">
-                  <GlassButton asChild material="tinted" size="md" className="bg-neutral-900 text-white" icon={<HugeiconsIcon icon={ArrowRight01Icon} />}>
-                    <a href={tool.href} target="_blank" rel="noopener">{tool.cta?.[lang] ?? t.github}</a>
-                  </GlassButton>
-                </div>
-              </div>
-            </GlassCard>
+              <span className="flex items-center justify-between text-[14px] font-medium text-[#0a6cff]">
+                {tool.cta?.[lang] ?? t.github}
+                <span className="grid size-9 place-items-center rounded-full bg-neutral-900 text-white transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden>
+                  <HugeiconsIcon icon={ArrowRight01Icon} size={18} />
+                </span>
+              </span>
+            </a>
           </li>
         ))}
       </ul>
