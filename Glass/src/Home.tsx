@@ -379,9 +379,9 @@ type IconLinkProps = { href: string; label: string; className?: string } & ({ ic
 type Tone = 'light' | 'mixed' | 'dark'
 const SKIN: Record<Tone, { bar: string; idle: string; on: string; travel: string; highlight: string }> = {
   // iOS 26 のタブバーに寄せる: 面は一枚のすりガラス。縁は細い白い線だけで、外側にぼかしの輪は付けない。選ばれた所は、ぼかさず、わずかに沈める
-  light: { bar: 'bg-black/[.035] shadow-[0_6px_24px_rgba(0,0,0,.12)]', idle: 'text-neutral-600 hover:text-neutral-900', on: 'text-neutral-900', travel: '[[data-glass-traveling]_&]:text-neutral-500', highlight: 'bg-black/[.08]' },
+  light: { bar: 'bg-white/20 shadow-[0_6px_24px_rgba(0,0,0,.12)]', idle: 'text-neutral-600 hover:text-neutral-900', on: 'text-neutral-900', travel: '[[data-glass-traveling]_&]:text-neutral-500', highlight: 'bg-black/[.08]' },
   // 写真など、明るさがまちまちの後ろ: 白を少し濃くして、どの色の上でも読めるようにする
-  mixed: { bar: 'bg-black/[.07] shadow-[0_6px_24px_rgba(0,0,0,.16)]', idle: 'text-neutral-600 hover:text-neutral-900', on: 'text-neutral-900', travel: '[[data-glass-traveling]_&]:text-neutral-500', highlight: 'bg-black/[.10]' },
+  mixed: { bar: 'bg-white/30 shadow-[0_6px_24px_rgba(0,0,0,.16)]', idle: 'text-neutral-600 hover:text-neutral-900', on: 'text-neutral-900', travel: '[[data-glass-traveling]_&]:text-neutral-500', highlight: 'bg-black/[.10]' },
   dark: { bar: 'bg-black/[.18] shadow-[0_6px_24px_rgba(0,0,0,.3)]', idle: 'text-white/70 hover:text-white', on: 'text-white', travel: '[[data-glass-traveling]_&]:text-white/60', highlight: 'bg-white/[.16]' },
 }
 
@@ -431,7 +431,7 @@ function TabBar({ tab, go, label, t }: { tab: Tab; go: (t: Tab) => void; label: 
   }
   return (
     <div className="relative w-full max-w-[480px]">
-      <div ref={ref} role="tablist" aria-label={label} data-glass-host="" className={`relative isolate flex w-full items-center rounded-full p-1 backdrop-blur-[2.2px] backdrop-saturate-[1.15] transition-[background-color,border-color,box-shadow] duration-300 ${skin.bar}`}>
+      <div ref={ref} role="tablist" aria-label={label} data-glass-host="" className={`relative isolate flex w-full items-center rounded-full p-1 backdrop-blur-[0.5px] backdrop-brightness-[1.06] backdrop-contrast-[.9] backdrop-saturate-[.9] transition-[background-color,border-color,box-shadow] duration-300 ${skin.bar}`}>
         <GlassLens value={tab} />
         <Rim dim={skin === SKIN.dark} />
         {TABS.map((v, i) => {
