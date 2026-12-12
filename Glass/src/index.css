@@ -25,12 +25,12 @@ body {
 
 /* ---------- あいさつ ---------- */
 .hello-word {
-  animation: hello-in 1.5s var(--ease-out) both;
+  animation: hello-in 2.6s var(--ease-out) both;
 }
 @keyframes hello-in {
   0% { opacity: 0; filter: blur(18px); transform: scale(0.94) translateY(8px); letter-spacing: 0.04em; }
-  22% { opacity: 1; filter: blur(0); transform: none; letter-spacing: -0.02em; }
-  78% { opacity: 1; filter: blur(0); transform: none; }
+  14% { opacity: 1; filter: blur(0); transform: none; letter-spacing: -0.02em; }
+  86% { opacity: 1; filter: blur(0); transform: none; }
   100% { opacity: 0; filter: blur(14px); transform: scale(1.03) translateY(-6px); }
 }
 .hello-word.hold {

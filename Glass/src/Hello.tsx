@@ -1,14 +1,86 @@
 import { useEffect, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 
-import { GlassSlideToConfirm } from '@/components/liquid-glass'
 import { pullPage, SWEEP, sweepFrom, sweepPage } from '@/components/liquid-glass/glass-sweep'
 
 import { GREETINGS } from './content'
 
 // 横から押し寄せる波の色（奥から手前へ: 濃い、鮮やか、明るい、淡い）
 const WAVE = ['#0b3d91', '#2f7cf6', '#8ec5ff', '#e8f3ff'] as const
-const STEP = 1500
+const STEP = 2600
+
+/** 角を丸めた長方形のスライダー。つまみを右端まで滑らせると onConfirm が呼ばれる。 */
+function RoundSlide({ label, onConfirm }: { label: string; onConfirm: () => void }) {
+  const track = useRef<HTMLDivElement>(null)
+  const thumb = useRef<HTMLSpanElement>(null)
+  const text = useRef<HTMLSpanElement>(null)
+  const drag = useRef<{ x: number; at: number } | null>(null)
+  const done = useRef(false)
+  const POS = useRef(0)
+
+  const travel = () => (track.current?.clientWidth ?? 0) - 48 - 8
+  const move = (p: number) => {
+    const t = track.current
+    if (!t || !thumb.current || !text.current) return
+    POS.current = p
+    thumb.current.style.transform = `translateX(${p * travel()}px)`
+    text.current.style.opacity = String(Math.max(0, 1 - p * 1.6))
+    t.setAttribute('aria-valuenow', String(Math.round(p * 100)))
+  }
+  const finish = () => {
+    done.current = true
+    thumb.current!.style.transition = 'transform .25s var(--ease-out)'
+    move(1)
+    onConfirm()
+  }
+  const release = () => {
+    if (!drag.current) return
+    drag.current = null
+    if (POS.current >= 0.9) return finish()
+    thumb.current!.style.transition = 'transform .35s var(--ease-out)'
+    text.current!.style.transition = 'opacity .35s var(--ease-out)'
+    move(0)
+  }
+
+  return (
+    <div
+      ref={track}
+      role="slider"
+      tabIndex={0}
+      aria-label={label}
+      aria-valuemin={0}
+      aria-valuemax={100}
+      aria-valuenow={0}
+      className="relative h-14 w-full cursor-grab touch-pan-y overflow-hidden rounded-2xl bg-white/10 ring-1 ring-white/20 backdrop-blur-xl select-none focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:outline-none"
+      onPointerDown={(e) => {
+        if (done.current) return
+        e.currentTarget.setPointerCapture(e.pointerId)
+        thumb.current!.style.transition = ''
+        text.current!.style.transition = ''
+        drag.current = { x: e.clientX, at: POS.current }
+      }}
+      onPointerMove={(e) => {
+        if (!drag.current || done.current) return
+        move(Math.min(1, Math.max(0, drag.current.at + (e.clientX - drag.current.x) / travel())))
+      }}
+      onPointerUp={release}
+      onPointerCancel={release}
+      onKeyDown={(e) => {
+        if (done.current) return
+        if (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowRight') { e.preventDefault(); finish() }
+      }}
+    >
+      <span ref={text} className="absolute inset-0 flex items-center justify-center pl-12 text-[15px] font-medium text-white/80">
+        {label}
+      </span>
+      <span ref={thumb} className="absolute top-1 left-1 grid size-12 place-items-center rounded-xl bg-white text-neutral-900 shadow-[0_1px_2px_rgb(0_0_0/0.2),0_4px_12px_rgb(0_0_0/0.25)]">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+          <path d="M9 5l7 7-7 7" />
+        </svg>
+      </span>
+    </div>
+  )
+}
 
 /**
  * 最初の「こんにちは」。いろいろな言葉のあいさつが順に浮かんでは消え、
@@ -78,9 +150,7 @@ export function Hello({ onDone }: { onDone: () => void }) {
 
       <div className="absolute inset-x-0 bottom-[max(40px,env(safe-area-inset-bottom))] flex justify-center px-6">
         <div ref={slide} data-sweep-keep="" className="rise w-full max-w-sm" style={{ ['--d' as string]: '900ms' }}>
-          <GlassSlideToConfirm size="lg" fill={false} successLabel="ようこそ" pendingLabel="ようこそ" onConfirm={enter}>
-            スライドしてはじめる
-          </GlassSlideToConfirm>
+          <RoundSlide label="スライドしてはじめる" onConfirm={enter} />
         </div>
       </div>
     </main>
