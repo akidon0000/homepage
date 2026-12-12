@@ -236,7 +236,7 @@ function Me({ lang, toggle, enterAt }: { lang: Lang; toggle: ReactNode; enterAt:
 /* ---------- 活動（年表） ---------- */
 function Work({ lang }: { lang: Lang }) {
   const t = UI[lang]
-  const [i, setI] = useState(TIMELINE.length - 2)
+  const [i, setI] = useState(0)
   const y = TIMELINE[i]
   const yearLabel = lang === 'en' ? (y.yearEn ?? (y.year === '学生のころ' ? 'Student days' : y.year)) : y.year
   return (
@@ -244,7 +244,13 @@ function Work({ lang }: { lang: Lang }) {
       <aside className="space-y-4 rounded-[28px] bg-white/75 p-5 backdrop-blur sm:p-6">
         <h2 className="text-[22px] font-semibold tracking-tight">{t.timeline}</h2>
         <p className="text-[14px] text-neutral-600">{t.timelineHint}</p>
-        <RangeSlider theme="light" label={yearLabel} showValue={false} min={0} max={TIMELINE.length - 1} step={1} value={i} onChange={setI} size="lg" color={ACCENT} />
+        <RangeSlider theme="light" label={yearLabel} showValue={false} min={0} max={TIMELINE.length - 1} step={1} value={i} onChange={setI} size="md" restFrost={0} color="#6b6b70" />
+        {/* 目盛りの点。ガラスの玉の中心は、両端で 16.5px 内側に止まるので、点も同じ範囲に置く */}
+        <div className="relative -mt-1 h-3" aria-hidden>
+          {TIMELINE.map((x, k) => (
+            <span key={x.year} className="absolute top-0 size-1 -translate-x-1/2 rounded-full bg-neutral-900/20" style={{ left: `clamp(16.5px, ${(k / (TIMELINE.length - 1)) * 100}%, calc(100% - 16.5px))` }} />
+          ))}
+        </div>
         <div className="flex justify-between text-[11px] text-neutral-500 tabular-nums" aria-hidden>
           {TIMELINE.map((x) => <span key={x.year}>{x.short ?? (x.year === '学生のころ' ? (lang === 'ja' ? '学生' : 'Uni') : x.year.slice(2))}</span>)}
         </div>
