@@ -24,6 +24,25 @@ body {
 }
 
 /* ---------- あいさつ ---------- */
+/* 文字の形（SVG）で型抜きした、虹色のグラデーション。色がゆっくり流れつづける */
+.hello-word.hello-ink {
+  display: block;
+  background: linear-gradient(100deg, #ff8a3d, #ff4f93, #b05cff, #4d8dff, #2fd5c4, #7be34f, #ffd23f, #ff8a3d);
+  background-size: 300% 100%;
+  -webkit-mask: var(--mask) center / contain no-repeat;
+  mask: var(--mask) center / contain no-repeat;
+  animation: hello-in 2.6s var(--ease-out) both, hello-flow 9s linear infinite;
+}
+.hello-word.hello-ink.hold {
+  animation: hello-hold 1s var(--ease-out) both, hello-flow 9s linear infinite;
+}
+@keyframes hello-flow {
+  from { background-position: 0% 0; }
+  to { background-position: -300% 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hello-word.hello-ink, .hello-word.hello-ink.hold { animation: none; }
+}
 .hello-word {
   animation: hello-in 2.6s var(--ease-out) both;
 }

@@ -148,15 +148,14 @@ export function Hello({ onDone }: { onDone: () => void }) {
 
       <div className="relative flex h-full flex-col items-center justify-center px-6">
         <h1 className="sr-only">Dan Akiyama（Akihiro Matsuyama、あきどん）のページ</h1>
-        {/* 文字は画像（輪郭の SVG）にしてある。フォントに頼らないので、どのブラウザでも同じ書体で見える */}
-        <img
+        {/* 文字は画像（輪郭の SVG）にしてある。フォントに頼らないので、どのブラウザでも同じ書体で見える。
+            色は、その画像で型抜きした虹色のグラデーション（ゆっくり流れる） */}
+        <span
           key={looped ? 'hold' : i}
-          src={`/greetings/${key}.svg`}
-          alt=""
+          role="presentation"
           aria-hidden
-          draggable={false}
-          className={`hello-word max-w-full select-none text-[clamp(56px,14vw,168px)] ${looped ? 'hold' : ''}`}
-          style={{ width: `${size.w}em`, height: `${size.h}em` }}
+          className={`hello-word hello-ink max-w-full text-[clamp(56px,14vw,168px)] ${looped ? 'hold' : ''}`}
+          style={{ width: `${size.w}em`, height: `${size.h}em`, ['--mask' as string]: `url(/greetings/${key}.svg)` }}
         />
         <p className="rise mt-8 text-center text-[15px] text-white/70" style={{ ['--d' as string]: '400ms' }}>
           Dan Akiyama · Akihiro Matsuyama
