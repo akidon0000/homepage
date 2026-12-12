@@ -29,6 +29,7 @@ make setup
 | [wiki-git](.apm/skills/wiki-git/SKILL.md) | ブランチ、コミット、PR の決まりと、コミットの前に流す検証 |
 | [wiki-repo](.apm/skills/wiki-repo/SKILL.md) | リポジトリの構成、フォルダの名前、記録の基準、スキルの足し方 |
 | [wiki-design](.apm/skills/wiki-design/SKILL.md) | ページの見た目と文言の決まり、検査の流し方 |
+| [update-reach](.apm/skills/update-reach/SKILL.md) | 登壇と記事の反響の数字を集め直して `reach.json` を更新する（定期実行向け） |
 | [auto-create-documentation](.apm/skills/auto-create-documentation/SKILL.md) | 変更のあと、判断と手順をどこに残すかを決めて書く |
 | [auto-create-pr](.apm/skills/auto-create-pr/SKILL.md) | コミット、push、PR の作成をまとめて行う |
 

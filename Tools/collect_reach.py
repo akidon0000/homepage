@@ -33,17 +33,24 @@ def urls() -> list[str]:
 
 
 def main() -> None:
+    # 取れなかった行は、前の値を残す（一時的な失敗で数字が消えないように）
+    old: dict[str, dict[str, int]] = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
     result: dict[str, dict[str, int]] = {}
     for u in urls():
         row: dict[str, int] = {}
         m = re.match(r"https://note\.com/[^/]+/n/(\w+)", u)
         if m:
             d = get_json(f"https://note.com/api/v3/notes/{m.group(1)}")
-            likes = (d or {}).get("data", {}).get("like_count")
-            if likes:
-                row["likes"] = likes
+            if d is None:
+                if "likes" in old.get(u, {}):
+                    row["likes"] = old[u]["likes"]
+            elif d.get("data", {}).get("like_count"):
+                row["likes"] = d["data"]["like_count"]
         b = get_json("https://bookmark.hatenaapis.com/count/entry?url=" + urllib.parse.quote(u, safe=""))
-        if b:
+        if b is None:
+            if "bookmarks" in old.get(u, {}):
+                row["bookmarks"] = old[u]["bookmarks"]
+        elif int(b) > 0:
             row["bookmarks"] = int(b)
         if row:
             result[u] = row
