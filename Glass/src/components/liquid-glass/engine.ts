@@ -171,6 +171,8 @@ export type GlassLens = {
     /** Falloff of the bend from the rim inwards, an exponent [1.6]; × how far in it reaches [1]. */
     bendCurve?: number
     bendDepth?: number
+    /** LOCAL PATCH (not upstream): radial bend only — within this many CSS px of the rim, show what lies outside the rim, mirrored across it (the picture flips); deeper, show it as it is. 0 = off. */
+    fold?: number
     /** Saturation of what shows through [1]; × the frost at the rim [1]. */
     saturation?: number
     frostEdge?: number
@@ -923,7 +925,7 @@ uniform vec4 uOutline;
 uniform float uOutlineWidth;
 uniform sampler2D uBack, uFront;
 uniform float uTextured, uRefract, uMag, uDisp, uBlurCenter, uBlurEdge, uBlurShift, uFrost, uFrostBlur, uFrostMix;
-uniform float uFrostEdge, uSaturation, uBendCurve, uEdgeBand;
+uniform float uFrostEdge, uSaturation, uBendCurve, uEdgeBand, uFold;
 uniform vec2 uRadial;
 uniform vec4 uBezel;
 uniform float uBezelShine;
@@ -1100,6 +1102,14 @@ float radialRatio(float d) {
 }
 // d = shape(q): the caller has it already.
 vec2 radialBend(vec2 q, float d) {
+  // LOCAL PATCH: fold. Within uFold of the rim, read the picture mirrored across the rim; deeper, untouched.
+  if (uFold > 0.0) {
+    float t = -d;
+    if (t < 0.0 || t > uFold) return vec2(0.0);
+    float e = 0.5 * uCssPx;
+    vec2 n = vec2(shape(q + vec2(e, 0.0)) - shape(q - vec2(e, 0.0)), shape(q + vec2(0.0, e)) - shape(q - vec2(0.0, e)));
+    return n / max(length(n), 1e-4) * 2.0 * t;
+  }
   vec2 c = q - vec2(uBodyX, 0.0);
   float k = pow(radialRatio(d), uBendCurve) * smoothstep(1.5 * uCssPx, -0.5 * uCssPx, d);
   return -c / max(length(c), 1e-4) * k * uRadial;
@@ -2631,6 +2641,7 @@ function createEngine(): GlassEngine | null {
     set('uFall', Math.max(0.05, MIRROR.fall))
     set('uUnder', Math.max(0, MIRROR.under), Math.max(MIRROR.under + 1e-3, MIRROR.underFull))
     set('uBendCurve', Math.max(0.05, k.bendCurve ?? 1.6))
+    set('uFold', Math.max(0, k.fold ?? 0) / unit)
     set('uEdgeBand', 0.35 * Math.max(0.05, k.bendDepth ?? 1))
     set('uSaturation', Math.max(0, k.saturation ?? 1))
     set('uFrostEdge', Math.max(0.05, k.frostEdge ?? 1))
