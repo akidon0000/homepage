@@ -342,29 +342,30 @@ function Make({ lang }: { lang: Lang }) {
         <p className="mt-1 text-[14px] text-neutral-600">{t.makeHint}</p>
       </div>
       <ul className="-mx-4 grid snap-x snap-mandatory auto-cols-[78%] grid-flow-col grid-rows-1 gap-3 overflow-x-auto overscroll-x-contain scroll-pl-4 px-4 pb-2 [scrollbar-width:none] sm:-mx-8 sm:auto-cols-[300px] sm:scroll-pl-8 sm:px-8 [&::-webkit-scrollbar]:hidden">
-        {TOOLS.map((tool) => (
+        {TOOLS.map((tool) => {
+          const Tag = (tool.href ? 'a' : 'div') as 'a' // リンクが無いものは、押せない面にする
+          return (
           <li key={tool.id} className="snap-start">
-            <a
-              href={tool.href}
-              target="_blank"
-              rel="noopener"
-              aria-label={`${tool.name}、${tool.kind}。${tool.text[lang]}`}
-              className="group flex h-[340px] flex-col justify-between rounded-[28px] bg-white/80 p-6 backdrop-blur transition-transform duration-300 hover:-translate-y-0.5 focus-visible:ring-4 focus-visible:ring-[#3291FF] focus-visible:outline-none"
+            <Tag
+              {...(tool.href ? { href: tool.href, target: '_blank', rel: 'noopener', 'aria-label': `${tool.name}、${tool.kind}。${tool.text[lang]}` } : {})}
+              className={`group flex h-[340px] flex-col justify-between rounded-[28px] bg-white/80 p-6 backdrop-blur transition-transform duration-300 focus-visible:ring-4 focus-visible:ring-[#3291FF] focus-visible:outline-none ${tool.href ? 'hover:-translate-y-0.5' : ''}`}
             >
               <div>
                 <p className="text-[12px] font-semibold tracking-wide text-[#0a6cff]">{tool.kind}</p>
                 <p className="mt-1 text-[30px] leading-[1.1] font-semibold tracking-tight break-words">{tool.name}</p>
                 <p className="mt-3 text-[16px] leading-snug text-neutral-600">{tool.text[lang]}</p>
               </div>
-              <span className="flex items-center justify-between text-[14px] font-medium text-[#0a6cff]">
-                {tool.cta?.[lang] ?? t.github}
-                <span className="grid size-9 place-items-center rounded-full bg-neutral-900 text-white transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden>
-                  <HugeiconsIcon icon={ArrowRight01Icon} size={18} />
+              {tool.href && (
+                <span className="flex items-center justify-between text-[14px] font-medium text-[#0a6cff]">
+                  {tool.cta?.[lang] ?? t.github}
+                  <span className="grid size-9 place-items-center rounded-full bg-neutral-900 text-white transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden>
+                    <HugeiconsIcon icon={ArrowRight01Icon} size={18} />
+                  </span>
                 </span>
-              </span>
-            </a>
+              )}
+            </Tag>
           </li>
-        ))}
+        )})}
       </ul>
     </div>
   )

@@ -146,12 +146,13 @@ export const VOICES: { id: VoiceGroup; items: Item[] }[] = [
   },
 ]
 
-export type Tool = { id: string; name: string; kind: string; text: Record<Lang, string>; detail: Record<Lang, string>; href: string; cta?: Record<Lang, string> }
+export type Tool = { id: string; name: string; kind: string; text: Record<Lang, string>; detail: Record<Lang, string>; href?: string; cta?: Record<Lang, string> }
 export const TOOLS: Tool[] = [
   { id: 'ax', name: 'AXSimulator', kind: 'macOS',
     text: { ja: 'VoiceOver の読み上げ順を、シミュレーターに重ねて見せる。', en: 'Overlays the VoiceOver reading order on the Simulator.' },
     detail: { ja: '読み上げの順番がずれていても、実機を持たずに気づけます。アクセシビリティを学ぶなかで作りました。', en: 'You can spot a wrong reading order without a device. I made it while learning accessibility.' },
-    href: 'https://github.com/akidon0000/ax-simulator' },
+    // リポジトリが非公開なので、リンクは付けない（公開したら href を足す）
+  },
   { id: 'pip', name: 'pip-awake', kind: 'iOS',
     text: { ja: 'PiP で、iPhone の画面を点けたままにする。', en: 'Keeps the iPhone screen on with Picture in Picture.' },
     detail: { ja: '業務用の iPhone は、自動ロックが 1 分に固定されていることがあります。iOS は動画の再生中は画面を消さないので、経過時間と給電状況を映した映像を PiP で流し続けます。長時間の効果は、まだ確かめていません。', en: 'Work iPhones can have auto-lock fixed at one minute. iOS keeps the screen on while a video plays, so this keeps a clock video running in Picture in Picture. I have not yet confirmed the effect over long runs.' },
