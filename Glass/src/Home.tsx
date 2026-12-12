@@ -152,7 +152,7 @@ export function Home({ entering, onReplay }: { entering: boolean; onReplay: () =
           <Make lang={lang} />
         </section>
         <section id={ID.trip} aria-label={t.tabs.trip} className="scroll-mt-24 py-6 sm:py-10">
-          <Trips lang={lang} active />
+          <Trips lang={lang} />
         </section>
       </main>
 
@@ -396,52 +396,61 @@ function Make({ lang }: { lang: Lang }) {
   )
 }
 
-/* ---------- 旅（つまみで写真の列を動かす） ---------- */
-const PHOTO_W = 300
-const GAP = 16
-function Trips({ lang, active }: { lang: Lang; active: boolean }) {
+/* ---------- 旅（X に投稿した写真のフォトライブラリ） ---------- */
+// 新しい順に並べる。タップすると大きく開き、左右の矢印かキーで前後の写真へ移れる。
+const LIBRARY = [...TRIPS].sort((a, b) => b.date.localeCompare(a.date))
+function Trips({ lang }: { lang: Lang }) {
   const t = UI[lang]
-  const [v, setV] = useState(TRIPS.length - 1)
-  const [w, setW] = useState(1000)
+  const [open, setOpen] = useState<number | null>(null)
+  const step = (d: number) => setOpen((o) => (o === null ? o : Math.min(LIBRARY.length - 1, Math.max(0, o + d))))
   useEffect(() => {
-    const on = () => setW(Math.min(window.innerWidth - 32, 1152 - 64))
-    on(); window.addEventListener('resize', on); return () => window.removeEventListener('resize', on)
-  }, [])
-  const full = TRIPS.length * (PHOTO_W + GAP) - GAP
-  const offset = useMemo(() => Math.max(0, Math.min(full - w, v * (PHOTO_W + GAP) - (w - PHOTO_W) / 2)), [v, w, full])
-  const trip = TRIPS[v]
+    if (open === null) return
+    const on = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpen(null)
+      if (e.key === 'ArrowLeft') step(-1)
+      if (e.key === 'ArrowRight') step(1)
+    }
+    window.addEventListener('keydown', on)
+    return () => window.removeEventListener('keydown', on)
+  }, [open])
+  const cur = open === null ? null : LIBRARY[open]
   return (
-    <div className="space-y-5">
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <h2 className="text-[22px] font-semibold tracking-tight">{t.trip}</h2>
-          <p className="mt-1 text-[14px] text-neutral-600">{t.tripHint}</p>
-        </div>
-        <div className="w-full sm:max-w-sm">
-          <RangeSlider theme="light" label={trip.date} showValue={false} min={0} max={TRIPS.length - 1} step={1} value={v} onChange={setV} size="lg" color={ACCENT} />
-        </div>
+    <div className="space-y-4">
+      <div>
+        <h2 className="text-[22px] font-semibold tracking-tight">{t.trip}</h2>
+        <p className="mt-1 text-[14px] text-neutral-600">{t.tripHint}</p>
       </div>
-
-      <div className="relative overflow-clip rounded-[36px]">
-        <ul data-tone="mixed" className="track flex gap-4" style={{ transform: `translateX(${-offset}px)` }} aria-label={t.trip}>
-          {TRIPS.map((x, n) => (
-            <li key={x.photo + n} className="shrink-0" style={{ width: PHOTO_W }}>
-              <button type="button" onClick={() => setV(n)} tabIndex={active ? 0 : -1} aria-label={`${x.place[lang]}、${x.date}`} aria-current={n === v} className="block w-full rounded-[28px] focus-visible:ring-4 focus-visible:ring-[#3291FF] focus-visible:outline-none">
-                <img src={x.photo} alt="" loading="lazy" className={`h-[380px] w-full rounded-[28px] object-cover transition duration-500 ${n === v ? 'scale-100 opacity-100' : 'scale-[.94] opacity-60'}`} />
+      <div className="rounded-[28px] bg-white/75 p-2 backdrop-blur sm:p-3">
+        <ul className="grid grid-cols-3 gap-0.5 overflow-hidden rounded-[20px] sm:grid-cols-4 lg:grid-cols-5">
+          {LIBRARY.map((x, n) => (
+            <li key={x.photo + n} className="relative">
+              <button type="button" onClick={() => setOpen(n)} aria-label={`${x.place[lang]}、${x.date}`} className="group block aspect-square w-full overflow-hidden focus-visible:ring-4 focus-visible:ring-[#3291FF] focus-visible:outline-none focus-visible:ring-inset">
+                <img src={x.photo} alt="" loading="lazy" data-tone="mixed" className="size-full object-cover transition duration-300 group-hover:scale-105" />
+                <span className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/45 to-transparent px-2 pt-6 pb-1.5 text-left text-[11px] text-white tabular-nums">{x.date.slice(2)}</span>
               </button>
             </li>
           ))}
         </ul>
-        <div className="pointer-events-none absolute inset-x-4 bottom-4 flex justify-center sm:inset-x-auto sm:left-6">
-          <GlassCard className="pointer-events-auto w-full max-w-xs rounded-[24px] px-5 py-4">
-            <div key={v} className="swap">
-              <p className="text-[12px] text-neutral-600 tabular-nums">{trip.date}</p>
-              <p className="text-[20px] font-semibold tracking-tight">{trip.place[lang]}</p>
-              <a href={trip.href} target="_blank" rel="noopener" className="mt-1 inline-block text-[14px] text-[#0a6cff] underline-offset-2 hover:underline">{trip.note[lang]} ›</a>
-            </div>
-          </GlassCard>
-        </div>
       </div>
+
+      {cur && open !== null && (
+        <div role="dialog" aria-modal="true" aria-label={cur.place[lang]} className="fixed inset-0 z-50 grid place-items-center bg-black/60 p-4 backdrop-blur-md" onClick={() => setOpen(null)}>
+          <div key={open} className="swap relative w-full max-w-xl overflow-hidden rounded-[28px] bg-white shadow-2xl" onClick={(e) => e.stopPropagation()}>
+            <img src={cur.photo} alt={cur.place[lang]} className="max-h-[62vh] w-full bg-neutral-100 object-contain" />
+            <div className="p-5">
+              <p className="text-[12px] text-neutral-500 tabular-nums">{cur.date}</p>
+              <p className="text-[20px] font-semibold tracking-tight">{cur.place[lang]}</p>
+              <a href={cur.href} target="_blank" rel="noopener" className="mt-1 inline-block text-[14px] text-[#0a6cff] underline-offset-2 hover:underline">{cur.note[lang]} ›</a>
+            </div>
+            <button type="button" aria-label={lang === 'ja' ? '閉じる' : 'Close'} onClick={() => setOpen(null)} className="absolute top-3 right-3 grid size-9 place-items-center rounded-full bg-white/85 text-lg shadow backdrop-blur">×</button>
+            {([-1, 1] as const).map((d) => (
+              <button key={d} type="button" aria-label={d < 0 ? (lang === 'ja' ? '新しい写真' : 'Newer') : (lang === 'ja' ? '古い写真' : 'Older')} disabled={open + d < 0 || open + d > LIBRARY.length - 1} onClick={() => step(d)} className={`absolute top-[30vh] grid size-10 -translate-y-1/2 place-items-center rounded-full bg-white/85 shadow backdrop-blur transition active:scale-90 disabled:pointer-events-none disabled:opacity-0 ${d < 0 ? 'left-3' : 'right-3'}`}>
+                <HugeiconsIcon icon={d < 0 ? ArrowLeft01Icon : ArrowRight01Icon} size={20} />
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
     </div>
   )
 }
