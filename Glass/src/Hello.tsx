@@ -145,6 +145,17 @@ export function Hello({ onDone }: { onDone: () => void }) {
         <h1 className="sr-only">Dan Akiyama（Akihiro Matsuyama、あきどん）のページ</h1>
         {/* 文字は輪郭の図形（SVG）にしてある。フォントも画像も読み込まないので、どのブラウザでも同じ書体で見える */}
         {/* 枠の高さは、どの言語でも同じ（いちばん高い図形に合わせる）。言語が替わっても、下の名前が動かない */}
+        {/* 色の流れは、言語が替わっても止まらないよう、言語ごとに 1 つずつ、つねに置いておく（文字の側に置くと、替わるたびに 0 から始まって遅れて見える） */}
+        <svg width="0" height="0" className="absolute" aria-hidden>
+          <defs>
+            {GREETINGS.map((g) => (
+              <linearGradient key={g.lang} id={`hello-ink-${g.lang}`} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2={GREETING_SHAPE[g.lang].vw} y2="0" spreadMethod="repeat">
+                {INK.map((c, k) => <stop key={k} offset={k / (INK.length - 1)} stopColor={c} />)}
+                <animateTransform attributeName="gradientTransform" type="translate" from="0 0" to={`${GREETING_SHAPE[g.lang].vw} 0`} dur="4s" repeatCount="indefinite" />
+              </linearGradient>
+            ))}
+          </defs>
+        </svg>
         <div className="grid place-items-center text-[clamp(56px,14vw,168px)]" style={{ height: `${Math.max(...Object.values(GREETING_SHAPE).map((v) => v.h))}em` }}>
           <svg
             key={i}
@@ -154,14 +165,7 @@ export function Hello({ onDone }: { onDone: () => void }) {
             className="hello-word max-w-full"
             style={{ width: `${shape.w}em`, height: `${shape.h}em` }}
           >
-            <defs>
-              {/* 色は、文字の幅で一周する。幅ぶん動かすと、元の色に戻る（つなぎ目が出ない） */}
-              <linearGradient id="hello-ink" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2={shape.vw} y2="0" spreadMethod="repeat">
-                {INK.map((c, k) => <stop key={k} offset={k / (INK.length - 1)} stopColor={c} />)}
-                <animateTransform attributeName="gradientTransform" type="translate" from="0 0" to={`${shape.vw} 0`} dur="4s" repeatCount="indefinite" />
-              </linearGradient>
-            </defs>
-            <path d={shape.d} fill="url(#hello-ink)" />
+            <path d={shape.d} fill={`url(#hello-ink-${GREETINGS[i].lang})`} />
           </svg>
         </div>
         <p className="rise mt-8 text-center text-[15px] text-white/70" style={{ ['--d' as string]: '400ms' }}>
