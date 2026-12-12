@@ -1,5 +1,5 @@
 import { HugeiconsIcon } from '@hugeicons/react'
-import { Airplane01Icon, ArrowLeft01Icon, ArrowRight01Icon, Calendar01Icon, Coffee01Icon, Github01Icon, HammerIcon, UserIcon } from '@hugeicons/core-free-icons'
+import { Airplane01Icon, ArrowLeft01Icon, ArrowRight01Icon, Calendar01Icon, Coffee02Icon, Github01Icon, HammerIcon, UserIcon } from '@hugeicons/core-free-icons'
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from 'react'
 
 import { GlassBadge, GlassButton, GlassButtonGroup, GlassButtonGroupItem, GlassCard, GlassLayer, GlassLens, type GlassOptics, GlassSlideToConfirm } from '@/components/liquid-glass'
@@ -131,7 +131,7 @@ export function Home({ entering }: { entering: boolean }) {
           <div {...e(2)} className={`${e(2).className} ml-auto flex items-center gap-2`}>
             <GlassButton asChild className="w-10 !px-0" aria-label={lang === 'ja' ? 'コーヒーをおごる（GitHub Sponsors）' : 'Buy me a coffee (GitHub Sponsors)'}>
               <a href={LINKS.sponsors} target="_blank" rel="noopener" aria-label={lang === 'ja' ? 'コーヒーをおごる（GitHub Sponsors）' : 'Buy me a coffee (GitHub Sponsors)'}>
-                <HugeiconsIcon icon={Coffee01Icon} />
+                <HugeiconsIcon icon={Coffee02Icon} />
               </a>
             </GlassButton>
             {spot === 'a' && toggle}
