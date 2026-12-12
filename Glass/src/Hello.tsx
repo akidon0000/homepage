@@ -51,7 +51,7 @@ function RoundSlide({ label, onConfirm }: { label: string; onConfirm: () => void
       aria-valuemin={0}
       aria-valuemax={100}
       aria-valuenow={0}
-      className="relative h-14 w-full cursor-grab touch-pan-y overflow-hidden rounded-2xl bg-white/10 ring-1 ring-white/20 backdrop-blur-xl select-none focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:outline-none"
+      className="relative h-14 w-full cursor-grab touch-pan-y overflow-hidden rounded-full bg-white/10 ring-1 ring-white/20 backdrop-blur-xl select-none focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:outline-none"
       onPointerDown={(e) => {
         if (done.current) return
         e.currentTarget.setPointerCapture(e.pointerId)
