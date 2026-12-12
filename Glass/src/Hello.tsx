@@ -15,7 +15,7 @@ function RoundSlide({ label, onConfirm }: { label: string; onConfirm: () => void
   const track = useRef<HTMLDivElement>(null)
   const thumb = useRef<HTMLSpanElement>(null)
   const text = useRef<HTMLSpanElement>(null)
-  const drag = useRef<{ x: number; at: number } | null>(null)
+  const drag = useRef<{ x: number; at: number; moved: boolean } | null>(null)
   const done = useRef(false)
   const POS = useRef(0)
 
@@ -34,9 +34,28 @@ function RoundSlide({ label, onConfirm }: { label: string; onConfirm: () => void
     move(1)
     onConfirm()
   }
+  // タップやキーでは、つまみがゆっくり動き出し、だんだん速くなって右端へ行く
+  const glide = () => {
+    if (done.current) return
+    done.current = true
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches
+    const from = POS.current
+    const ms = still ? 0 : 1300 * (1 - from)
+    const t0 = performance.now()
+    const tick = (now: number) => {
+      const k = ms ? Math.min(1, (now - t0) / ms) : 1
+      move(from + (1 - from) * k ** 2.6)
+      if (k < 1) requestAnimationFrame(tick)
+      else onConfirm()
+    }
+    thumb.current!.style.transition = ''
+    requestAnimationFrame(tick)
+  }
   const release = () => {
     if (!drag.current) return
+    const { moved } = drag.current
     drag.current = null
+    if (!moved) return glide()
     if (POS.current >= 0.9) return finish()
     thumb.current!.style.transition = 'transform .35s var(--ease-out)'
     text.current!.style.transition = 'opacity .35s var(--ease-out)'
@@ -58,17 +77,18 @@ function RoundSlide({ label, onConfirm }: { label: string; onConfirm: () => void
         e.currentTarget.setPointerCapture(e.pointerId)
         thumb.current!.style.transition = ''
         text.current!.style.transition = ''
-        drag.current = { x: e.clientX, at: POS.current }
+        drag.current = { x: e.clientX, at: POS.current, moved: false }
       }}
       onPointerMove={(e) => {
         if (!drag.current || done.current) return
+        if (Math.abs(e.clientX - drag.current.x) > 6) drag.current.moved = true
         move(Math.min(1, Math.max(0, drag.current.at + (e.clientX - drag.current.x) / travel())))
       }}
       onPointerUp={release}
       onPointerCancel={release}
       onKeyDown={(e) => {
         if (done.current) return
-        if (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowRight') { e.preventDefault(); finish() }
+        if (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowRight') { e.preventDefault(); glide() }
       }}
     >
       <span ref={text} className="absolute inset-0 flex items-center justify-center pl-12 text-[15px] font-medium text-white/80">
@@ -125,10 +145,6 @@ export function Hello({ onDone }: { onDone: () => void }) {
         <span style={{ right: '-15%', top: '10%', width: '55vw', height: '55vw', background: 'radial-gradient(circle, rgba(10,108,255,.38), transparent 62%)', ['--dx' as string]: '-10vw', ['--dy' as string]: '6vh' }} />
         <span style={{ left: '20%', bottom: '-30%', width: '70vw', height: '70vw', background: 'radial-gradient(circle, rgba(50,145,255,.28), transparent 62%)', ['--dx' as string]: '6vw', ['--dy' as string]: '-10vh' }} />
       </div>
-
-      <button type="button" onClick={onDone} className="absolute top-5 right-5 z-10 rounded-full px-4 py-2 text-sm text-white/60 hover:text-white focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:outline-none">
-        スキップ
-      </button>
 
       <div className="relative flex h-full flex-col items-center justify-center px-6">
         <h1 className="sr-only">Dan Akiyama（Akihiro Matsuyama、あきどん）のページ</h1>
