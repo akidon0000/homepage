@@ -9,6 +9,7 @@ import { Switch } from '@/components/liquid-glass/controls/Switch'
 import { FILLED_TAB_ICON } from './TabIcons'
 import { ACCENT, SWITCH_ON } from './theme'
 import reach from './reach.json'
+import photoData from './photos.json'
 import { ABOUT, LINKS, PROFILE, TIMELINE, TOOLS, TRIPS, UI, VOICES, type Lang } from './content'
 
 export type Tab = 'me' | 'work' | 'make' | 'trip'
@@ -382,12 +383,19 @@ function Make({ lang }: { lang: Lang }) {
 }
 
 /* ---------- 旅（X に投稿した写真のフォトライブラリ） ---------- */
-// 新しい順に並べる。タップすると大きく開き、左右の矢印かキーで前後の写真へ移れる。
-const LIBRARY = [...TRIPS].sort((a, b) => b.date.localeCompare(a.date))
+// 写真は X の自分の投稿から集めたもの（Glass/src/photos.json、[投稿の id, 日付, 画像の id]、新しい順）。
+// 3 行の格子を縦の列で並べ、横にそのままスクロールできる。3 列ごとに止まるので、見た目は 3×3 のページになる。
+const PHOTOS = photoData as [string, string, string][]
+const PER_PAGE = 9
+const thumb = (m: string, size: 'small' | 'large') => `https://pbs.twimg.com/media/${m}?format=jpg&name=${size}`
 function Trips({ lang }: { lang: Lang }) {
   const t = UI[lang]
   const [open, setOpen] = useState<number | null>(null)
-  const step = (d: number) => setOpen((o) => (o === null ? o : Math.min(LIBRARY.length - 1, Math.max(0, o + d))))
+  const [page, setPage] = useState(0)
+  const rail = useRef<HTMLUListElement>(null)
+  const pages = Math.ceil(PHOTOS.length / PER_PAGE)
+  const slide = (d: number) => { const r = rail.current; if (r) r.scrollBy({ left: d * r.clientWidth, behavior: 'smooth' }) }
+  const step = (d: number) => setOpen((o) => (o === null ? o : Math.min(PHOTOS.length - 1, Math.max(0, o + d))))
   useEffect(() => {
     if (open === null) return
     const on = (e: KeyboardEvent) => {
@@ -398,38 +406,50 @@ function Trips({ lang }: { lang: Lang }) {
     window.addEventListener('keydown', on)
     return () => window.removeEventListener('keydown', on)
   }, [open])
-  const cur = open === null ? null : LIBRARY[open]
+  const cur = open === null ? null : PHOTOS[open]
+  const day = (d: string) => d.replaceAll('-', '/')
   return (
     <div className="space-y-4">
       <div>
         <h2 className="text-[22px] font-semibold tracking-tight">{t.trip}</h2>
         <p className="mt-1 text-[14px] text-neutral-600">{t.tripHint}</p>
       </div>
-      <div className="rounded-[28px] bg-white/75 p-2 backdrop-blur sm:p-3">
-        <ul className="grid grid-cols-3 gap-0.5 overflow-hidden rounded-[20px] sm:grid-cols-4 lg:grid-cols-5">
-          {LIBRARY.map((x, n) => (
-            <li key={x.photo + n} className="relative">
-              <button type="button" onClick={() => setOpen(n)} aria-label={`${x.place[lang]}、${x.date}`} className="group block aspect-square w-full overflow-hidden focus-visible:ring-4 focus-visible:ring-[#3291FF] focus-visible:outline-none focus-visible:ring-inset">
-                <img src={x.photo} alt="" loading="lazy" data-tone="mixed" className="size-full object-cover transition duration-300 group-hover:scale-105" />
-                <span className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/45 to-transparent px-2 pt-6 pb-1.5 text-left text-[11px] text-white tabular-nums">{x.date.slice(2)}</span>
-              </button>
-            </li>
+      <div className="mx-auto max-w-[560px] rounded-[28px] bg-white/75 p-2 backdrop-blur sm:p-3">
+        <div className="relative">
+          <ul
+            ref={rail}
+            onScroll={(e) => setPage(Math.round(e.currentTarget.scrollLeft / e.currentTarget.clientWidth))}
+            className="grid snap-x snap-mandatory auto-cols-[calc((100%-4px)/3)] grid-flow-col grid-rows-3 gap-0.5 overflow-x-auto overscroll-x-contain rounded-[20px] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            aria-label={t.trip}
+          >
+            {PHOTOS.map(([post, date, media], n) => (
+              <li key={media} className={`aspect-square ${n % 3 === 0 ? 'snap-start' : ''}`}>
+                <button type="button" onClick={() => setOpen(n)} aria-label={day(date)} className="group block size-full overflow-hidden focus-visible:ring-4 focus-visible:ring-[#3291FF] focus-visible:outline-none focus-visible:ring-inset">
+                  <img src={thumb(media, 'small')} alt="" loading="lazy" decoding="async" data-tone="mixed" className="size-full object-cover transition duration-300 group-hover:scale-105" />
+                </button>
+              </li>
+            ))}
+          </ul>
+          {([-1, 1] as const).map((d) => (
+            <button key={d} type="button" aria-label={d < 0 ? (lang === 'ja' ? '前の写真' : 'Previous') : (lang === 'ja' ? '次の写真' : 'Next')} disabled={d < 0 ? page <= 0 : page >= pages - 1} onClick={() => slide(d)} className={`absolute top-1/2 hidden size-9 -translate-y-1/2 place-items-center rounded-full bg-white/85 shadow backdrop-blur transition disabled:pointer-events-none disabled:opacity-0 sm:grid ${d < 0 ? 'left-2' : 'right-2'}`}>
+              <HugeiconsIcon icon={d < 0 ? ArrowLeft01Icon : ArrowRight01Icon} size={18} />
+            </button>
           ))}
-        </ul>
+        </div>
+        <p className="pt-2 text-center text-[12px] text-neutral-500 tabular-nums" aria-hidden>{Math.min(page + 1, pages)} / {pages}</p>
       </div>
 
       {cur && open !== null && (
-        <div role="dialog" aria-modal="true" aria-label={cur.place[lang]} className="fixed inset-0 z-50 grid place-items-center bg-black/60 p-4 backdrop-blur-md" onClick={() => setOpen(null)}>
+        <div role="dialog" aria-modal="true" aria-label={day(cur[1])} className="fixed inset-0 z-50 grid place-items-center bg-black/60 p-4 backdrop-blur-md" onClick={() => setOpen(null)}>
           <div key={open} className="swap relative w-full max-w-xl overflow-hidden rounded-[28px] bg-white shadow-2xl" onClick={(e) => e.stopPropagation()}>
-            <img src={cur.photo} alt={cur.place[lang]} className="max-h-[62vh] w-full bg-neutral-100 object-contain" />
-            <div className="p-5">
-              <p className="text-[12px] text-neutral-500 tabular-nums">{cur.date}</p>
-              <p className="text-[20px] font-semibold tracking-tight">{cur.place[lang]}</p>
-              <a href={cur.href} target="_blank" rel="noopener" className="mt-1 inline-block text-[14px] text-[#0a6cff] underline-offset-2 hover:underline">{cur.note[lang]} ›</a>
+            <img src={thumb(cur[2], 'large')} alt="" className="max-h-[66vh] w-full bg-neutral-100 object-contain" />
+            <div className="flex items-center justify-between gap-3 p-4">
+              <p className="text-[14px] text-neutral-600 tabular-nums">{day(cur[1])}</p>
+              <a href={`https://x.com/${LINKS.x.split('/').pop()}/status/${cur[0]}`} target="_blank" rel="noopener" className="text-[14px] text-[#0a6cff] underline-offset-2 hover:underline">{lang === 'ja' ? 'X の投稿を見る' : 'View on X'} ›</a>
             </div>
             <button type="button" aria-label={lang === 'ja' ? '閉じる' : 'Close'} onClick={() => setOpen(null)} className="absolute top-3 right-3 grid size-9 place-items-center rounded-full bg-white/85 text-lg shadow backdrop-blur">×</button>
             {([-1, 1] as const).map((d) => (
-              <button key={d} type="button" aria-label={d < 0 ? (lang === 'ja' ? '新しい写真' : 'Newer') : (lang === 'ja' ? '古い写真' : 'Older')} disabled={open + d < 0 || open + d > LIBRARY.length - 1} onClick={() => step(d)} className={`absolute top-[30vh] grid size-10 -translate-y-1/2 place-items-center rounded-full bg-white/85 shadow backdrop-blur transition active:scale-90 disabled:pointer-events-none disabled:opacity-0 ${d < 0 ? 'left-3' : 'right-3'}`}>
+              <button key={d} type="button" aria-label={d < 0 ? (lang === 'ja' ? '新しい写真' : 'Newer') : (lang === 'ja' ? '古い写真' : 'Older')} disabled={open + d < 0 || open + d > PHOTOS.length - 1} onClick={() => step(d)} className={`absolute top-[30vh] grid size-10 -translate-y-1/2 place-items-center rounded-full bg-white/85 shadow backdrop-blur transition active:scale-90 disabled:pointer-events-none disabled:opacity-0 ${d < 0 ? 'left-3' : 'right-3'}`}>
                 <HugeiconsIcon icon={d < 0 ? ArrowLeft01Icon : ArrowRight01Icon} size={20} />
               </button>
             ))}
