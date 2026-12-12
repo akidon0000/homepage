@@ -134,7 +134,7 @@ export function Hello({ onDone }: { onDone: () => void }) {
           key={looped ? 'hold' : i}
           lang={looped ? 'ja' : g.lang}
           aria-hidden
-          className={`hello-word text-center font-semibold tracking-tight text-[clamp(56px,14vw,168px)] leading-none ${looped ? 'hold' : ''}`}
+          className={`hello-word text-center font-semibold text-[clamp(56px,14vw,168px)] leading-none ${looped ? 'hold' : ''}`}
         >
           {looped ? 'こんにちは' : g.text}
         </p>
