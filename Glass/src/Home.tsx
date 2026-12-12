@@ -10,7 +10,7 @@ import { FILLED_TAB_ICON } from './TabIcons'
 import { ACCENT, SWITCH_ON } from './theme'
 import reach from './reach.json'
 import photoData from './photos.json'
-import { ABOUT, LINKS, PROFILE, TIMELINE, TOOLS, TRIPS, UI, VOICES, type Lang } from './content'
+import { ABOUT, EVENTS, LINKS, PROFILE, STAFF, TIMELINE, TOOLS, TRIPS, UI, VOICES, type Duty, type Lang } from './content'
 
 export type Tab = 'me' | 'work' | 'make' | 'trip'
 // ページは縦に並べ、タブは「目次」。押すとその節へ飛び、スクロールに合わせてレンズが動く
@@ -148,6 +148,9 @@ export function Home({ entering }: { entering: boolean }) {
         </section>
         <section id="voices" aria-label={t.voices} className="scroll-mt-24 py-6 sm:py-10">
           <Voices lang={lang} />
+        </section>
+        <section id="organizing" aria-label={t.organizing} className="scroll-mt-24 py-6 sm:py-10">
+          <Organizing lang={lang} />
         </section>
         <section id={ID.make} aria-label={t.tabs.make} className="scroll-mt-24 py-6 sm:py-10">
           <Make lang={lang} />
@@ -326,6 +329,38 @@ function Voices({ lang }: { lang: Lang }) {
           {open ? t.voiceLess : `${t.voiceMore}（${rest}）`}
         </button>
       )}
+    </div>
+  )
+}
+
+/* ---------- スタッフと運営 ---------- */
+function DutyList({ title, items, lang }: { title: string; items: Duty[]; lang: Lang }) {
+  return (
+    <div>
+      <h3 className="text-[15px] font-semibold tracking-tight text-neutral-700">{title}</h3>
+      <ul className="mt-1 divide-y divide-neutral-900/10">
+        {items.map((x) => (
+          <li key={x.title}>
+            <a href={x.href} target="_blank" rel="noreferrer" className="flex items-baseline gap-4 py-3 transition-colors hover:text-[#0a6cff]">
+              <span className="w-[4.5rem] shrink-0 text-[13px] text-neutral-500 tabular-nums">{x.date.replace('-', '/')}</span>
+              <span className="min-w-0">
+                <span className="block text-[16px] leading-snug font-medium">{x.title}</span>
+                <span className="mt-0.5 block text-[12px] text-neutral-500">{x.role[lang]}</span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+function Organizing({ lang }: { lang: Lang }) {
+  const t = UI[lang]
+  return (
+    <div className="space-y-5 rounded-[28px] bg-white/75 p-5 backdrop-blur sm:p-6">
+      <h2 className="text-[22px] font-semibold tracking-tight">{t.organizing}</h2>
+      <DutyList title={t.staffTitle} items={STAFF} lang={lang} />
+      <DutyList title={t.eventsTitle} items={EVENTS} lang={lang} />
     </div>
   )
 }
