@@ -2,7 +2,7 @@ import { HugeiconsIcon } from '@hugeicons/react'
 import { Airplane01Icon, ArrowRight01Icon, Calendar01Icon, Copy01Icon, Github01Icon, HammerIcon, NewTwitterIcon, UserIcon } from '@hugeicons/core-free-icons'
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from 'react'
 
-import { GlassBadge, GlassButton, GlassButtonGroup, GlassButtonGroupItem, GlassCard, GlassLens, GlassSlideToConfirm } from '@/components/liquid-glass'
+import { GlassBadge, GlassButton, GlassButtonGroup, GlassButtonGroupItem, GlassCard, GlassLayer, GlassLens, type GlassOptics, GlassSlideToConfirm } from '@/components/liquid-glass'
 import { RangeSlider } from '@/components/liquid-glass/controls/RangeSlider'
 import { Switch } from '@/components/liquid-glass/controls/Switch'
 import { GlassToaster, toast } from '@/components/liquid-glass/glass-toast'
@@ -379,10 +379,10 @@ type IconLinkProps = { href: string; label: string; className?: string } & ({ ic
 type Tone = 'light' | 'mixed' | 'dark'
 const SKIN: Record<Tone, { bar: string; idle: string; on: string; travel: string; highlight: string }> = {
   // iOS 26 のタブバーに寄せる: 面は一枚のすりガラス。縁は細い白い線だけで、外側にぼかしの輪は付けない。選ばれた所は、ぼかさず、わずかに沈める
-  light: { bar: 'bg-white/45 shadow-[0_8px_28px_rgba(0,0,0,.13),inset_0_0_16px_rgba(255,255,255,.6),inset_0_-1px_2px_rgba(0,0,0,.07)]', idle: 'text-neutral-600 hover:text-neutral-900', on: 'text-neutral-900', travel: '[[data-glass-traveling]_&]:text-neutral-500', highlight: 'bg-[rgba(120,120,128,.16)] shadow-[inset_0_0_0_1px_rgba(255,255,255,.35)]' },
+  light: { bar: 'bg-white/45 shadow-[inset_0_0_16px_rgba(255,255,255,.6),inset_0_-1px_2px_rgba(0,0,0,.07)]', idle: 'text-neutral-600 hover:text-neutral-900', on: 'text-neutral-900', travel: '[[data-glass-traveling]_&]:text-neutral-500', highlight: 'bg-[rgba(120,120,128,.16)] shadow-[inset_0_0_0_1px_rgba(255,255,255,.35)]' },
   // 写真など、明るさがまちまちの後ろ: 白を少し濃くして、どの色の上でも読めるようにする
-  mixed: { bar: 'bg-white/60 shadow-[0_8px_28px_rgba(0,0,0,.16),inset_0_0_16px_rgba(255,255,255,.6),inset_0_-1px_2px_rgba(0,0,0,.08)]', idle: 'text-neutral-600 hover:text-neutral-900', on: 'text-neutral-900', travel: '[[data-glass-traveling]_&]:text-neutral-500', highlight: 'bg-[rgba(120,120,128,.20)] shadow-[inset_0_0_0_1px_rgba(255,255,255,.35)]' },
-  dark: { bar: 'bg-black/[.18] shadow-[0_6px_24px_rgba(0,0,0,.3)]', idle: 'text-white/70 hover:text-white', on: 'text-white', travel: '[[data-glass-traveling]_&]:text-white/60', highlight: 'bg-white/[.16]' },
+  mixed: { bar: 'bg-white/60 shadow-[inset_0_0_16px_rgba(255,255,255,.6),inset_0_-1px_2px_rgba(0,0,0,.08)]', idle: 'text-neutral-600 hover:text-neutral-900', on: 'text-neutral-900', travel: '[[data-glass-traveling]_&]:text-neutral-500', highlight: 'bg-[rgba(120,120,128,.20)] shadow-[inset_0_0_0_1px_rgba(255,255,255,.35)]' },
+  dark: { bar: 'bg-black/[.18] ', idle: 'text-white/70 hover:text-white', on: 'text-white', travel: '[[data-glass-traveling]_&]:text-white/60', highlight: 'bg-white/[.16]' },
 }
 
 /**
@@ -416,6 +416,28 @@ function useToneBehind(ref: RefObject<HTMLElement | null>): Tone {
   return tone
 }
 
+/** タブバーのガラス。録画の iOS に合わせて、後ろの絵は縁で曲がり、面は白っぽく、細い明るい縁の線が回る */
+const BAR_TINT: Record<Tone, number> = { light: 0.3, mixed: 0.45, dark: 0.2 }
+const BAR_SHADOW = '0 10px 30px rgba(0, 0, 0, 0.13)'
+const BAR_OPTICS: GlassOptics = {
+  bendMode: 'radial',
+  borderColor: '#ffffff',
+  borderAlpha: 0.7,
+  borderWidth: 1,
+  outlineAlpha: 0,
+  frostMix: 1,
+  frostEdge: 1.4,
+  saturation: 1.3,
+  refraction: 1,
+  bendDepth: 0.7,
+  bendCurve: 12,
+  dispersion: 0,
+  magnify: 0,
+  light: 0,
+  cursorLight: false,
+  shadow: 0,
+}
+
 /**
  * 下のタブバー。iOS と同じく、アイコンの下に言葉を置く縦並びにする。
  * GlassTabs は項目の高さが固定なので、自前の並びに、ガラスのレンズ（GlassLens）だけを付ける。
@@ -423,7 +445,8 @@ function useToneBehind(ref: RefObject<HTMLElement | null>): Tone {
  */
 function TabBar({ tab, go, label, t }: { tab: Tab; go: (t: Tab) => void; label: string; t: (typeof UI)[Lang] }) {
   const ref = useRef<HTMLDivElement>(null)
-  const skin = SKIN[useToneBehind(ref)]
+  const tone = useToneBehind(ref)
+  const skin = SKIN[tone]
   const move = (from: number, step: number) => {
     const next = TABS[(from + step + TABS.length) % TABS.length]
     go(next)
@@ -431,9 +454,13 @@ function TabBar({ tab, go, label, t }: { tab: Tab; go: (t: Tab) => void; label: 
   }
   return (
     <div className="relative w-full max-w-[400px]">
-      <div ref={ref} role="tablist" aria-label={label} data-glass-host="" className={`relative isolate flex w-full items-center rounded-full p-1 backdrop-blur-[6px] backdrop-brightness-[1.05] backdrop-saturate-[1.3] transition-[background-color,border-color,box-shadow] duration-300 ${skin.bar}`}>
+      {/* 面は本物のガラス（GlassLayer）。縁で後ろの絵が曲がる。描画できるまで、と WebGL2 が無いときは、CSS の面が代わりに出る */}
+      <div ref={ref} data-glass-host="" className={`relative isolate rounded-full backdrop-blur-[6px] backdrop-brightness-[1.05] backdrop-saturate-[1.3] transition-[background-color] duration-300 ${skin.bar}`}>
+        {/* ガラスの層は、入れ物の最初の子 */}
+        <GlassLayer material="clear" tint={BAR_TINT[tone]} blur={3} swell={false} optics={BAR_OPTICS} />
+        <span aria-hidden className="pointer-events-none absolute inset-0 rounded-[inherit]" style={{ zIndex: -2, boxShadow: BAR_SHADOW }} />
+        <div role="tablist" aria-label={label} data-glass-host="" className="relative isolate flex w-full items-center rounded-full p-1">
         <GlassLens value={tab} />
-        <Rim dim={skin === SKIN.dark} />
         {TABS.map((v, i) => {
           const selected = v === tab
           return (
@@ -459,28 +486,9 @@ function TabBar({ tab, go, label, t }: { tab: Tab; go: (t: Tab) => void; label: 
             </button>
           )
         })}
+        </div>
       </div>
     </div>
-  )
-}
-
-/**
- * ガラスの縁。iOS のガラスは、縁の細い明るい線で厚みを見せる。左上と右下で明るく、横の辺は弱い。
- * 縁だけを残すマスク（内側をくり抜く）に、斜めのグラデーションを敷く。ガラスのエンジンは読み飛ばす。
- */
-function Rim({ dim }: { dim: boolean }) {
-  const hole = 'linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0)'
-  return (
-    <span
-      aria-hidden
-      data-glass-skip
-      className="pointer-events-none absolute inset-0 z-10 rounded-full p-px transition-opacity duration-300"
-      style={{
-        opacity: dim ? 0.6 : 1,
-        background: 'linear-gradient(135deg, rgba(255,255,255,.95), rgba(255,255,255,.5) 30%, rgba(255,255,255,.35) 55%, rgba(255,255,255,.5) 72%, rgba(255,255,255,.9))',
-        mask: hole, WebkitMask: hole, maskComposite: 'exclude', WebkitMaskComposite: 'xor',
-      }}
-    />
   )
 }
 
