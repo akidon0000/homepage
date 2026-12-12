@@ -431,7 +431,7 @@ function TabBar({ tab, go, label, t }: { tab: Tab; go: (t: Tab) => void; label: 
   }
   return (
     <div className="relative w-full max-w-[480px]">
-      <div ref={ref} role="tablist" aria-label={label} data-glass-host="" className={`relative isolate flex w-full items-center rounded-full border p-1 backdrop-blur-[20px] backdrop-saturate-[1.8] transition-[background-color,border-color,box-shadow] duration-300 ${skin.bar}`}>
+      <div ref={ref} role="tablist" aria-label={label} data-glass-host="" className={`relative isolate flex w-full items-center rounded-full border p-1 backdrop-blur-[10px] backdrop-saturate-[1.6] transition-[background-color,border-color,box-shadow] duration-300 ${skin.bar}`}>
         <GlassLens value={tab} />
         {TABS.map((v, i) => {
           const selected = v === tab
