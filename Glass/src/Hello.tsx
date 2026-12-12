@@ -8,7 +8,7 @@ import { GREETING_SIZE } from './greetings'
 
 // 横から押し寄せる波の色（奥から手前へ: 濃い、鮮やか、明るい、淡い）
 const WAVE = ['#0b3d91', '#2f7cf6', '#8ec5ff', '#e8f3ff'] as const
-const STEP = 2600
+const STEP = 5000
 
 /** 角を丸めた長方形のスライダー。つまみを右端まで滑らせると onConfirm が呼ばれる。 */
 function RoundSlide({ label, onConfirm }: { label: string; onConfirm: () => void }) {
@@ -109,19 +109,13 @@ function RoundSlide({ label, onConfirm }: { label: string; onConfirm: () => void
  */
 export function Hello({ onDone }: { onDone: () => void }) {
   const [i, setI] = useState(0)
-  const [looped, setLooped] = useState(false)
   const slide = useRef<HTMLDivElement>(null)
 
-  // あいさつを順に出す。ひと回りしたら、最後に日本語で止まる。
+  // あいさつを 5 秒ごとに切り替え、ひと回りしたら最初に戻って、ずっと巡る。
+  // 動きを減らす設定のときは、日本語のまま動かさない。
   useEffect(() => {
-    const still = matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (still) { setLooped(true); return }
-    const id = window.setInterval(() => {
-      setI((n) => {
-        if (n + 1 >= GREETINGS.length) { window.clearInterval(id); setLooped(true); return 0 }
-        return n + 1
-      })
-    }, STEP)
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const id = window.setInterval(() => setI((n) => (n + 1) % GREETINGS.length), STEP)
     return () => window.clearInterval(id)
   }, [])
 
@@ -135,7 +129,7 @@ export function Hello({ onDone }: { onDone: () => void }) {
     onDone()
   }
 
-  const key = looped ? 'ja' : GREETINGS[i].lang
+  const key = GREETINGS[i].lang
   const size = GREETING_SIZE[key]
   return (
     <main className="fixed inset-0 overflow-hidden bg-black text-white">
@@ -151,10 +145,10 @@ export function Hello({ onDone }: { onDone: () => void }) {
         {/* 文字は画像（輪郭の SVG）にしてある。フォントに頼らないので、どのブラウザでも同じ書体で見える。
             色は、その画像で型抜きした虹色のグラデーション（ゆっくり流れる） */}
         <span
-          key={looped ? 'hold' : i}
+          key={i}
           role="presentation"
           aria-hidden
-          className={`hello-word hello-ink max-w-full text-[clamp(56px,14vw,168px)] ${looped ? 'hold' : ''}`}
+          className={`hello-word hello-ink max-w-full text-[clamp(56px,14vw,168px)]`}
           style={{ width: `${size.w}em`, height: `${size.h}em`, ['--mask' as string]: `url(/greetings/${key}.svg)` }}
         />
         <p className="rise mt-8 text-center text-[15px] text-white/70" style={{ ['--d' as string]: '400ms' }}>
