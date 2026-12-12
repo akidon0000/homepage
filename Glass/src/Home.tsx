@@ -278,7 +278,7 @@ function Work({ lang }: { lang: Lang }) {
         </div>
         <div className="-mx-1 flex items-start gap-1">
           <span className="mt-[26px] shrink-0 text-[12px] text-neutral-500" aria-hidden>{lang === 'ja' ? '昔' : 'Old'}</span>
-          <div className="min-w-0 flex-1">
+          <div className="min-w-0 flex-1 [&>*]:max-w-none">
             <RangeSlider theme="light" label={yearLabel} showValue={false} min={0} max={TIMELINE.length - 1} step={1} value={i} onChange={go} size="sm" restFrost={0} color="#6b6b70" />
             {/* 目盛りの点。ガラスの玉の中心は、両端で 16.5px 内側に止まり、その間を等間隔に動く（RangeSlider の LOCAL PATCH）。点も同じ範囲に等間隔で置く */}
             <div className="relative -mt-1 h-3" aria-hidden>
