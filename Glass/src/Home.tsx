@@ -330,7 +330,7 @@ function Voices({ lang }: { lang: Lang }) {
                 <span className="block text-[16px] leading-snug font-medium">{x.title}</span>
                 <span className="mt-0.5 flex flex-wrap gap-x-3 text-[12px] text-neutral-500">
                   <span>{x.source}</span>
-                  {(reach as Reach)[x.href]?.views && <span>{(reach as Reach)[x.href].views!.toLocaleString()} {lang === 'ja' ? '閲覧' : 'views'}</span>}
+                  {(reach as Reach)[x.href]?.views && <span>{(reach as Reach)[x.href].views!.toLocaleString()} views</span>}
                   {(reach as Reach)[x.href]?.likes && <span aria-label={`いいね ${(reach as Reach)[x.href].likes}`}>♥ {(reach as Reach)[x.href].likes}</span>}
                   {(reach as Reach)[x.href]?.bookmarks && <span aria-label={`ブックマーク ${(reach as Reach)[x.href].bookmarks}`}>B! {(reach as Reach)[x.href].bookmarks}</span>}
                 </span>
