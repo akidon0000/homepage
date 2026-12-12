@@ -379,9 +379,9 @@ type IconLinkProps = { href: string; label: string; className?: string } & ({ ic
 type Tone = 'light' | 'mixed' | 'dark'
 const SKIN: Record<Tone, { bar: string; idle: string; on: string; travel: string; highlight: string }> = {
   // iOS 26 のタブバーに寄せる: 面は一枚のすりガラス。縁は細い白い線だけで、外側にぼかしの輪は付けない。選ばれた所は、ぼかさず、わずかに沈める
-  light: { bar: 'bg-white/20 shadow-[0_6px_24px_rgba(0,0,0,.12)]', idle: 'text-neutral-600 hover:text-neutral-900', on: 'text-neutral-900', travel: '[[data-glass-traveling]_&]:text-neutral-500', highlight: 'bg-black/[.08]' },
+  light: { bar: 'bg-white/45 shadow-[0_8px_28px_rgba(0,0,0,.13),inset_0_0_16px_rgba(255,255,255,.6),inset_0_-1px_2px_rgba(0,0,0,.07)]', idle: 'text-neutral-600 hover:text-neutral-900', on: 'text-neutral-900', travel: '[[data-glass-traveling]_&]:text-neutral-500', highlight: 'bg-[rgba(120,120,128,.16)] shadow-[inset_0_0_0_1px_rgba(255,255,255,.35)]' },
   // 写真など、明るさがまちまちの後ろ: 白を少し濃くして、どの色の上でも読めるようにする
-  mixed: { bar: 'bg-white/30 shadow-[0_6px_24px_rgba(0,0,0,.16)]', idle: 'text-neutral-600 hover:text-neutral-900', on: 'text-neutral-900', travel: '[[data-glass-traveling]_&]:text-neutral-500', highlight: 'bg-black/[.10]' },
+  mixed: { bar: 'bg-white/60 shadow-[0_8px_28px_rgba(0,0,0,.16),inset_0_0_16px_rgba(255,255,255,.6),inset_0_-1px_2px_rgba(0,0,0,.08)]', idle: 'text-neutral-600 hover:text-neutral-900', on: 'text-neutral-900', travel: '[[data-glass-traveling]_&]:text-neutral-500', highlight: 'bg-[rgba(120,120,128,.20)] shadow-[inset_0_0_0_1px_rgba(255,255,255,.35)]' },
   dark: { bar: 'bg-black/[.18] shadow-[0_6px_24px_rgba(0,0,0,.3)]', idle: 'text-white/70 hover:text-white', on: 'text-white', travel: '[[data-glass-traveling]_&]:text-white/60', highlight: 'bg-white/[.16]' },
 }
 
@@ -431,7 +431,7 @@ function TabBar({ tab, go, label, t }: { tab: Tab; go: (t: Tab) => void; label: 
   }
   return (
     <div className="relative w-full max-w-[480px]">
-      <div ref={ref} role="tablist" aria-label={label} data-glass-host="" className={`relative isolate flex w-full items-center rounded-full p-1 backdrop-blur-[0.5px] backdrop-brightness-[1.06] backdrop-contrast-[.9] backdrop-saturate-[.9] transition-[background-color,border-color,box-shadow] duration-300 ${skin.bar}`}>
+      <div ref={ref} role="tablist" aria-label={label} data-glass-host="" className={`relative isolate flex w-full items-center rounded-full p-1 backdrop-blur-[6px] backdrop-brightness-[1.05] backdrop-saturate-[1.3] transition-[background-color,border-color,box-shadow] duration-300 ${skin.bar}`}>
         <GlassLens value={tab} />
         <Rim dim={skin === SKIN.dark} />
         {TABS.map((v, i) => {
@@ -474,10 +474,10 @@ function Rim({ dim }: { dim: boolean }) {
     <span
       aria-hidden
       data-glass-skip
-      className="pointer-events-none absolute inset-0 z-10 rounded-full p-[1.5px] transition-opacity duration-300"
+      className="pointer-events-none absolute inset-0 z-10 rounded-full p-px transition-opacity duration-300"
       style={{
         opacity: dim ? 0.6 : 1,
-        background: 'linear-gradient(135deg, rgba(255,255,255,.95), rgba(255,255,255,.18) 28%, rgba(255,255,255,.12) 55%, rgba(255,255,255,.18) 72%, rgba(255,255,255,.85))',
+        background: 'linear-gradient(135deg, rgba(255,255,255,.95), rgba(255,255,255,.5) 30%, rgba(255,255,255,.35) 55%, rgba(255,255,255,.5) 72%, rgba(255,255,255,.9))',
         mask: hole, WebkitMask: hole, maskComposite: 'exclude', WebkitMaskComposite: 'xor',
       }}
     />
