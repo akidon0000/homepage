@@ -181,6 +181,7 @@ export const TRIPS: Trip[] = [
 
 export const LINKS = {
   github: 'https://github.com/akidon0000',
+  sponsors: 'https://github.com/sponsors/akidon0000',
   x: 'https://x.com/akidon0000',
   note: 'https://note.com/akidon0000',
   speakerdeck: 'https://speakerdeck.com/akidon0000',
