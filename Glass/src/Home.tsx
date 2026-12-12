@@ -276,18 +276,18 @@ function Work({ lang }: { lang: Lang }) {
             </button>
           ))}
         </div>
-        <div className="flex items-start gap-3">
-          <span className="mt-[26px] w-7 shrink-0 text-[12px] text-neutral-500" aria-hidden>{lang === 'ja' ? '昔' : 'Old'}</span>
+        <div className="-mx-1 flex items-start gap-1">
+          <span className="mt-[26px] shrink-0 text-[12px] text-neutral-500" aria-hidden>{lang === 'ja' ? '昔' : 'Old'}</span>
           <div className="min-w-0 flex-1">
             <RangeSlider theme="light" label={yearLabel} showValue={false} min={0} max={TIMELINE.length - 1} step={1} value={i} onChange={go} size="sm" restFrost={0} color="#6b6b70" />
             {/* 目盛りの点。ガラスの玉の中心は、両端で 16.5px 内側に止まり、その間を等間隔に動く（RangeSlider の LOCAL PATCH）。点も同じ範囲に等間隔で置く */}
-            <div className="relative -mt-0.5 h-3" aria-hidden>
+            <div className="relative -mt-1 h-3" aria-hidden>
               {TIMELINE.map((x, k) => (
-                <span key={x.year} className="absolute top-0 size-1 -translate-x-1/2 rounded-full bg-neutral-900/20" style={{ left: `calc(16.5px + ${k / (TIMELINE.length - 1)} * (100% - 33px))` }} />
+                <span key={x.year} className="absolute top-0 size-[5px] -translate-x-1/2 rounded-full bg-neutral-900/45" style={{ left: `calc(16.5px + ${k / (TIMELINE.length - 1)} * (100% - 33px))` }} />
               ))}
             </div>
           </div>
-          <span className="mt-[26px] w-7 shrink-0 text-right text-[12px] text-neutral-500" aria-hidden>{lang === 'ja' ? '今' : 'New'}</span>
+          <span className="mt-[26px] shrink-0 text-right text-[12px] text-neutral-500" aria-hidden>{lang === 'ja' ? '今' : 'New'}</span>
         </div>
       </section>
       {y.next && <GlassBadge className="absolute -top-2.5 -right-1 bg-[#0a6cff] text-white">Next</GlassBadge>}
