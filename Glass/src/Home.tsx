@@ -379,10 +379,10 @@ type IconLinkProps = { href: string; label: string; className?: string } & ({ ic
 type Tone = 'light' | 'mixed' | 'dark'
 const SKIN: Record<Tone, { bar: string; idle: string; on: string; travel: string; highlight: string }> = {
   // iOS 26 のタブバーに寄せる: 面は一枚のすりガラス。縁は細い白い線だけで、外側にぼかしの輪は付けない。選ばれた所は、ぼかさず、わずかに沈める
-  light: { bar: 'border-white/50 bg-white/25 shadow-[0_6px_24px_rgba(0,0,0,.12),inset_0_0.5px_0_rgba(255,255,255,.8)]', idle: 'text-neutral-600 hover:text-neutral-900', on: 'text-neutral-900', travel: '[[data-glass-traveling]_&]:text-neutral-500', highlight: 'bg-black/[.07]' },
+  light: { bar: 'border-white/40 bg-black/[.07] shadow-[0_6px_24px_rgba(0,0,0,.12),inset_0_0.5px_0_rgba(255,255,255,.8)]', idle: 'text-neutral-600 hover:text-neutral-900', on: 'text-neutral-900', travel: '[[data-glass-traveling]_&]:text-neutral-500', highlight: 'bg-black/[.10]' },
   // 写真など、明るさがまちまちの後ろ: 白を少し濃くして、どの色の上でも読めるようにする
-  mixed: { bar: 'border-white/50 bg-white/45 shadow-[0_6px_24px_rgba(0,0,0,.16),inset_0_0.5px_0_rgba(255,255,255,.8)]', idle: 'text-neutral-600 hover:text-neutral-900', on: 'text-neutral-900', travel: '[[data-glass-traveling]_&]:text-neutral-500', highlight: 'bg-black/[.08]' },
-  dark: { bar: 'border-white/15 bg-neutral-900/40 shadow-[0_6px_24px_rgba(0,0,0,.3),inset_0_0.5px_0_rgba(255,255,255,.25)]', idle: 'text-white/70 hover:text-white', on: 'text-white', travel: '[[data-glass-traveling]_&]:text-white/60', highlight: 'bg-white/[.16]' },
+  mixed: { bar: 'border-white/40 bg-black/[.12] shadow-[0_6px_24px_rgba(0,0,0,.16),inset_0_0.5px_0_rgba(255,255,255,.8)]', idle: 'text-neutral-600 hover:text-neutral-900', on: 'text-neutral-900', travel: '[[data-glass-traveling]_&]:text-neutral-500', highlight: 'bg-black/[.08]' },
+  dark: { bar: 'border-white/15 bg-black/[.30] shadow-[0_6px_24px_rgba(0,0,0,.3),inset_0_0.5px_0_rgba(255,255,255,.25)]', idle: 'text-white/70 hover:text-white', on: 'text-white', travel: '[[data-glass-traveling]_&]:text-white/60', highlight: 'bg-white/[.16]' },
 }
 
 /**
