@@ -75,13 +75,20 @@ body {
 .swap {
   animation: swap 0.45s var(--ease-out) both;
 }
+/* 年表: 進む向きに応じて横から入る */
+.swap-next { animation: swap-x 0.5s var(--ease-out) both; --from-x: 28px; }
+.swap-prev { animation: swap-x 0.5s var(--ease-out) both; --from-x: -28px; }
+@keyframes swap-x {
+  from { opacity: 0; transform: translateX(var(--from-x)); filter: blur(4px); }
+  to { opacity: 1; transform: none; filter: blur(0); }
+}
 @keyframes swap {
   from { opacity: 0; transform: translateY(6px); filter: blur(4px); }
   to { opacity: 1; transform: none; filter: blur(0); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hello-word, .hello-word.hold, .rise, .enter-x, .swap { animation: fade 0.2s ease-out both; filter: none; }
+  .hello-word, .hello-word.hold, .rise, .enter-x, .swap, .swap-next, .swap-prev { animation: fade 0.2s ease-out both; filter: none; }
   .aurora span { animation: none; }
   .track { transition: none; }
 }

@@ -1,5 +1,5 @@
 import { HugeiconsIcon } from '@hugeicons/react'
-import { Airplane01Icon, ArrowRight01Icon, Calendar01Icon, Copy01Icon, Github01Icon, HammerIcon, NewTwitterIcon, UserIcon } from '@hugeicons/core-free-icons'
+import { Airplane01Icon, ArrowLeft01Icon, ArrowRight01Icon, Calendar01Icon, Copy01Icon, Github01Icon, HammerIcon, NewTwitterIcon, UserIcon } from '@hugeicons/core-free-icons'
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from 'react'
 
 import { GlassBadge, GlassButton, GlassButtonGroup, GlassButtonGroupItem, GlassCard, GlassLayer, GlassLens, type GlassOptics, GlassSlideToConfirm } from '@/components/liquid-glass'
@@ -237,32 +237,53 @@ function Me({ lang, toggle, enterAt }: { lang: Lang; toggle: ReactNode; enterAt:
 function Work({ lang }: { lang: Lang }) {
   const t = UI[lang]
   const [i, setI] = useState(0)
+  const [dir, setDir] = useState(1)
   const y = TIMELINE[i]
+  const go = (n: number) => {
+    const to = Math.min(TIMELINE.length - 1, Math.max(0, n))
+    if (to === i) return
+    setDir(to > i ? 1 : -1)
+    setI(to)
+  }
   const yearLabel = lang === 'en' ? (y.yearEn ?? (y.year === '学生のころ' ? 'Student days' : y.year)) : y.year
   return (
     <div className="relative">
       <section className="space-y-4 rounded-[28px] bg-white/75 p-5 backdrop-blur sm:p-6">
         <h2 className="text-[22px] font-semibold tracking-tight">{t.timeline}</h2>
-        {/* スライダーの上に、その年の中身が出る */}
-        <div key={i} className="swap overflow-hidden rounded-[22px] bg-white/70">
-          {y.photo
-            ? <img src={y.photo} alt={y.title[lang]} data-tone="mixed" className="h-44 w-full object-cover sm:h-72" />
-            : <div data-tone="dark" className="flex h-44 items-end bg-[#111] p-6 sm:h-72"><span className={`leading-none font-semibold tracking-tight text-white ${yearLabel.length > 6 ? 'text-[36px] sm:text-[56px]' : 'text-[56px] sm:text-[96px]'}`}>{yearLabel}</span></div>}
-          <div className="p-5 sm:p-7">
-            <p className="text-[14px] font-semibold text-[#0a6cff] tabular-nums">{yearLabel}</p>
-            <h3 className="mt-1 text-[24px] leading-tight font-semibold tracking-tight sm:text-[30px]">{y.title[lang]}</h3>
-            <p className="mt-2 text-[16px] leading-relaxed text-neutral-700">{y.text[lang]}</p>
-            {y.role && <span className="mt-4 inline-block rounded-full bg-neutral-900 px-3 py-1 text-[13px] font-medium text-white">{y.role[lang]}</span>}
+        {/* スライダーの上に、その年の中身が出る。高さは固定で、年を変えても動かない */}
+        <div className="relative">
+          <div key={i} className={`overflow-hidden rounded-[22px] bg-white/70 ${dir > 0 ? 'swap-next' : 'swap-prev'}`}>
+            {y.photo
+              ? <img src={y.photo} alt={y.title[lang]} data-tone="mixed" className="h-44 w-full object-cover sm:h-72" />
+              : <div data-tone="dark" className="flex h-44 items-end bg-[#111] p-6 sm:h-72"><span className={`leading-none font-semibold tracking-tight text-white ${yearLabel.length > 6 ? 'text-[36px] sm:text-[56px]' : 'text-[56px] sm:text-[96px]'}`}>{yearLabel}</span></div>}
+            <div className={`overflow-hidden p-5 sm:p-7 ${lang === 'ja' ? 'h-[232px]' : 'h-[318px] sm:h-[260px]'}`}>
+              <p className="text-[14px] font-semibold text-[#0a6cff] tabular-nums">{yearLabel}</p>
+              <h3 className="mt-1 text-[24px] leading-tight font-semibold tracking-tight sm:text-[30px]">{y.title[lang]}</h3>
+              <p className="mt-2 text-[16px] leading-relaxed text-neutral-700">{y.text[lang]}</p>
+              {y.role && <span className="mt-4 inline-block rounded-full bg-neutral-900 px-3 py-1 text-[13px] font-medium text-white">{y.role[lang]}</span>}
+            </div>
           </div>
+          {([-1, 1] as const).map((d) => (
+            <button
+              key={d}
+              type="button"
+              aria-label={d < 0 ? (lang === 'ja' ? '前の年' : 'Previous') : (lang === 'ja' ? '次の年' : 'Next')}
+              disabled={i + d < 0 || i + d > TIMELINE.length - 1}
+              onClick={() => go(i + d)}
+              className={`absolute top-[88px] grid size-10 -translate-y-1/2 place-items-center rounded-full bg-white/80 text-neutral-900 shadow-[0_4px_14px_rgba(0,0,0,.18),inset_0_0_0_1px_rgba(255,255,255,.8)] backdrop-blur-md transition duration-200 ease-out hover:bg-white active:scale-90 disabled:pointer-events-none disabled:opacity-0 sm:top-[144px] ${d < 0 ? 'left-2' : 'right-2'}`}
+            >
+              <HugeiconsIcon icon={d < 0 ? ArrowLeft01Icon : ArrowRight01Icon} size={20} />
+            </button>
+          ))}
         </div>
         <div className="flex items-start gap-3">
           <span className="mt-[26px] w-7 shrink-0 text-[12px] text-neutral-500" aria-hidden>{lang === 'ja' ? '昔' : 'Old'}</span>
           <div className="min-w-0 flex-1">
-            <RangeSlider theme="light" label={yearLabel} showValue={false} min={0} max={TIMELINE.length - 1} step={1} value={i} onChange={setI} size="sm" restFrost={0} color="#6b6b70" />
-            {/* 目盛りの点。ガラスの玉の中心は、両端で 16.5px 内側に止まるので、点も同じ範囲に置く */}
+            <RangeSlider theme="light" label={yearLabel} showValue={false} min={0} max={TIMELINE.length - 1} step={1} value={i} onChange={go} size="sm" restFrost={0} color="#6b6b70" />
+            {/* 目盛りの点。ガラスの玉の中心は、両端で 16.5px 内側に止まり、その間を等間隔に動く（RangeSlider の LOCAL PATCH）。点も同じ範囲に等間隔で置く */}
             <div className="relative -mt-0.5 h-3" aria-hidden>
               {TIMELINE.map((x, k) => (
-                <span key={x.year} className="absolute top-0 size-1 -translate-x-1/2 rounded-full bg-neutral-900/20" style={{ left: `clamp(16.5px, ${(k / (TIMELINE.length - 1)) * 100}%, calc(100% - 16.5px))` }} />
+                <span key={x.year} className="absolute top-0 size-1 -translate-x-1/2 rounded-full bg-neutral-900/20" style={{ left: `calc(16.5px + ${k / (TIMELINE.length - 1)} * (100% - 33px))` }} />
               ))}
             </div>
           </div>

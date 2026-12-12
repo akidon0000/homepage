@@ -101,7 +101,8 @@ export function RangeSlider({
     const lens = pressedLens(s.press.x, REST, held, restFrost, optics)
     const pc = saturate(s.press.x)
     const inset = lens.hx * (1 - 0.44 * pc)
-    return { lens, x: Math.min(length - inset, Math.max(inset, s.value.x * length - PRESS_LEAD * scale * pc)) }
+    // LOCAL PATCH: the glass travels linearly between its two stops (upstream clamps, which squeezes the end steps together).
+    return { lens, x: Math.min(length - inset, Math.max(inset, inset + s.value.x * (length - 2 * inset) - PRESS_LEAD * scale * pc)) }
   }
 
   const { canvasRef } = useGlassCanvas({
@@ -157,6 +158,8 @@ export function RangeSlider({
     const raw = min + saturate(f) * (max - min)
     setCurrent(Math.min(max, Math.max(min, Math.round(raw / step) * step)))
   }
+  /** LOCAL PATCH: the px the glass centre travels (see glassCenter). */
+  const travel = () => Math.max(areaW - REST.w * unit, 1)
   const localX = (e: PointerEvent<HTMLDivElement>) => e.clientX - e.currentTarget.getBoundingClientRect().left
 
   const onPointerDown = (e: PointerEvent<HTMLDivElement>) => {
@@ -168,7 +171,7 @@ export function RangeSlider({
     let start = fraction
     // Clicked the track rather than the glass: jump there, then drag relative to it.
     if (Math.abs(x / unit - gx) > lens.hx + 8) {
-      start = x / areaW
+      start = (x - REST.w / 2 * unit) / travel()
       setFraction(start)
     }
     drag.current = { id: e.pointerId, startX: x, startFraction: start, before: current, moved: false }
@@ -179,7 +182,7 @@ export function RangeSlider({
     if (!d || e.pointerId !== d.id) return
     const dx = localX(e) - d.startX
     if (Math.abs(dx) > 3) d.moved = true
-    setFraction(d.startFraction + dx / areaW)
+    setFraction(d.startFraction + dx / travel())
   }
   const onPointerUp = (e: PointerEvent<HTMLDivElement>) => {
     const d = drag.current

@@ -3,3 +3,4 @@ bd3f6213581817b8f376e4183882c1b5e5683b1c
 Local patches (not upstream; re-apply after updating the copy):
 - fold: GlassOptics.fold (px), radial bend only. Within that many px of the rim the picture is mirrored within that band (it flips, using only picture already inside the rim); deeper it shows as it is.
   engine.ts (uniform uFold, radialBend, set('uFold')) and glass-layer.tsx (GlassOptics.fold, tune.fold). Search "LOCAL PATCH".
+- RangeSlider linear travel: controls/RangeSlider.tsx (glassCenter, travel(), pointer mapping). The glass moves linearly between its two stops, so step marks can be spaced evenly. Search "LOCAL PATCH".
