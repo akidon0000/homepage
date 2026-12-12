@@ -1,5 +1,5 @@
 bd3f6213581817b8f376e4183882c1b5e5683b1c
 
 Local patches (not upstream; re-apply after updating the copy):
-- fold: GlassOptics.fold (px), radial bend only. Within that many px of the rim the picture is mirrored across the rim (it flips); deeper it shows as it is.
+- fold: GlassOptics.fold (px), radial bend only. Within that many px of the rim the picture is mirrored within that band (it flips, using only picture already inside the rim); deeper it shows as it is.
   engine.ts (uniform uFold, radialBend, set('uFold')) and glass-layer.tsx (GlassOptics.fold, tune.fold). Search "LOCAL PATCH".

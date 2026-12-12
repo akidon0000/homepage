@@ -1102,13 +1102,13 @@ float radialRatio(float d) {
 }
 // d = shape(q): the caller has it already.
 vec2 radialBend(vec2 q, float d) {
-  // LOCAL PATCH: fold. Within uFold of the rim, read the picture mirrored across the rim; deeper, untouched.
+  // LOCAL PATCH: fold. Within uFold of the rim, read the picture mirrored within the band (it only uses picture that is already inside the rim, so a flip starts after text enters); deeper, untouched.
   if (uFold > 0.0) {
     float t = -d;
     if (t < 0.0 || t > uFold) return vec2(0.0);
     float e = 0.5 * uCssPx;
     vec2 n = vec2(shape(q + vec2(e, 0.0)) - shape(q - vec2(e, 0.0)), shape(q + vec2(0.0, e)) - shape(q - vec2(0.0, e)));
-    return n / max(length(n), 1e-4) * 2.0 * t;
+    return n / max(length(n), 1e-4) * (2.0 * t - uFold);
   }
   vec2 c = q - vec2(uBodyX, 0.0);
   float k = pow(radialRatio(d), uBendCurve) * smoothstep(1.5 * uCssPx, -0.5 * uCssPx, d);
