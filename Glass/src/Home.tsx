@@ -417,7 +417,7 @@ function useToneBehind(ref: RefObject<HTMLElement | null>): Tone {
 }
 
 /** タブバーのガラス。録画の iOS に合わせて、後ろの絵は縁で曲がり、面は白っぽく、細い明るい縁の線が回る */
-const BAR_TINT: Record<Tone, number> = { light: 0.3, mixed: 0.45, dark: 0.2 }
+const BAR_TINT: Record<Tone, number> = { light: 0.2, mixed: 0.35, dark: 0.15 }
 const BAR_SHADOW = '0 10px 30px rgba(0, 0, 0, 0.13)'
 const BAR_OPTICS: GlassOptics = {
   bendMode: 'radial',
@@ -425,12 +425,15 @@ const BAR_OPTICS: GlassOptics = {
   borderAlpha: 0.7,
   borderWidth: 1,
   outlineAlpha: 0,
-  frostMix: 1,
-  frostEdge: 1.4,
+  // 縁だけがぼけて中へ吸い付く。中央はほぼ素通し
+  frostMix: 0.12,
+  frostEdge: 3,
+  clearBlur: 0.2,
+  clearBlurEdge: 3.2,
   saturation: 1.3,
-  refraction: 1,
-  bendDepth: 0.7,
-  bendCurve: 12,
+  refraction: 1.3,
+  bendDepth: 0.8,
+  bendCurve: 8,
   dispersion: 0,
   magnify: 0,
   light: 0,
@@ -457,7 +460,7 @@ function TabBar({ tab, go, label, t }: { tab: Tab; go: (t: Tab) => void; label: 
       {/* 面は本物のガラス（GlassLayer）。縁で後ろの絵が曲がる。描画できるまで、と WebGL2 が無いときは、CSS の面が代わりに出る */}
       <div ref={ref} data-glass-host="" className={`relative isolate rounded-full backdrop-blur-[6px] backdrop-brightness-[1.05] backdrop-saturate-[1.3] transition-[background-color] duration-300 ${skin.bar}`}>
         {/* ガラスの層は、入れ物の最初の子 */}
-        <GlassLayer material="clear" tint={BAR_TINT[tone]} blur={3} swell={false} optics={BAR_OPTICS} />
+        <GlassLayer material="clear" tint={BAR_TINT[tone]} blur={5} swell={false} optics={BAR_OPTICS} />
         <span aria-hidden className="pointer-events-none absolute inset-0 rounded-[inherit]" style={{ zIndex: -2, boxShadow: BAR_SHADOW }} />
         <div role="tablist" aria-label={label} data-glass-host="" className="relative isolate flex w-full items-center rounded-full p-1">
         <GlassLens value={tab} />
