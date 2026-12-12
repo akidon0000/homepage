@@ -25,12 +25,12 @@ body {
 
 /* ---------- あいさつ ---------- */
 .hello-word {
-  animation: hello-in 5s var(--ease-out) both;
+  animation: hello-in 8s var(--ease-out) both;
 }
 @keyframes hello-in {
   0% { opacity: 0; filter: blur(18px); transform: scale(0.94) translateY(8px); }
-  14% { opacity: 1; filter: blur(0); transform: none; }
-  86% { opacity: 1; filter: blur(0); transform: none; }
+  10% { opacity: 1; filter: blur(0); transform: none; }
+  90% { opacity: 1; filter: blur(0); transform: none; }
   100% { opacity: 0; filter: blur(14px); transform: scale(1.03) translateY(-6px); }
 }
 /* 色の光（背景）。ガラスが曲げるものになる */

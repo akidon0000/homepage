@@ -10,7 +10,7 @@ import { GREETING_SHAPE } from './greetings'
 const WAVE = ['#0b3d91', '#2f7cf6', '#8ec5ff', '#e8f3ff'] as const
 // 文字の色（落ち着いた色）。最初と最後は同じ色にして、一周でつなぐ
 const INK = ['#f2a98b', '#ec9bb4', '#c4a4ee', '#94b3f2', '#8fd0d6', '#f2a98b'] as const
-const STEP = 5000
+const STEP = 8000
 
 /** 角を丸めた長方形のスライダー。つまみを右端まで滑らせると onConfirm が呼ばれる。 */
 function RoundSlide({ label, onConfirm }: { label: string; onConfirm: () => void }) {
@@ -158,7 +158,7 @@ export function Hello({ onDone }: { onDone: () => void }) {
               {/* 色は、文字の幅で一周する。幅ぶん動かすと、元の色に戻る（つなぎ目が出ない） */}
               <linearGradient id="hello-ink" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2={shape.vw} y2="0" spreadMethod="repeat">
                 {INK.map((c, k) => <stop key={k} offset={k / (INK.length - 1)} stopColor={c} />)}
-                <animateTransform attributeName="gradientTransform" type="translate" from="0 0" to={`${shape.vw} 0`} dur="6s" repeatCount="indefinite" />
+                <animateTransform attributeName="gradientTransform" type="translate" from="0 0" to={`${shape.vw} 0`} dur="4s" repeatCount="indefinite" />
               </linearGradient>
             </defs>
             <path d={shape.d} fill="url(#hello-ink)" />
