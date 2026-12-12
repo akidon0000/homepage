@@ -41,7 +41,7 @@ export const UI = {
     timeline: '年表をたどる',
     timelineHint: 'つまみを動かすと、その年のことが出てきます。',
     voices: '登壇と記事',
-    voiceGroups: { conference: 'カンファレンス登壇', meetup: '勉強会登壇', tech: 'Tech記事', other: 'その他の記事', press: '取材' },
+    voiceGroups: { conference: 'カンファレンス', meetup: 'その他登壇', tech: 'Tech記事', other: 'その他記事', press: '取材' },
     voiceMore: 'ほかも見る',
     voiceLess: '閉じる',
     make: '作ったもの',
@@ -63,7 +63,7 @@ export const UI = {
     timeline: 'Timeline',
     timelineHint: 'Move the thumb to see each year.',
     voices: 'Talks & writing',
-    voiceGroups: { conference: 'Conference talks', meetup: 'Meetup talks', tech: 'Tech articles', other: 'Other articles', press: 'Interviews' },
+    voiceGroups: { conference: 'Conferences', meetup: 'Other talks', tech: 'Tech articles', other: 'Other articles', press: 'Interviews' },
     voiceMore: 'Show more',
     voiceLess: 'Show less',
     make: 'Things I made',
@@ -101,6 +101,8 @@ export const VOICES: { id: VoiceGroup; items: Item[] }[] = [
     id: 'conference',
     items: [
       { date: '2026-09', title: 'My award-winning scheme for accessibility', source: 'iOSDevUK 2026', href: 'https://speakerdeck.com/akidon0000/iosdevuk-my-award-winning-scheme-for-accessibility' },
+      { date: '2025-09', title: '個人開発で徳島大学生60％以上の心を掴んだアプリ、そして手放した話', source: 'iOSDC Japan 2025', href: 'https://speakerdeck.com/akidon0000/ge-ren-kai-fa-dede-dao-da-xue-sheng-60-percent-yi-shang-noxin-woguo-ndaapuri-sositeshou-fang-sitahua' },
+      { date: '2024-08', title: 'なぜデフォルトが青色！？ Tint Colorの理由に迫る', source: 'iOSDC Japan 2024', href: 'https://speakerdeck.com/akidon0000/nazedehuorutogaqing-se-tint-colornoli-you-nipo-ru' },
     ],
   },
   {
