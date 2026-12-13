@@ -133,13 +133,13 @@ export function Hello({ onDone }: { onDone: () => void }) {
     // 待たせない。つまみを引く動き（ページが傾く）は使っていないので、波の前に待つ時間は要らない
     const work = Promise.resolve()
     // keep を外す: 枠の中身を残すと、白い波の上に黒い枠が四角く浮く
-    if (pill && sweepPage({ ...sweepFrom(pill, 'left'), keep: undefined, under: null, colors: WAVE, work, change: () => flushSync(onDone) })) return work
+    if (pill && sweepPage({ ...sweepFrom(pill, 'left'), keep: undefined, under: null, colors: WAVE, tune: { gather: 250, snap: 450 }, work, change: () => flushSync(onDone) })) return work
     // 波が出せないとき（動きを減らす設定、WebGL がない）: チェックを少し見せてから切り替える
     await new Promise((done) => window.setTimeout(done, 480))
     onDone()
   }
 
-  const [backdrop] = useState(() => `https://pbs.twimg.com/media/${BACKDROPS[Math.floor(Math.random() * BACKDROPS.length)]}?format=jpg&name=large`)
+  const [backdrop] = useState(() => `https://pbs.twimg.com/media/${BACKDROPS[Math.floor(Math.random() * BACKDROPS.length)]}?format=jpg&name=small`)
   const shape = GREETING_SHAPE[GREETINGS[i].lang]
   return (
     <main className="fixed inset-0 overflow-hidden bg-black text-white">
