@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 
-import { SWEEP, sweepFrom, sweepPage } from '@/components/liquid-glass/glass-sweep'
+import { sweepFrom, sweepPage } from '@/components/liquid-glass/glass-sweep'
 
 import { GREETINGS } from './content'
 import { GREETING_SHAPE } from './greetings'
@@ -49,7 +49,7 @@ function RoundSlide({ label, onConfirm }: { label: string; onConfirm: () => void
     done.current = true
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches
     const from = POS.current
-    const ms = still ? 0 : 1300 * (1 - from)
+    const ms = still ? 0 : 650 * (1 - from)
     const t0 = performance.now()
     const tick = (now: number) => {
       const k = ms ? Math.min(1, (now - t0) / ms) : 1
@@ -130,7 +130,8 @@ export function Hello({ onDone }: { onDone: () => void }) {
 
   const enter = async () => {
     const pill = slide.current?.querySelector('[role="slider"]')
-    const work = new Promise((done) => window.setTimeout(done, SWEEP.gather))
+    // 待たせない。つまみを引く動き（ページが傾く）は使っていないので、波の前に待つ時間は要らない
+    const work = Promise.resolve()
     // keep を外す: 枠の中身を残すと、白い波の上に黒い枠が四角く浮く
     if (pill && sweepPage({ ...sweepFrom(pill, 'left'), keep: undefined, under: null, colors: WAVE, work, change: () => flushSync(onDone) })) return work
     // 波が出せないとき（動きを減らす設定、WebGL がない）: チェックを少し見せてから切り替える
