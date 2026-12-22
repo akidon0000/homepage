@@ -23,7 +23,7 @@ export const PROFILE = {
 // 自己紹介の本文
 export const ABOUT: Record<Lang, string[]> = {
   ja: [
-    '大学在学中に、学生向けアプリ「トクメモ＋」を開発し、学内の 7 割以上の学生に利用されるまで拡大させました。この過程で学生団体を設立し、その後、徳島県内の企業への譲渡を行うまでに至りました。',
+    '大学在学中に、学生向けアプリ「トクメモ＋」を開発し、学内の 7 割以上の学生に利用されるまで拡大させました。この過程で学生団体を設立し、その後、徳島県内の企業へ譲渡しました。',
     'Sansan株式会社に入社後、Sansan アプリのモバイルエンジニアとして開発に従事。Realm のスレッド安全性の確保、Scene-based ライフサイクルへの移行、通信層の Kotlin Multiplatform 移行に取り組み、現在は新規事業アプリの PM として、デザイン、関係者との調整、開発までを一人で担っています。',
     '誰でも使えるアプリを目指して、アクセシビリティに取り組んでいます。2026 年は iOSDevUK の Accessibility Challenge で、その取り組みを発表しました。',
     'try! Swift Tokyo のオーガナイザーを務めています。',
@@ -189,7 +189,7 @@ export const TOOLS: Tool[] = [
     href: 'https://github.com/akidon0000/LocalLLMChat' },
   { id: 'toku', name: 'トクメモ＋', kind: 'iOS',
     text: { ja: '徳島大学の学生向けに作った、学修サポートのアプリ。', en: 'A study-support app I built for Tokushima University students.' },
-    detail: { ja: '学内の 7 割以上の学生に利用されるまで拡大させ、この過程で学生団体を設立。その後、徳島県内の企業への譲渡を行いました。', en: 'Built while I was a student, and grown until over 70% of students on campus used it. I founded a student group along the way, and then handed it over to a company in Tokushima.' },
+    detail: { ja: '学内の 7 割以上の学生に利用されるまで拡大させ、この過程で学生団体を設立。その後、徳島県内の企業へ譲渡しました。', en: 'Built while I was a student, and grown until over 70% of students on campus used it. I founded a student group along the way, and then handed it over to a company in Tokushima.' },
     href: 'https://www.tokushima-u.ac.jp/tokudaiweb/student-activities/extracurricular-activities/69283.html',
     cta: { ja: '開発秘話を読む', en: 'Read the story' } },
 ]
