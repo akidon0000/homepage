@@ -31,7 +31,7 @@ const toggleSpot = (): ToggleSpot => {
 const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 
 /**
- * 画面のどの節にいるか。上から 35% の線を越えた最後の節。いちばん下まで来たら最後の節。
+ * 画面のどの節にいるか。上から 50%（画面の真ん中）の線を越えた最後の節。いちばん下まで来たら最後の節。
  * タブを押して動かしているあいだは、タップしたタブに固定する。固定しないと、なめらかなスクロールの途中で、
  * 通り過ぎる節のタブへ、レンズが一瞬戻ったり動いたりする。固定は、スクロールが止まったあと、
  * 利用者が自分でスクロールしたとき（止まった位置から離れたとき）に外す。
@@ -58,7 +58,7 @@ function useActiveSection(): [Tab, (t: Tab) => void] {
         if (held.settledY !== null && Math.abs(window.scrollY - held.settledY) > 8) lock.current = null
         else { setActive(held.tab); if (held.settledY === null) armSettle(); return }
       }
-      const line = window.innerHeight * 0.35
+      const line = window.innerHeight * 0.5
       let cur: Tab = 'me'
       for (const t of TABS) {
         const el = document.getElementById(ID[t])
@@ -231,15 +231,30 @@ function Work({ lang }: { lang: Lang }) {
     setI(to)
   }
   const yearLabel = lang === 'en' ? (y.yearEn ?? (y.year === '学生のころ' ? 'Student days' : y.year)) : y.year
+  // スワイプで隣のカードへ。左へ払うと次（新しい年）、右へ払うと前。縦のスクロールは邪魔しない（touch-action: pan-y）
+  const swipe = useRef<{ x: number; y: number } | null>(null)
+  const onSwipeEnd = (e: React.PointerEvent) => {
+    const s0 = swipe.current
+    swipe.current = null
+    if (!s0) return
+    const dx = e.clientX - s0.x
+    const dy = e.clientY - s0.y
+    if (Math.abs(dx) >= 40 && Math.abs(dx) > Math.abs(dy) * 1.5) go(i + (dx < 0 ? 1 : -1))
+  }
   return (
     <div className="relative">
       <section className="space-y-4 rounded-[28px] bg-white/75 p-5 backdrop-blur sm:p-6">
         <h2 className="text-[22px] font-semibold tracking-tight">{t.timeline}</h2>
         {/* スライダーの上に、その年の中身が出る。高さは固定で、年を変えても動かない */}
-        <div className="relative">
+        <div
+          className="relative touch-pan-y select-none"
+          onPointerDown={(e) => { swipe.current = { x: e.clientX, y: e.clientY } }}
+          onPointerUp={onSwipeEnd}
+          onPointerCancel={() => { swipe.current = null }}
+        >
           <div key={i} className={`overflow-hidden rounded-[22px] bg-white/70 ${dir > 0 ? 'swap-next' : 'swap-prev'}`}>
             {y.photo
-              ? <img src={y.photo} alt={y.title[lang]} data-tone="mixed" className="h-44 w-full object-cover sm:h-72" />
+              ? <img src={y.photo} alt={y.title[lang]} draggable={false} data-tone="mixed" className="h-44 w-full object-cover sm:h-72" />
               : <div data-tone="dark" className="flex h-44 items-end bg-[#111] p-6 sm:h-72"><span className={`leading-none font-semibold tracking-tight text-white ${yearLabel.length > 6 ? 'text-[36px] sm:text-[56px]' : 'text-[56px] sm:text-[96px]'}`}>{yearLabel}</span></div>}
             <div className={`overflow-hidden p-5 sm:p-7 ${lang === 'ja' ? 'h-[232px]' : 'h-[318px] sm:h-[260px]'}`}>
               <p className="text-[14px] font-semibold text-[#0a6cff] tabular-nums">{yearLabel}</p>
