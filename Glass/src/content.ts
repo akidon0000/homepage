@@ -23,13 +23,13 @@ export const PROFILE = {
 // 自己紹介の本文
 export const ABOUT: Record<Lang, string[]> = {
   ja: [
-    '大学在学中に、学生向けアプリ「トクメモ＋」を開発し、学内の 7 割以上の学生に利用されるまで拡大させました。この過程で学生団体を設立し、その後、徳島県内の企業へ譲渡して、サービスを継続させるところまで手がけました。',
+    '大学在学中に、学生向けアプリ「トクメモ＋」を個人開発し、学内の 7 割以上の学生に利用されるまで拡大させました。この過程で学生団体を設立し、その後、県内の企業へ譲渡して、サービスを継続させるところまで手がけました。',
     'Sansan株式会社に入社後、Sansan アプリのモバイルエンジニアとして開発に従事。Realm のスレッド安全性の確保、Scene-based ライフサイクルへの移行、通信層の Kotlin Multiplatform 移行に取り組み、現在は新規事業アプリの PM として、デザイン、関係者との調整、開発までを一人で担っています。',
     '誰でも使えるアプリを目指して、アクセシビリティに取り組んでいます。2026 年は iOSDevUK の Accessibility Challenge で、その取り組みを発表しました。',
     'try! Swift Tokyo のオーガナイザーを務めています。',
   ],
   en: [
-    'While at university, I built TokuMemo+, an app for students, and grew it until over 70% of students on campus were using it. Along the way I founded a student group, then handed the app over to a company in Tokushima and saw the service continue.',
+    'While at university, I built TokuMemo+, an app for students, on my own and grew it until over 70% of students on campus were using it. Along the way I founded a student group, then handed the app over to a local company and saw the service continue.',
     'After joining Sansan, Inc., I have worked as a mobile engineer on the Sansan app: making Realm thread-safe, moving to the scene-based lifecycle, and migrating the networking layer to Kotlin Multiplatform. I am now the sole product manager of a new-business app, handling design, coordination with stakeholders, and development myself.',
     'I work on accessibility so that anyone can use what I make. In 2026 I presented that work at iOSDevUK, in the Accessibility Challenge.',
     'I am an organizer of try! Swift Tokyo.',
@@ -85,7 +85,7 @@ export const UI = {
 
 export type Year = { year: string; yearEn?: string; short?: string; title: Record<Lang, string>; text: Record<Lang, string>; role?: Record<Lang, string>; photo?: string; next?: boolean }
 export const TIMELINE: Year[] = [
-  { year: '学生のころ', title: { ja: 'トクメモ＋', en: 'TokuMemo+' }, text: { ja: '大学在学中に、学生向けのアプリを開発する。', en: 'Built an app for students while at university.' } },
+  { year: '学生のころ', title: { ja: 'トクメモ＋', en: 'TokuMemo+' }, text: { ja: '大学在学中に、学生向けのアプリを個人開発する。', en: 'Built an app for students on my own while at university.' } },
   { year: '2023', title: { ja: 'iOSDC Japan 2023', en: 'iOSDC Japan 2023' }, text: { ja: '初めての iOSDC。当日スタッフとして参加。', en: 'My first iOSDC, as day staff.' }, role: { ja: '当日スタッフ', en: 'Day staff' }, photo: 'https://pbs.twimg.com/media/F4-_pR2bwAAfzYF?format=jpg&name=medium' },
   { year: '2024', title: { ja: 'iOSDC Japan 2024', en: 'iOSDC Japan 2024' }, text: { ja: 'コアスタッフに。泊まりがけの神山.swift も開く。', en: 'Became core staff, and ran Kamiyama.swift, an overnight meetup.' }, role: { ja: 'コアスタッフ', en: 'Core staff' }, photo: 'https://pbs.twimg.com/media/GHvoqzIaUAAIorG?format=jpg&name=medium' },
   { year: '2025', title: { ja: 'Okinawa.swift', en: 'Okinawa.swift' }, text: { ja: 'iOSDC Japan 2025 もコアスタッフ。沖縄のコラボ合宿にも参加。', en: 'Core staff at iOSDC Japan 2025 again, and joined a dev camp in Okinawa.' }, role: { ja: 'コアスタッフ', en: 'Core staff' }, photo: 'https://assets.st-note.com/img/1764380227-ftwd4FVpxX51e7q60TRWbu3U.jpg?width=800' },
@@ -189,7 +189,7 @@ export const TOOLS: Tool[] = [
     href: 'https://github.com/akidon0000/LocalLLMChat' },
   { id: 'toku', name: 'トクメモ＋', kind: 'iOS',
     text: { ja: '徳島大学の学生向けに作った、学修サポートのアプリ。', en: 'A study-support app I built for Tokushima University students.' },
-    detail: { ja: '学内の 7 割以上の学生に利用されるまで拡大させ、この過程で学生団体を設立。その後、徳島県内の企業へ譲渡し、サービスを継続させました。', en: 'Built while I was a student, and grown until over 70% of students on campus used it. I founded a student group along the way, then handed it over to a company in Tokushima so the service could continue.' },
+    detail: { ja: '学内の 7 割以上の学生に利用されるまで拡大させ、この過程で学生団体を設立。その後、県内の企業へ譲渡し、サービスを継続させました。', en: 'Built on my own while I was a student, and grown until over 70% of students on campus used it. I founded a student group along the way, then handed it over to a local company so the service could continue.' },
     href: 'https://www.tokushima-u.ac.jp/tokudaiweb/student-activities/extracurricular-activities/69283.html',
     cta: { ja: '開発秘話を読む', en: 'Read the story' } },
 ]
