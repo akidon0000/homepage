@@ -23,6 +23,7 @@
 | 0010 | 流れる写真は反転した帯を持つカードの形にし、一時停止ボタンを付ける | Accepted | 正方形の写真とぼかした帯の説明。drift を使うページには一時停止ボタンが要る | [0010-reflected-photo-cards-with-pause.md](0010-reflected-photo-cards-with-pause.md) |
 | 0011 | 手本にした会社の名前は、リポジトリのどこにも書かない | Accepted | 型の名前で呼び、寸法と色は数字で残す。検査は名前をハッシュで照合する | [0011-do-not-name-the-model-company.md](0011-do-not-name-the-model-company.md) |
 | 0012 | ガラスの UI で触って読むホームページを、Glass/ に React で作る | Proposed | Liquid Glass UI（MIT）を写して使う。名前を含む 2 ファイルは取り込まない | [0012-glass-site-with-liquid-glass-ui.md](0012-glass-site-with-liquid-glass-ui.md) |
+| 0013 | 自己紹介にも、「徳島大学生の7割以上」だけは割合を出してよい | Accepted | 例外は about.html のこの言い回しだけ。ADR 0009 の例外に足す | [0013-allow-share-phrase-in-about.md](0013-allow-share-phrase-in-about.md) |
 
 ### 状態
 

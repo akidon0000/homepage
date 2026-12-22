@@ -23,12 +23,12 @@ export const PROFILE = {
 // 自己紹介の本文
 export const ABOUT: Record<Lang, string[]> = {
   ja: [
-    '徳島大学で化学を学びながら、学生向けのアプリ「トクメモ＋」を作りました。学生団体で運営し、卒業を前に徳島県の企業へ引き継いでいます。',
+    '徳島大学在学中に、学生向けのアプリ「トクメモ＋」を開発し、学内の 7 割以上の学生に使ってもらいました。その後、学生団体を設立して 2 年間運営し、徳島県内の企業へ譲渡しました。',
     '誰でも使えるアプリを目指して、アクセシビリティを学んでいます。2026 年は iOSDevUK で、Accessibility Challenge での取り組みについて話しました。',
     'iOSDC Japan では当日スタッフからコアスタッフになり、2027 年は try! Swift Tokyo のオーガナイザーを務めます。',
   ],
   en: [
-    'While studying chemistry at Tokushima University, I made TokuMemo+, an app for students. A student group ran it, and before graduating I handed it over to a company in Tokushima.',
+    'While at Tokushima University, I built TokuMemo+, an app for students, and over 70% of the university’s students used it. I then founded a student group, ran it for two years, and handed it over to a company in Tokushima.',
     'I am learning accessibility so that anyone can use what I make. In 2026 I spoke at iOSDevUK about my work for the Accessibility Challenge.',
     'At iOSDC Japan I went from day staff to core staff, and in 2027 I am one of the organizers of try! Swift Tokyo.',
   ],
@@ -83,7 +83,7 @@ export const UI = {
 
 export type Year = { year: string; yearEn?: string; short?: string; title: Record<Lang, string>; text: Record<Lang, string>; role?: Record<Lang, string>; photo?: string; next?: boolean }
 export const TIMELINE: Year[] = [
-  { year: '学生のころ', title: { ja: 'トクメモ＋', en: 'TokuMemo+' }, text: { ja: '徳島大学で化学を学びながら、学生向けのアプリを作る。', en: 'Built an app for students while studying chemistry at Tokushima University.' } },
+  { year: '学生のころ', title: { ja: 'トクメモ＋', en: 'TokuMemo+' }, text: { ja: '徳島大学在学中に、学生向けのアプリを作る。', en: 'Built an app for students while studying at Tokushima University.' } },
   { year: '2023', title: { ja: 'iOSDC Japan 2023', en: 'iOSDC Japan 2023' }, text: { ja: '初めての iOSDC。当日スタッフとして参加。', en: 'My first iOSDC, as day staff.' }, role: { ja: '当日スタッフ', en: 'Day staff' }, photo: 'https://pbs.twimg.com/media/F4-_pR2bwAAfzYF?format=jpg&name=medium' },
   { year: '2024', title: { ja: 'iOSDC Japan 2024', en: 'iOSDC Japan 2024' }, text: { ja: 'コアスタッフに。泊まりがけの神山.swift も開く。', en: 'Became core staff, and ran Kamiyama.swift, an overnight meetup.' }, role: { ja: 'コアスタッフ', en: 'Core staff' }, photo: 'https://pbs.twimg.com/media/GHvoqzIaUAAIorG?format=jpg&name=medium' },
   { year: '2025', title: { ja: 'Okinawa.swift', en: 'Okinawa.swift' }, text: { ja: 'iOSDC Japan 2025 もコアスタッフ。沖縄のコラボ合宿にも参加。', en: 'Core staff at iOSDC Japan 2025 again, and joined a dev camp in Okinawa.' }, role: { ja: 'コアスタッフ', en: 'Core staff' }, photo: 'https://assets.st-note.com/img/1764380227-ftwd4FVpxX51e7q60TRWbu3U.jpg?width=800' },
@@ -187,7 +187,7 @@ export const TOOLS: Tool[] = [
     href: 'https://github.com/akidon0000/LocalLLMChat' },
   { id: 'toku', name: 'トクメモ＋', kind: 'iOS',
     text: { ja: '徳島大学の学生向けに作った、学修サポートのアプリ。', en: 'A study-support app I built for Tokushima University students.' },
-    detail: { ja: '学生団体で作って運営し、卒業を前に徳島県の企業へ引き継ぎました。個人開発で、徳島大学の学生の 6 割以上に使ってもらいました。', en: 'Built and run by a student group, then handed over to a company in Tokushima before I graduated. As a personal project, it reached over 60% of Tokushima University students.' },
+    detail: { ja: '学生団体を設立して 2 年間運営し、徳島県内の企業へ譲渡しました。徳島大学の学生の 7 割以上に使ってもらいました。', en: 'Built while I was a student, and used by over 70% of Tokushima University students. I then founded a student group, ran it for two years, and handed it over to a company in Tokushima.' },
     href: 'https://www.tokushima-u.ac.jp/tokudaiweb/student-activities/extracurricular-activities/69283.html',
     cta: { ja: '開発秘話を読む', en: 'Read the story' } },
 ]
