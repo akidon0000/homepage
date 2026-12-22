@@ -144,6 +144,7 @@ export function Home({ entering, onReplay }: { entering: boolean; onReplay: () =
           <Me lang={lang} toggle={spot === 'b' ? toggle : null} enterAt={entering ? e : null} />
         </section>
         <section id={ID.work} aria-label={t.tabs.work} className="scroll-mt-24 space-y-4 py-6 sm:py-10">
+          <h2 className="text-[22px] font-semibold tracking-tight">{t.tabs.work}</h2>
           <Work lang={lang} />
           <Voices lang={lang} />
         </section>
@@ -239,7 +240,7 @@ function Work({ lang }: { lang: Lang }) {
   return (
     <div className="relative">
       <section className="space-y-4 rounded-[28px] bg-white/75 p-5 backdrop-blur sm:p-6">
-        <h2 className="text-[22px] font-semibold tracking-tight">{t.timeline}</h2>
+        <h3 className="text-[17px] font-semibold tracking-tight">{t.timeline}</h3>
         {/* スライダーの上に、その年の中身が出る。高さは固定で、年を変えても動かない */}
         <div
           className="relative touch-pan-y select-none"
@@ -299,58 +300,40 @@ function Work({ lang }: { lang: Lang }) {
 }
 
 /* ---------- 登壇と記事 ---------- */
-// 見せたい 3 件を大きく上に出し、残り（登壇、記事、取材、スタッフ、運営）は「ほかも見る」で、新しい順の 1 本に開く。
-// 種類は行のラベルで見分ける。取材は、年表のカードからも見つけられる。
+// 厳選した何件かを、改行で区切った箇条書きのリンクで並べる。残り（登壇、記事、取材、スタッフ、運営）は「ほかも見る」で、同じ書き方のまま新しい順に開く。
+// 種類は行の灰色の字で見分ける。取材は、年表のカードからも見つけられる。
 // 反響の数字は Tools/collect_reach.py が reach.json に書く（取れなかった分、0 の分は出さない）
 type Reach = Record<string, { likes?: number; bookmarks?: number; views?: number }>
 const rowDate = (d: string) => (d.endsWith('-') ? `${d.slice(0, -1)}〜` : d.replace('-', '/'))
-const FEATURED_ROWS = FEATURED.map((h) => ACTIVITY.find((x) => x.href === h)).filter((x): x is Row => !!x)
-const OTHER_ROWS = ACTIVITY.filter((x) => !FEATURED.includes(x.href))
+// 厳選は href で選ぶ。スタッフ・運営の行は、同じページ（神山.swift の運営と登壇、try! Swift Tokyo）を指すことがあるので、登壇・記事・取材の行だけから探す
+const FEATURED_ROWS = FEATURED.map((h) => ACTIVITY.find((x) => x.href === h && x.kind !== 'staff' && x.kind !== 'organizer')).filter((x): x is Row => !!x)
+const OTHER_ROWS = ACTIVITY.filter((x) => !FEATURED_ROWS.includes(x))
+function LinkList({ rows, lang }: { rows: Row[]; lang: Lang }) {
+  const t = UI[lang]
+  return (
+    <ul className="list-disc space-y-3 pl-5 marker:text-neutral-400">
+      {rows.map((x) => {
+        const views = (reach as Reach)[x.deck ?? x.href]?.views
+        // 種類と出どころが同じ字のとき（運営）は、重ねて出さない
+        const note = [t.kinds[x.kind], x.sub[lang] !== t.kinds[x.kind] ? x.sub[lang] : '', rowDate(x.date), views ? `${views.toLocaleString()} views` : ''].filter(Boolean).join(' ・ ')
+        return (
+          <li key={`${x.href}|${x.title}`} className="pl-1 leading-snug">
+            <a href={x.href} target="_blank" rel="noreferrer" className="text-[16px] font-medium text-[#0a6cff] underline-offset-2 hover:underline">{x.title}</a>
+            <span className="mt-0.5 block text-[12px] text-neutral-500">{note}</span>
+          </li>
+        )
+      })}
+    </ul>
+  )
+}
 function Voices({ lang }: { lang: Lang }) {
   const t = UI[lang]
   const [open, setOpen] = useState(false)
-  const reachOf = (x: Row) => (reach as Reach)[x.deck ?? x.href]
   return (
     <div className="space-y-4 rounded-[28px] bg-white/75 p-5 backdrop-blur sm:p-6">
-      <h2 className="text-[22px] font-semibold tracking-tight">{t.voices}</h2>
-      <ul className="grid gap-3 sm:grid-cols-3">
-        {FEATURED_ROWS.map((x) => (
-          <li key={x.href} className="flex">
-            <a href={x.href} target="_blank" rel="noreferrer" className="flex w-full flex-col justify-between gap-4 rounded-[22px] bg-white/80 p-5 transition-colors hover:bg-white focus-visible:ring-4 focus-visible:ring-[#329bff]/50 focus-visible:outline-none">
-              <span>
-                <span className="text-[12px] font-semibold text-[#0a6cff]">{t.kinds[x.kind]}</span>
-                <span className="mt-1.5 line-clamp-4 block text-[18px] leading-snug font-semibold tracking-tight">{x.title}</span>
-              </span>
-              <span className="flex flex-wrap gap-x-3 text-[12px] text-neutral-500">
-                <span className="min-w-0 truncate">{x.sub[lang]}</span>
-                <span className="tabular-nums">{rowDate(x.date)}</span>
-                {reachOf(x)?.views && <span>{reachOf(x).views!.toLocaleString()} views</span>}
-              </span>
-            </a>
-          </li>
-        ))}
-      </ul>
-      {open && (
-        <ul className="swap divide-y divide-neutral-900/10">
-          {OTHER_ROWS.map((x) => (
-            <li key={x.href}>
-              <a href={x.href} target="_blank" rel="noreferrer" className="flex gap-4 py-3 transition-colors hover:text-[#0a6cff]">
-                <span className="w-[4.5rem] shrink-0 pt-0.5 text-[13px] text-neutral-500 tabular-nums">{rowDate(x.date)}</span>
-                <span className="min-w-0">
-                  <span className="line-clamp-2 text-[16px] leading-snug font-medium">{x.title}</span>
-                  <span className="mt-0.5 flex gap-x-3 text-[12px] text-neutral-500 [&>span]:shrink-0">
-                    <span className="font-semibold text-neutral-600">{t.kinds[x.kind]}</span>
-                    {x.sub[lang] && x.sub[lang] !== t.kinds[x.kind] && <span className="!shrink min-w-0 truncate">{x.sub[lang]}</span>}
-                    {reachOf(x)?.views && <span>{reachOf(x).views!.toLocaleString()} views</span>}
-                    {reachOf(x)?.likes && <span aria-label={`いいね ${reachOf(x).likes}`}>♥ {reachOf(x).likes}</span>}
-                    {reachOf(x)?.bookmarks && <span aria-label={`ブックマーク ${reachOf(x).bookmarks}`}>B! {reachOf(x).bookmarks}</span>}
-                  </span>
-                </span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      )}
+      <h3 className="text-[17px] font-semibold tracking-tight">{t.voices}</h3>
+      <LinkList rows={FEATURED_ROWS} lang={lang} />
+      {open && <div className="swap border-t border-neutral-900/10 pt-4"><LinkList rows={OTHER_ROWS} lang={lang} /></div>}
       <button type="button" aria-expanded={open} onClick={() => setOpen(!open)} className="text-[14px] font-medium text-[#0a6cff] transition-opacity hover:opacity-70">
         {open ? t.voiceLess : `${t.voiceMore}（${OTHER_ROWS.length}）`}
       </button>
@@ -367,7 +350,6 @@ function Make({ lang }: { lang: Lang }) {
     <div className="space-y-5">
       <div>
         <h2 className="text-[22px] font-semibold tracking-tight">{t.make}</h2>
-        <p className="mt-1 text-[14px] text-neutral-600">{t.makeHint}</p>
       </div>
       <ul className="-mx-4 grid snap-x snap-mandatory auto-cols-[78%] grid-flow-col grid-rows-1 gap-3 overflow-x-auto overscroll-x-contain scroll-pl-4 px-4 pb-2 [scrollbar-width:none] sm:-mx-8 sm:auto-cols-[300px] sm:scroll-pl-8 sm:px-8 [&::-webkit-scrollbar]:hidden">
         {TOOLS.map((tool) => {
@@ -429,7 +411,6 @@ function Trips({ lang }: { lang: Lang }) {
     <div className="space-y-4">
       <div>
         <h2 className="text-[22px] font-semibold tracking-tight">{t.trip}</h2>
-        <p className="mt-1 text-[14px] text-neutral-600">{t.tripHint}</p>
       </div>
       <div className="mx-auto max-w-[560px] rounded-[28px] bg-white/75 p-2 backdrop-blur sm:p-3">
         <div className="relative">

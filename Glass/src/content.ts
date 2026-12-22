@@ -47,10 +47,8 @@ export const UI = {
     pressLabel: '取材',
     voiceMore: 'ほかも見る',
     voiceLess: '閉じる',
-    make: '作ったもの',
-    makeHint: 'アプリと道具です。横にスライドできます。',
-    trip: 'フォトライブラリ',
-    tripHint: 'X に投稿した写真です。横にスライドできます。',
+    make: 'つくる',
+    trip: '旅',
     follow: 'スライドして X でつながる',
     following: 'X を開きます',
     github: 'GitHub で見る',
@@ -67,10 +65,8 @@ export const UI = {
     pressLabel: 'Press',
     voiceMore: 'Show more',
     voiceLess: 'Show less',
-    make: 'Things I made',
-    makeHint: 'Apps and tools. Swipe sideways.',
-    trip: 'Photo library',
-    tripHint: 'Photos I posted on X. Swipe sideways.',
+    make: 'Make',
+    trip: 'Trips',
     follow: 'Slide to follow on X',
     following: 'Opening X',
     github: 'View on GitHub',
@@ -177,11 +173,16 @@ export const ACTIVITY: Row[] = [
   ...STAFF.map((x): Row => ({ date: x.date, title: x.title, sub: x.role, kind: 'staff', href: x.href })),
   ...EVENTS.map((x): Row => ({ date: x.date, title: x.title, sub: x.role, kind: 'organizer', href: x.href })),
 ].sort((a, b) => b.date.localeCompare(a.date))
-// いちばん上に大きく出す 3 件（href で選ぶ）。残りは「ほかも見る」で開く
+// 上に並べる、厳選した 8 件（href で選ぶ）。残りは「ほかも見る」で開く。入れ替えるときは、ここの行を足し引きする
 export const FEATURED: string[] = [
   'https://www.iosdevuk.com/speakers', // iOSDevUK 2026（イギリスでの登壇）
-  'https://fortee.jp/iosdc-japan-2025/proposal/dd064b81-9e76-496c-891f-ec02d35160e1', // 学生アプリを個人開発し、手放した話
-  'https://buildersbox.corp-sansan.com/entry/2026/09/30/110000', // 通信層を止めずに Kotlin Multiplatform へ移す記事
+  'https://japan-region-swift.connpass.com/event/343345/', // 個人開発の学生アプリが企業譲渡されるまで（Nagoya.swift #1）
+  'https://fortee.jp/iosdc-japan-2025/proposal/dd064b81-9e76-496c-891f-ec02d35160e1', // 学生アプリを個人開発し、手放した話（iOSDC Japan 2025）
+  'https://fortee.jp/iosdc-japan-2024/proposal/1b7698c6-31fb-433f-ba71-66ab19c4f14d', // Tint Color の理由に迫る（iOSDC Japan 2024）
+  'https://kamiyama-swift.connpass.com/event/319105/', // API のない大学ログイン Web サービスをアプリ化（神山.swift）
+  'https://buildersbox.corp-sansan.com/entry/2026/09/30/110000', // 通信層を止めずに Kotlin Multiplatform へ移す（Tech Blog）
+  'https://buildersbox.corp-sansan.com/entry/2026/03/09/100000', // Scene-based ライフサイクルへの移行（Tech Blog）
+  'https://buildersbox.corp-sansan.com/entry/2025/12/17/130000', // Realm のスレッド安全性を担保する（Tech Blog）
 ]
 
 export type Tool = { id: string; name: string; kind: string; text: Record<Lang, string>; detail: Record<Lang, string>; href?: string; cta?: Record<Lang, string> }
