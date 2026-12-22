@@ -14,7 +14,7 @@ export const PROFILE = {
         en: 'Completed the master’s program in Science and Technology, Graduate School of Technology, Industrial and Social Sciences, Tokushima University',
       },
     },
-    { date: { ja: '2025年4月', en: 'Apr 2025' }, text: { ja: 'Sansan, Inc. 入社', en: 'Joined Sansan, Inc.' } },
+    { date: { ja: '2025年4月', en: 'Apr 2025' }, text: { ja: 'Sansan株式会社 入社', en: 'Joined Sansan, Inc.' } },
   ] as { date: Record<Lang, string>; text: Record<Lang, string> }[],
   handle: '@akidon0000',
   avatar: 'https://github.com/akidon0000.png?size=320',
@@ -24,13 +24,15 @@ export const PROFILE = {
 export const ABOUT: Record<Lang, string[]> = {
   ja: [
     '徳島大学在学中に、学生向けのアプリ「トクメモ＋」を開発し、学内の 7 割以上の学生に使ってもらいました。その後、学生団体を設立して 2 年間運営し、徳島県内の企業へ譲渡しました。',
-    '誰でも使えるアプリを目指して、アクセシビリティを学んでいます。2026 年は iOSDevUK で、Accessibility Challenge での取り組みについて話しました。',
-    'iOSDC Japan では当日スタッフからコアスタッフになり、2027 年は try! Swift Tokyo のオーガナイザーを務めます。',
+    'Sansan株式会社に入社後、iOS アプリの開発に従事しています。Realm に起因するクラッシュの対策、Scene-based ライフサイクルへの移行、通信層の Kotlin Multiplatform への移行に取り組み、現在は新規アプリを開発しています。',
+    '誰でも使えるアプリを目指して、アクセシビリティに取り組んでいます。2026 年は iOSDevUK の Accessibility Challenge で、その取り組みを発表しました。',
+    'iOSDC Japan では当日スタッフからコアスタッフになり、現在は try! Swift Tokyo のオーガナイザーを務めています。',
   ],
   en: [
     'While at Tokushima University, I built TokuMemo+, an app for students, and over 70% of the university’s students used it. I then founded a student group, ran it for two years, and handed it over to a company in Tokushima.',
-    'I am learning accessibility so that anyone can use what I make. In 2026 I spoke at iOSDevUK about my work for the Accessibility Challenge.',
-    'At iOSDC Japan I went from day staff to core staff, and in 2027 I am one of the organizers of try! Swift Tokyo.',
+    'Since joining Sansan, Inc., I have worked on its iOS app: fixing Realm-related crashes, moving to the scene-based lifecycle, and migrating the networking layer to Kotlin Multiplatform. I am now building a new app.',
+    'I work on accessibility so that anyone can use what I make. In 2026 I presented that work at iOSDevUK, in the Accessibility Challenge.',
+    'At iOSDC Japan I went from day staff to core staff, and I am now an organizer of try! Swift Tokyo.',
   ],
 }
 
