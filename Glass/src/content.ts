@@ -24,13 +24,13 @@ export const PROFILE = {
 export const ABOUT: Record<Lang, string[]> = {
   ja: [
     '大学在学中に、学生向けアプリ「トクメモ＋」を開発・リリースし、学内の 7 割以上の学生に利用されるまで拡大しました。この過程で学生団体を設立して 2 年間運営し、その後、徳島県内の企業へ譲渡しました。',
-    'Sansan株式会社に入社後、Sansan アプリのモバイルエンジニアとして開発に従事。Realm のスレッド安全性の確保、Scene-based ライフサイクルへの移行、通信層の Kotlin Multiplatform 移行に取り組み、現在は新規事業アプリの開発に携わっています。',
+    'Sansan株式会社に入社後、Sansan アプリのモバイルエンジニアとして開発に従事。Realm のスレッド安全性の確保、Scene-based ライフサイクルへの移行、通信層の Kotlin Multiplatform 移行に取り組み、現在は新規事業アプリの PM を務めています。',
     '誰でも使えるアプリを目指して、アクセシビリティに取り組んでいます。2026 年は iOSDevUK の Accessibility Challenge で、その取り組みを発表しました。',
     'try! Swift Tokyo のオーガナイザーを務めています。',
   ],
   en: [
     'While at university, I built and released TokuMemo+, an app for students, and grew it until over 70% of students on campus were using it. Along the way I founded a student group, ran it for two years, and then handed the app over to a company in Tokushima.',
-    'After joining Sansan, Inc., I have worked as a mobile engineer on the Sansan app: making Realm thread-safe, moving to the scene-based lifecycle, and migrating the networking layer to Kotlin Multiplatform. I am now working on a new-business app.',
+    'After joining Sansan, Inc., I have worked as a mobile engineer on the Sansan app: making Realm thread-safe, moving to the scene-based lifecycle, and migrating the networking layer to Kotlin Multiplatform. I am now the product manager of a new-business app.',
     'I work on accessibility so that anyone can use what I make. In 2026 I presented that work at iOSDevUK, in the Accessibility Challenge.',
     'I am an organizer of try! Swift Tokyo.',
   ],
