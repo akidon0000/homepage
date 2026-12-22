@@ -40,13 +40,11 @@ export const UI = {
   ja: {
     tabs: { me: 'わたし', work: '活動', make: 'つくる', trip: '旅' },
     english: 'English',
-    timeline: '年表をたどる',
+    timeline: '歩みをたどる',
     timelineHint: 'つまみを動かすと、その年のことが出てきます。',
     voices: '登壇と記事',
-    organizing: 'スタッフと運営',
-    staffTitle: 'カンファレンスのスタッフ',
-    eventsTitle: 'イベントの運営',
-    voiceGroups: { conference: 'カンファレンス', meetup: 'その他登壇', tech: 'Tech記事', other: 'その他記事', press: '取材' },
+    kinds: { talk: '登壇', article: '記事', press: '取材', staff: 'スタッフ', organizer: '運営' },
+    pressLabel: '取材',
     voiceMore: 'ほかも見る',
     voiceLess: '閉じる',
     make: '作ったもの',
@@ -62,13 +60,11 @@ export const UI = {
   en: {
     tabs: { me: 'Me', work: 'Events', make: 'Make', trip: 'Trips' },
     english: 'English',
-    timeline: 'Timeline',
+    timeline: 'Follow the journey',
     timelineHint: 'Move the thumb to see each year.',
     voices: 'Talks & writing',
-    organizing: 'Staff & organizing',
-    staffTitle: 'Conference staff',
-    eventsTitle: 'Events I run',
-    voiceGroups: { conference: 'Conferences', meetup: 'Other talks', tech: 'Tech articles', other: 'Other articles', press: 'Interviews' },
+    kinds: { talk: 'Talk', article: 'Article', press: 'Press', staff: 'Staff', organizer: 'Organizer' },
+    pressLabel: 'Press',
     voiceMore: 'Show more',
     voiceLess: 'Show less',
     make: 'Things I made',
@@ -83,9 +79,9 @@ export const UI = {
   },
 } as const
 
-export type Year = { year: string; yearEn?: string; short?: string; title: Record<Lang, string>; text: Record<Lang, string>; role?: Record<Lang, string>; photo?: string; next?: boolean }
+export type Year = { year: string; yearEn?: string; short?: string; title: Record<Lang, string>; text: Record<Lang, string>; role?: Record<Lang, string>; photo?: string; next?: boolean; press?: { label: string; href: string }[] }
 export const TIMELINE: Year[] = [
-  { year: '学生のころ', title: { ja: 'トクメモ＋', en: 'TokuMemo+' }, text: { ja: '大学在学中に、学生向けのアプリを個人開発する。', en: 'Built an app for students on my own while at university.' } },
+  { year: '学生のころ', title: { ja: 'トクメモ＋', en: 'TokuMemo+' }, text: { ja: '大学在学中に、学生向けのアプリを個人開発する。', en: 'Built an app for students on my own while at university.' }, press: [{ label: 'とくだいウェブ', href: 'https://www.tokushima-u.ac.jp/tokudaiweb/student-activities/extracurricular-activities/69283.html' }, { label: 'マイナビ 学生の窓口', href: 'https://gakumado.mynavi.jp/gmd/articles/76918' }] },
   { year: '2023', title: { ja: 'iOSDC Japan 2023', en: 'iOSDC Japan 2023' }, text: { ja: '初めての iOSDC。当日スタッフとして参加。', en: 'My first iOSDC, as day staff.' }, role: { ja: '当日スタッフ', en: 'Day staff' }, photo: 'https://pbs.twimg.com/media/F4-_pR2bwAAfzYF?format=jpg&name=medium' },
   { year: '2024', title: { ja: 'iOSDC Japan 2024', en: 'iOSDC Japan 2024' }, text: { ja: 'コアスタッフに。泊まりがけの神山.swift も開く。', en: 'Became core staff, and ran Kamiyama.swift, an overnight meetup.' }, role: { ja: 'コアスタッフ', en: 'Core staff' }, photo: 'https://pbs.twimg.com/media/GHvoqzIaUAAIorG?format=jpg&name=medium' },
   { year: '2025', title: { ja: 'Okinawa.swift', en: 'Okinawa.swift' }, text: { ja: 'iOSDC Japan 2025 もコアスタッフ。沖縄のコラボ合宿にも参加。', en: 'Core staff at iOSDC Japan 2025 again, and joined a dev camp in Okinawa.' }, role: { ja: 'コアスタッフ', en: 'Core staff' }, photo: 'https://assets.st-note.com/img/1764380227-ftwd4FVpxX51e7q60TRWbu3U.jpg?width=800' },
@@ -170,6 +166,22 @@ export const VOICES: { id: VoiceGroup; items: Item[] }[] = [
       { date: '2024-06', title: 'ビジネスをリードするエンジニアへの第一歩。Sansanのエンジニア職インターンシップとは', source: 'Sansan新卒採用note', href: 'https://note.com/sansan_newgrads/n/nb85012a199e8' },
     ],
   },
+]
+
+// 活動の一覧。登壇・記事・取材とスタッフ・運営を、種類で分けずに新しい順の 1 本にする（種類は行のラベルで見分ける）。
+export type Kind = 'talk' | 'article' | 'press' | 'staff' | 'organizer'
+export type Row = { date: string; title: string; sub: Record<Lang, string>; kind: Kind; href: string; deck?: string }
+const KIND_OF: Record<VoiceGroup, Kind> = { conference: 'talk', meetup: 'talk', tech: 'article', other: 'article', press: 'press' }
+export const ACTIVITY: Row[] = [
+  ...VOICES.flatMap((g) => g.items.map((x): Row => ({ date: x.date, title: x.title, sub: { ja: x.source, en: x.source }, kind: KIND_OF[g.id], href: x.href, deck: x.deck }))),
+  ...STAFF.map((x): Row => ({ date: x.date, title: x.title, sub: x.role, kind: 'staff', href: x.href })),
+  ...EVENTS.map((x): Row => ({ date: x.date, title: x.title, sub: x.role, kind: 'organizer', href: x.href })),
+].sort((a, b) => b.date.localeCompare(a.date))
+// いちばん上に大きく出す 3 件（href で選ぶ）。残りは「ほかも見る」で開く
+export const FEATURED: string[] = [
+  'https://www.iosdevuk.com/speakers', // iOSDevUK 2026（イギリスでの登壇）
+  'https://fortee.jp/iosdc-japan-2025/proposal/dd064b81-9e76-496c-891f-ec02d35160e1', // 学生アプリを個人開発し、手放した話
+  'https://buildersbox.corp-sansan.com/entry/2026/09/30/110000', // 通信層を止めずに Kotlin Multiplatform へ移す記事
 ]
 
 export type Tool = { id: string; name: string; kind: string; text: Record<Lang, string>; detail: Record<Lang, string>; href?: string; cta?: Record<Lang, string> }
