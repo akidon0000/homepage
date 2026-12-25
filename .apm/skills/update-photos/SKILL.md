@@ -65,4 +65,4 @@ description: homepage の「フォトライブラリ」に出す写真を、X �
 ## 正本
 
 - 取り込むスクリプト: `Tools/collect_photos.py`
-- 表示: `Glass/src/Home.tsx` の `Trips`
+- 表示: `Glass/src/home/Trips.tsx`

@@ -3,6 +3,7 @@ import { flushSync } from 'react-dom'
 
 import { sweepFrom, sweepPage } from '@/components/liquid-glass/glass-sweep'
 
+import { prefersReducedMotion, xImage } from './browser'
 import { GREETINGS } from './content'
 import { GREETING_SHAPE } from './greetings'
 
@@ -47,9 +48,8 @@ function RoundSlide({ label, onConfirm }: { label: string; onConfirm: () => void
   const glide = () => {
     if (done.current) return
     done.current = true
-    const still = matchMedia('(prefers-reduced-motion: reduce)').matches
     const from = POS.current
-    const ms = still ? 0 : 650 * (1 - from)
+    const ms = prefersReducedMotion() ? 0 : 650 * (1 - from)
     const t0 = performance.now()
     const tick = (now: number) => {
       const k = ms ? Math.min(1, (now - t0) / ms) : 1
@@ -123,7 +123,7 @@ export function Hello({ onDone }: { onDone: () => void }) {
   // あいさつを 5 秒ごとに切り替え、ひと回りしたら最初に戻って、ずっと巡る。
   // 動きを減らす設定のときは、日本語のまま動かさない。
   useEffect(() => {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    if (prefersReducedMotion()) return
     const id = window.setInterval(() => setI((n) => (n + 1) % GREETINGS.length), STEP)
     return () => window.clearInterval(id)
   }, [])
@@ -139,7 +139,7 @@ export function Hello({ onDone }: { onDone: () => void }) {
     onDone()
   }
 
-  const [backdrop] = useState(() => `https://pbs.twimg.com/media/${BACKDROPS[Math.floor(Math.random() * BACKDROPS.length)]}?format=jpg&name=small`)
+  const [backdrop] = useState(() => xImage(BACKDROPS[Math.floor(Math.random() * BACKDROPS.length)], 'small'))
   const shape = GREETING_SHAPE[GREETINGS[i].lang]
   return (
     <main className="fixed inset-0 overflow-hidden bg-black text-white">

@@ -16,7 +16,6 @@ export const PROFILE = {
     },
     { date: { ja: '2025年4月', en: 'Apr 2025' }, text: { ja: 'Sansan株式会社 入社', en: 'Joined Sansan, Inc.' } },
   ] as { date: Record<Lang, string>; text: Record<Lang, string> }[],
-  handle: '@akidon0000',
   avatar: 'https://github.com/akidon0000.png?size=320',
 }
 
@@ -39,53 +38,63 @@ export const ABOUT: Record<Lang, string[]> = {
 export const UI = {
   ja: {
     tabs: { me: 'わたし', work: '活動', make: 'つくる', trip: '旅' },
-    english: 'English',
+    pages: 'ページ',
+    replay: 'akidon、最初のあいさつをもう一度',
+    coffee: 'コーヒーをおごる（GitHub Sponsors）',
+    switchLang: 'English にする',
+    avatar: 'あきどんの写真',
+    career: '経歴',
     timeline: '歩みをたどる',
-    timelineHint: 'つまみを動かすと、その年のことが出てきます。',
+    past: '昔',
+    now: '今',
+    yearArrows: ['前の年', '次の年'],
     voices: '登壇と記事',
     kinds: { talk: '登壇', article: '記事', press: '取材', staff: 'スタッフ', organizer: '運営' },
-    pressLabel: '取材',
     voiceMore: 'ほかも見る',
     voiceLess: '閉じる',
-    make: 'つくる',
-    trip: '旅',
+    photoArrows: ['前の写真', '次の写真'],
+    viewerArrows: ['新しい写真', '古い写真'],
+    viewOnX: 'X の投稿を見る',
+    close: '閉じる',
     follow: 'スライドして X でつながる',
     following: 'X を開きます',
     github: 'GitHub で見る',
-    community: '開いている勉強会',
-    career: '経歴',
   },
   en: {
     tabs: { me: 'Me', work: 'Events', make: 'Make', trip: 'Trips' },
-    english: 'English',
+    pages: 'Pages',
+    replay: 'akidon, replay the greeting',
+    coffee: 'Buy me a coffee (GitHub Sponsors)',
+    switchLang: '日本語にする',
+    avatar: 'Photo of Akidon',
+    career: 'Career',
     timeline: 'Follow the journey',
-    timelineHint: 'Move the thumb to see each year.',
+    past: 'Old',
+    now: 'New',
+    yearArrows: ['Previous', 'Next'],
     voices: 'Talks & writing',
     kinds: { talk: 'Talk', article: 'Article', press: 'Press', staff: 'Staff', organizer: 'Organizer' },
-    pressLabel: 'Press',
     voiceMore: 'Show more',
     voiceLess: 'Show less',
-    make: 'Make',
-    trip: 'Trips',
+    photoArrows: ['Previous', 'Next'],
+    viewerArrows: ['Newer', 'Older'],
+    viewOnX: 'View on X',
+    close: 'Close',
     follow: 'Slide to follow on X',
     following: 'Opening X',
     github: 'View on GitHub',
-    community: 'Meetups I run',
-    career: 'Career',
   },
 } as const
 
-export type Year = { year: string; yearEn?: string; short?: string; title: Record<Lang, string>; text: Record<Lang, string>; role?: Record<Lang, string>; photo?: string; next?: boolean; press?: { label: string; href: string }[] }
+export type Year = { year: string; yearEn?: string; title: Record<Lang, string>; text: Record<Lang, string>; role?: Record<Lang, string>; photo?: string; next?: boolean; press?: { label: string; href: string }[] }
 export const TIMELINE: Year[] = [
-  { year: '学生のころ', title: { ja: 'トクメモ＋', en: 'TokuMemo+' }, text: { ja: '大学在学中に、学生向けのアプリを個人開発する。', en: 'Built an app for students on my own while at university.' }, press: [{ label: 'とくだいウェブ', href: 'https://www.tokushima-u.ac.jp/tokudaiweb/student-activities/extracurricular-activities/69283.html' }, { label: 'マイナビ 学生の窓口', href: 'https://gakumado.mynavi.jp/gmd/articles/76918' }] },
+  { year: '学生のころ', yearEn: 'Student days', title: { ja: 'トクメモ＋', en: 'TokuMemo+' }, text: { ja: '大学在学中に、学生向けのアプリを個人開発する。', en: 'Built an app for students on my own while at university.' }, press: [{ label: 'とくだいウェブ', href: 'https://www.tokushima-u.ac.jp/tokudaiweb/student-activities/extracurricular-activities/69283.html' }, { label: 'マイナビ 学生の窓口', href: 'https://gakumado.mynavi.jp/gmd/articles/76918' }] },
   { year: '2023', title: { ja: 'iOSDC Japan 2023', en: 'iOSDC Japan 2023' }, text: { ja: '初めての iOSDC。当日スタッフとして参加。', en: 'My first iOSDC, as day staff.' }, role: { ja: '当日スタッフ', en: 'Day staff' }, photo: 'https://pbs.twimg.com/media/F4-_pR2bwAAfzYF?format=jpg&name=medium' },
   { year: '2024', title: { ja: 'iOSDC Japan 2024', en: 'iOSDC Japan 2024' }, text: { ja: 'コアスタッフに。泊まりがけの神山.swift も開く。', en: 'Became core staff, and ran Kamiyama.swift, an overnight meetup.' }, role: { ja: 'コアスタッフ', en: 'Core staff' }, photo: 'https://pbs.twimg.com/media/GHvoqzIaUAAIorG?format=jpg&name=medium' },
   { year: '2025', title: { ja: 'Okinawa.swift', en: 'Okinawa.swift' }, text: { ja: 'iOSDC Japan 2025 もコアスタッフ。沖縄のコラボ合宿にも参加。', en: 'Core staff at iOSDC Japan 2025 again, and joined a dev camp in Okinawa.' }, role: { ja: 'コアスタッフ', en: 'Core staff' }, photo: 'https://assets.st-note.com/img/1764380227-ftwd4FVpxX51e7q60TRWbu3U.jpg?width=800' },
   { year: '2026', title: { ja: 'iOSDevUK 2026', en: 'iOSDevUK 2026' }, text: { ja: 'イギリスでアクセシビリティについて話す。try! Swift Tokyo 2026 は当日スタッフ。', en: 'Talked about accessibility in the UK. Day staff at try! Swift Tokyo 2026.' }, role: { ja: '登壇', en: 'Speaker' }, photo: 'https://pbs.twimg.com/media/HRxYROcaQAA8t_J?format=jpg&name=medium' },
   { year: '2027', title: { ja: 'try! Swift Tokyo 2027', en: 'try! Swift Tokyo 2027' }, text: { ja: '3 月 2 日から 4 日、立川ステージガーデン。オーガナイザーを務める。', en: 'March 2–4 at Tachikawa Stage Garden, as an organizer.' }, role: { ja: 'オーガナイザー', en: 'Organizer' }, next: true },
 ]
-
-export const COMMUNITY = ['extension DC', 'Kanagawa.swift', 'TamaRiver.swift', 'iOS・Swift しわしわ輪読会']
 
 // スタッフと運営。日付は開催の年月（年だけ分かるものは年）。各グループは新しい順
 export type Duty = { date: string; title: string; role: Record<Lang, string>; href: string }

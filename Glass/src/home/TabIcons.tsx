@@ -4,9 +4,9 @@
 // 無料のアイコンのセットには、塗りつぶし版がないため。
 import type { IconSvgElement } from '@hugeicons/react'
 import { Airplane01Icon, Calendar01Icon, HammerIcon, UserIcon } from '@hugeicons/core-free-icons'
-import { createElement, type ReactNode } from 'react'
+import { createElement, type JSX, type ReactNode } from 'react'
 
-import type { Tab } from './Home'
+import type { Tab } from './tabs'
 
 type Spec = {
   icon: IconSvgElement
@@ -54,7 +54,7 @@ function Filled({ id, spec }: { id: string; spec: Spec }) {
   )
 }
 
-export const FILLED_TAB_ICON: Record<Tab, () => React.JSX.Element> = {
+export const FILLED_TAB_ICON: Record<Tab, () => JSX.Element> = {
   me: () => <Filled id="me" spec={SPEC.me} />,
   work: () => <Filled id="work" spec={SPEC.work} />,
   make: () => <Filled id="make" spec={SPEC.make} />,
