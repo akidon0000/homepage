@@ -44,4 +44,4 @@ description: homepage の「登壇と記事」に出す反響の数字（Qiita�
 ## 正本
 
 - 集めるスクリプト: `Tools/collect_reach.py`
-- 表示: `Glass/src/Home.tsx` の `Voices`
+- 表示: `Glass/src/home/Voices.tsx`

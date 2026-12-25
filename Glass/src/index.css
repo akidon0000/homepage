@@ -6,7 +6,6 @@
 @theme {
   --font-sans: system-ui, 'Hiragino Sans', 'Noto Sans JP', sans-serif;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
 html {
@@ -36,15 +35,6 @@ body {
 /* あいさつの背景の写真。ぼかして、ゆっくり拡大する（端がぼけで欠けないよう、大きめに置く） */
 .hello-backdrop { filter: blur(28px) saturate(1.6) brightness(1.1); transform: scale(1.2); animation: backdrop-zoom 24s ease-in-out infinite alternate; }
 @keyframes backdrop-zoom { to { transform: scale(1.45) translate(-2%, 1%); } }
-/* 色の光（背景）。ガラスが曲げるものになる */
-.aurora span {
-  position: absolute;
-  border-radius: 9999px;
-  animation: drift 18s ease-in-out infinite alternate;
-}
-@keyframes drift {
-  to { transform: translate(var(--dx), var(--dy)) scale(1.15); }
-}
 .rise {
   animation: rise 0.9s var(--ease-out) both;
   animation-delay: var(--d, 0ms);
@@ -64,10 +54,7 @@ body {
   to { opacity: 1; transform: none; filter: blur(0); }
 }
 
-/* パネルの切り替え（横に滑る） */
-.track {
-  transition: transform 0.7s var(--ease-drawer);
-}
+/* 中身の入れ替え */
 .swap {
   animation: swap 0.45s var(--ease-out) both;
 }
@@ -86,7 +73,5 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .hello-backdrop { animation: none; }
   .hello-word, .rise, .enter-x, .swap, .swap-next, .swap-prev { animation: fade 0.2s ease-out both; filter: none; }
-  .aurora span { animation: none; }
-  .track { transition: none; }
 }
 @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
