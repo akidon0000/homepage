@@ -10,6 +10,10 @@ make sync    # ナビとフッターを index.html から全ページへ写す
 make check   # デザインの決まりと、ナビとフッターのずれを確かめる
 ```
 
+## 公開
+
+`main` に入ると dev（https://dev.akidon0000.com 、許可した人だけ）に、`v` で始まるタグを push すると本番（https://akidon0000.com ）に出る。手順は [wiki-repo](.apm/skills/wiki-repo/SKILL.md) の「公開する」にある。
+
 ## デザインの決まり
 
 見た目はタイル型の製品サイトの作法に倣い、文言は控えめに短く書く（[ADR 0004](Docs/adr/0004-follow-tiled-product-site-layout-with-modest-copy.md)）。決まりの中身は [wiki-design](.apm/skills/wiki-design/SKILL.md) にあり、機械で確かめられる部分は `Tools/check_design.py` が PR ごとに GitHub Actions で確かめる。

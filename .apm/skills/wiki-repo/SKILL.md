@@ -18,7 +18,8 @@ description: homepage のリポジトリの構成、フォルダの名前の付�
 |------|------|------|
 | サイト | `Site/` | 公開するページ（`index.html` と下層の 5 ページ）と、共通の `common.css`、`common.js`。デザインの決まりは `wiki-design` |
 | 道具 | `Tools/` | デザインの決まりの検査（`check_design.py`）、ナビとフッターを全ページへ写す `sync_chrome.py`、それぞれのテスト、登壇と記事の反響を集める `collect_reach.py`（[update-reach](../update-reach/SKILL.md)）、X の写真を取り込む `collect_photos.py`（[update-photos](../update-photos/SKILL.md)） |
-| CI | `.github/workflows/` | PR と `main` への push で `make test` と `make check` を流す |
+| CI | `.github/workflows/` | PR と `main` への push で `make test` と `make check` を流す（`design-check.yml`）。`Site/` を公開する（`deploy.yml`） |
+| 公開の設定 | `wrangler.jsonc` | Cloudflare Workers の dev と本番（ADR 0014） |
 | 意思決定 | `Docs/adr/` | 長く残る判断と理由 |
 | 自前のスキル | `.apm/skills/` | エージェントが使う手順の正本 |
 | 外部スキルの定義 | `apm.yml`、`apm.lock.yaml` | 取り込み元と版、展開先のエージェント |
@@ -59,6 +60,40 @@ PR を作る前に [auto-create-documentation](../auto-create-documentation/SKIL
 - 文は、採用した内容と理由を肯定の形で書く。選ばなかった案との比較は ADR の Consideration に書く。禁止の決まりは禁止のまま書く。
 - 迷ったものは、この skill の「要確認」に書く。ADR には書かない。
 - 記録しないときは、理由を一文で最後の報告に書く。
+
+## 公開する
+
+- 読み手: `Site/` を dev か本番に出す人
+- 目的: 出し方と、最初に一度だけ要る設定を示す（理由は ADR 0014）
+
+### 出す
+
+| 環境 | 出し方 |
+|------|------|
+| dev（https://dev.akidon0000.com ） | `main` にマージする |
+| 本番（https://akidon0000.com ） | dev で確かめてから、`main` のコミットにタグを付けて push する |
+
+```bash
+git switch main && git pull --ff-only
+git tag v1.0.0 && git push origin v1.0.0
+```
+
+設定だけ確かめるときは、`make deploy ENV=dev DRY=1` を流す（送らない）。
+
+### 最初の設定
+
+1. Cloudflare の Zero Trust で、`dev.akidon0000.com` の Access アプリケーション（Self-hosted）を作り、見てよい人のメールアドレスを許可する。dev に最初に出す前に行う。
+2. Cloudflare で、「Edit Cloudflare Workers」の API トークンを作る。対象は、自分のアカウントと `akidon0000.com` だけにする。
+3. GitHub の環境 `dev` と `production` のそれぞれに、`CLOUDFLARE_API_TOKEN` と `CLOUDFLARE_ACCOUNT_ID` を登録する。
+
+   ```bash
+   for e in dev production; do
+     gh secret set CLOUDFLARE_API_TOKEN --env $e
+     gh secret set CLOUDFLARE_ACCOUNT_ID --env $e
+   done
+   ```
+
+dev を見てよい人を増やすときは、1 の Access の許可にメールアドレスを足す。
 
 ## Agent Skills
 
