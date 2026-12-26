@@ -19,3 +19,14 @@ jobs:
         run: make test
       - name: デザインの決まりを確かめる
         run: make check
+
+  # 公開の設定（wrangler.jsonc、ADR 0014）が読めるかを、送らずに確かめる
+  deploy-config:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: make deploy ENV=dev DRY=1
+      - run: make deploy ENV=production DRY=1
