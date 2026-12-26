@@ -26,3 +26,6 @@ __pycache__/
 # Glass/（React + Vite のサイト。ADR 0012）
 /Glass/node_modules/
 /Glass/dist/
+
+# wrangler の作業用（ADR 0014）
+/.wrangler/
