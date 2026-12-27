@@ -1,13 +1,14 @@
-# Glass
+# Site
 
-ガラスの UI で自己紹介を触って読むホームページ。Liquid Glass UI（React、WebGL2）の部品で作る。決めた理由は [ADR 0012](../Docs/adr/0012-glass-site-with-liquid-glass-ui.md)。
+ガラスの UI で自己紹介を触って読むホームページ。Liquid Glass UI（React、WebGL2）の部品で作る。決めた理由は [ADR 0015](../Docs/adr/0015-publish-glass-site-as-site.md)。
 
 ## 動かす
 
 ```bash
-cd Glass
-npm install
+cd Site
+npm ci
 npm run dev      # http://127.0.0.1:8768/ 。?hello を付けると、最初のあいさつから見られる
+npm run check    # 型を確かめる
 npm run build    # dist/ に静的なファイルを書き出す
 ```
 

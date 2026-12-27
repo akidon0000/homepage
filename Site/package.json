@@ -1,9 +1,10 @@
 {
-  "name": "akidon-glass",
+  "name": "homepage",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "vite --port 8768",
+    "check": "tsc",
     "build": "vite build",
     "preview": "vite preview --port 8768"
   },

@@ -44,3 +44,4 @@ supersedes:
 - Workers の独自ドメイン: https://developers.cloudflare.com/workers/configuration/routing/custom-domains/
 - Vercel の保護: https://vercel.com/docs/deployment-protection
 - 関連 ADR: 0012（`Glass/` を作り、どちらを公開するかを保留した）
+- 公開する中身（`Site/dist/`）と `Glass/` の扱いは [ADR 0015](0015-publish-glass-site-as-site.md) で改めた

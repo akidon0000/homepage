@@ -1,13 +1,12 @@
 # homepage
 
-あきどん（@akidon0000）の個人ホームページ。タイル型の製品サイトの作法に倣ったデザインの静的サイト。
+あきどん（@akidon0000）の個人ホームページ。ガラスの UI を触って読む、React のサイト（`Site/`）。
 
 ## 手元で見る
 
 ```bash
-make serve   # http://localhost:8765
-make sync    # ナビとフッターを index.html から全ページへ写す
-make check   # デザインの決まりと、ナビとフッターのずれを確かめる
+make serve   # http://127.0.0.1:8768
+make check   # 手本にした会社の名前、型、ビルドを確かめる
 ```
 
 ## 公開
@@ -16,7 +15,7 @@ make check   # デザインの決まりと、ナビとフッターのずれを�
 
 ## デザインの決まり
 
-見た目はタイル型の製品サイトの作法に倣い、文言は控えめに短く書く（[ADR 0004](Docs/adr/0004-follow-tiled-product-site-layout-with-modest-copy.md)）。決まりの中身は [wiki-design](.apm/skills/wiki-design/SKILL.md) にあり、機械で確かめられる部分は `Tools/check_design.py` が PR ごとに GitHub Actions で確かめる。
+[wiki-design](.apm/skills/wiki-design/SKILL.md) と [Site/README.md](Site/README.md) にある（[ADR 0015](Docs/adr/0015-publish-glass-site-as-site.md)）。
 
 ## スキル
 

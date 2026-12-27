@@ -25,13 +25,13 @@ jobs:
       - name: タグが main にあるコミットを指しているか確かめる
         if: github.ref_type == 'tag'
         run: git merge-base --is-ancestor "$GITHUB_SHA" origin/main
-      - name: 検査そのもののテスト
-        run: make test
-      - name: デザインの決まりを確かめる
-        run: make check
       - uses: actions/setup-node@v4
         with:
           node-version: 24
+      - name: 検査そのもののテスト
+        run: make test
+      - name: 名前と型とビルドを確かめる
+        run: make check
       - name: 公開する
         run: make deploy ENV="$DEPLOY_ENV"
         env:

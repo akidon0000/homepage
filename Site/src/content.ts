@@ -1,4 +1,4 @@
-// サイトに載せる中身。公開している事実だけを書く（Site/ と同じ情報）。
+// サイトに載せる中身。公開している事実だけを書く。
 export type Lang = 'ja' | 'en'
 
 export const PROFILE = {

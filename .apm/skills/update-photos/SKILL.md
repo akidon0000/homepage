@@ -5,7 +5,7 @@ description: homepage の「フォトライブラリ」に出す写真を、X �
 
 # フォトライブラリの写真を更新する
 
-`Glass/src/photos.json` は、X の `@akidon0000` の画像つき投稿から集めた写真の一覧（`[投稿の id, 日付, 画像の id]`、新しい順）。サイトはこれを読んで、3×3 の格子に並べる。X の API は使えないので、ログイン済みの Chrome で検索結果を読んで集める。
+`Site/src/photos.json` は、X の `@akidon0000` の画像つき投稿から集めた写真の一覧（`[投稿の id, 日付, 画像の id]`、新しい順）。サイトはこれを読んで、3×3 の格子に並べる。X の API は使えないので、ログイン済みの Chrome で検索結果を読んで集める。
 
 ## いつ使うか
 
@@ -43,11 +43,11 @@ description: homepage の「フォトライブラリ」に出す写真を、X �
    ```
 
    すでにある写真は残り、新しいものだけが足される。「新しく N 枚」と出る。
-6. `git diff --stat Glass/src/photos.json` を見る。足された分が、投稿した写真と合っていれば、スマホ幅で描画して確かめる。
+6. `git diff --stat Site/src/photos.json` を見る。足された分が、投稿した写真と合っていれば、スマホ幅で描画して確かめる。
 7. コミットして、現在のブランチへ push する。差分が無ければ「変更なし」と報告して終える。
 
    ```bash
-   git add Glass/src/photos.json
+   git add Site/src/photos.json
    git commit -m "フォトライブラリの写真を更新する"
    git push
    ```
@@ -56,7 +56,7 @@ description: homepage の「フォトライブラリ」に出す写真を、X �
 
 ## 守ること
 
-- 触るのは `Glass/src/photos.json` だけ。
+- 触るのは `Site/src/photos.json` だけ。
 - 集めるのは、自分の投稿（`-filter:replies`、`from:akidon0000`）の画像だけ。他人の投稿、返信、リポストは入れない。
 - 投稿の日付は、id から割り出す（検索結果の表示には頼らない）。
 - X の画面や API の仕様が変わって、集まる件数が急に減ったときは、コミットせずに報告する。
@@ -65,4 +65,4 @@ description: homepage の「フォトライブラリ」に出す写真を、X �
 ## 正本
 
 - 取り込むスクリプト: `Tools/collect_photos.py`
-- 表示: `Glass/src/home/Trips.tsx`
+- 表示: `Site/src/home/Trips.tsx`
