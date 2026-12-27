@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""X から集めた写真の一覧を、Glass/src/photos.json に取り込む。
+"""X から集めた写真の一覧を、Site/src/photos.json に取り込む。
 
 標準入力か引数のファイルから、`投稿の id:画像の id+画像の id;投稿の id:...` の形の文字列を読む。
 投稿の日付は、id（スノーフレーク）から日本時間で割り出す。すでにある写真は残し、新しいものを足して、新しい順に並べ直す。
@@ -10,7 +10,7 @@ import json
 import sys
 from pathlib import Path
 
-OUT = Path(__file__).resolve().parent.parent / "Glass" / "src" / "photos.json"
+OUT = Path(__file__).resolve().parent.parent / "Site" / "src" / "photos.json"
 JST = datetime.timezone(datetime.timedelta(hours=9))
 
 

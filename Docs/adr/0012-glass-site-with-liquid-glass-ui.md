@@ -1,6 +1,6 @@
 ---
 title: "ガラスの UI で触って読むホームページを、Glass/ に React で作る"
-status: Proposed
+status: Superseded
 proposed: 2026-12-10
 accepted:
 supersedes:
@@ -41,3 +41,4 @@ Liquid Glass UI は npm パッケージではなく、ファイルを写して�
 - Liquid Glass UI: https://liquidglass.onemorethink.dev/docs （MIT、https://github.com/bilalgursen/liquid-glass ）
 - 手順: `Glass/README.md`
 - 関連 ADR: 0004（`Site/` の見た目）、0011（手本にした会社の名前を書かない）
+- 置き換え先: [ADR 0015](0015-publish-glass-site-as-site.md)

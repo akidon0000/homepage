@@ -1,9 +1,9 @@
 {
-  // Site/ を Cloudflare Workers の静的配信で公開する（ADR 0014）。
+  // Site/ をビルドした Site/dist を、Cloudflare Workers の静的配信で公開する（ADR 0014、0015）。
   // --env を付けずに deploy しない。dev か production を必ず選ぶ。
   "name": "homepage",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./Site" },
+  "assets": { "directory": "./Site/dist" },
   // 公開する URL は独自ドメインだけにする
   "workers_dev": false,
   "preview_urls": false,

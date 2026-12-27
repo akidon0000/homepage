@@ -1,6 +1,6 @@
 ---
 title: "トップの「あきどん」のタイルだけ、背景の写真を右へ流す"
-status: Accepted
+status: Superseded
 proposed: 2026-12-04
 accepted: 2026-12-04
 supersedes:
@@ -34,3 +34,4 @@ ADR 0004 に沿って、動きは hover の `transition` だけにしてきた�
 
 - 決まりの本文: `.apm/skills/wiki-design/SKILL.md`
 - 関連 ADR: 0004（見た目はタイル型の製品サイトの作法に倣う）
+- 置き換え先: [ADR 0015](0015-publish-glass-site-as-site.md)

@@ -1,6 +1,6 @@
 ---
 title: "型を再現する下層のページは、手本の配色をそのページだけで使う"
-status: Accepted
+status: Superseded
 proposed: 2026-12-03
 accepted: 2026-12-03
 supersedes:
@@ -38,3 +38,4 @@ ADR 0004 は、色を手本のトップページの白・黒・グレーと青�
 - 型の寸法と色: `.apm/skills/wiki-design/SKILL.md` の「下層のページ」
 - 手順と決まり: `.apm/skills/wiki-design/SKILL.md` の「下層のページ」
 - 関連 ADR: 0004（見た目はタイル型の製品サイトの作法に倣う）、0005（借りるのは構成と配色だけ）
+- 置き換え先: [ADR 0015](0015-publish-glass-site-as-site.md)

@@ -1,6 +1,6 @@
 ---
 title: "自己紹介にも、「徳島大学生の7割以上」だけは割合を出してよい"
-status: Accepted
+status: Superseded
 proposed: 2026-12-22
 accepted: 2026-12-22
 supersedes:
@@ -33,3 +33,4 @@ supersedes:
 
 - 決まりの本文: `.apm/skills/wiki-design/SKILL.md`、`CLAUDE.md`
 - 関連 ADR: 0004、0009
+- 置き換え先: [ADR 0015](0015-publish-glass-site-as-site.md)

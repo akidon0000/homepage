@@ -23,9 +23,9 @@ apm_modules/
 # Python
 __pycache__/
 
-# Glass/（React + Vite のサイト。ADR 0012）
-/Glass/node_modules/
-/Glass/dist/
+# Site/（React + Vite のサイト。ADR 0015）
+/Site/node_modules/
+/Site/dist/
 
 # wrangler の作業用（ADR 0014）
 /.wrangler/

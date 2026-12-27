@@ -1,6 +1,6 @@
 ---
 title: "流れる写真は反転した帯を持つカードの形にし、一時停止ボタンを付ける"
-status: Accepted
+status: Superseded
 proposed: 2026-12-04
 accepted: 2026-12-04
 supersedes:
@@ -35,3 +35,4 @@ ADR 0008 で写真を流すことにしたが、止める手段はマウスを�
 - 型の寸法: `.apm/skills/wiki-design/SKILL.md` の「流れるカード」
 - WCAG 2.2 達成基準 2.2.2: https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html
 - 関連 ADR: 0008（トップのタイルの背景を流す例外）
+- 置き換え先: [ADR 0015](0015-publish-glass-site-as-site.md)

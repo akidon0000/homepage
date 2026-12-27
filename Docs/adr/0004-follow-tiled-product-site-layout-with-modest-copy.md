@@ -1,6 +1,6 @@
 ---
 title: "見た目はタイル型の製品サイトの作法に倣い、文言は控えめに短く書く"
-status: Accepted
+status: Superseded
 proposed: 2026-12-03
 accepted: 2026-12-03
 supersedes:
@@ -46,3 +46,4 @@ supersedes:
 - 手順と決まり: `.apm/skills/wiki-design/SKILL.md`
 - 検査: `Tools/check_design.py`、`.github/workflows/design-check.yml`
 - 関連 ADR: 0002（判断は ADR、手順は wiki-* に置く）、0011（手本にした会社の名前を書かない）
+- 置き換え先: [ADR 0015](0015-publish-glass-site-as-site.md)

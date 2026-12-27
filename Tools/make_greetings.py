@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""あいさつの文字を、輪郭の図形（SVG の path）にして Glass/src/greetings.ts に書き出す。
+"""あいさつの文字を、輪郭の図形（SVG の path）にして Site/src/greetings.ts に書き出す。
 
 文字を図形にしておけば、どのブラウザでも同じ書体で見える（フォントも画像も読み込まない）。
 使い方: Tools/make_greetings.py <フォント>...   （fonttools と brotli が要る）
 フォントは優先順に並べる。あいさつごとに、全部の文字を持つ最初のフォントで描く。
-GREETINGS（Glass/src/content.ts）の文字と言語コードを読む。
+GREETINGS（Site/src/content.ts）の文字と言語コードを読む。
 """
 import re
 import sys
@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 def main() -> None:
     fonts = [TTFont(path) for path in sys.argv[1:]]
-    src = (ROOT / "Glass" / "src" / "content.ts").read_text()
+    src = (ROOT / "Site" / "src" / "content.ts").read_text()
     block = src[src.index("export const GREETINGS"):]
     block = block[: block.index("]\n")]
     shapes: dict[str, dict] = {}
@@ -47,7 +47,7 @@ def main() -> None:
         f"  {lang}: {{ w: {v['w']}, h: {v['h']}, box: '{v['box']}', vw: {v['vw']}, d: '{v['d']}' }},\n"
         for lang, v in shapes.items()
     )
-    (ROOT / "Glass" / "src" / "greetings.ts").write_text(
+    (ROOT / "Site" / "src" / "greetings.ts").write_text(
         "// Tools/make_greetings.py が作る。手で直さない。\n"
         "// あいさつの文字の輪郭。w / h は字の大きさ（em）に対する幅と高さ、box は viewBox、vw は box の幅、d は path。\n"
         "export const GREETING_SHAPE: Record<string, { w: number; h: number; box: string; vw: number; d: string }> = {\n"

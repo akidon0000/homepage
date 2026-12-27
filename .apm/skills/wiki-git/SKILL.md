@@ -35,7 +35,7 @@ Git と PR の流れをまとめる。判断の理由は `Docs/adr/` にある�
 
 | 変更した所 | 流すもの |
 |---|---|
-| `Site/` | ナビかフッターを直したら `make sync`。そのあと `make check`（デザインの決まりと、全ページのナビとフッターがそろっているかを確かめる。`wiki-design` スキル） |
+| `Site/` | `make check`（手本にした会社の名前、型、ビルド） |
 | `Tools/` | `make test` と `make check` |
 | `.apm/skills/` | `apm install` と `apm audit --ci`（`wiki-repo` の「スキルを足す・変える」） |
 
@@ -88,11 +88,11 @@ Git と PR の流れをまとめる。判断の理由は `Docs/adr/` にある�
 ```bash
 make serve &
 CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
-"$CHROME" --headless --hide-scrollbars --screenshot=after.png --window-size=1440,3200 http://localhost:8765/
-"$CHROME" --headless --hide-scrollbars --screenshot=after-mobile.png --window-size=390,3200 http://localhost:8765/
+"$CHROME" --headless --hide-scrollbars --screenshot=after.png --window-size=1440,3200 "http://127.0.0.1:8768/"
+"$CHROME" --headless --hide-scrollbars --screenshot=after-mobile.png --window-size=390,3200 "http://127.0.0.1:8768/"
 ```
 
-写真は picsum.photos から読むので、ネットワークにつながった状態で撮る。
+写真は外のサイトから読むので、ネットワークにつながった状態で撮る。
 
 動画は、PR 本文に埋め込める GIF に変換する。GitHub は、リポジトリのファイルの動画を本文に埋め込めない。
 

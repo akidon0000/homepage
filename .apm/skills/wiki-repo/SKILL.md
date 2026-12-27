@@ -16,9 +16,9 @@ description: homepage のリポジトリの構成、フォルダの名前の付�
 
 | 領域 | 場所 | 内容 |
 |------|------|------|
-| サイト | `Site/` | 公開するページ（`index.html` と下層の 5 ページ）と、共通の `common.css`、`common.js`。デザインの決まりは `wiki-design` |
-| 道具 | `Tools/` | デザインの決まりの検査（`check_design.py`）、ナビとフッターを全ページへ写す `sync_chrome.py`、それぞれのテスト、登壇と記事の反響を集める `collect_reach.py`（[update-reach](../update-reach/SKILL.md)）、X の写真を取り込む `collect_photos.py`（[update-photos](../update-photos/SKILL.md)） |
-| CI | `.github/workflows/` | PR と `main` への push で `make test` と `make check` を流す（`design-check.yml`）。`Site/` を公開する（`deploy.yml`） |
+| サイト | `Site/` | 公開する React のサイト（ADR 0015）。ビルドした `Site/dist/` は git に入れない。作りは `Site/README.md`、決まりは `wiki-design` |
+| 道具 | `Tools/` | 手本にした会社の名前の検査（`check_names.py`）とそのテスト、登壇と記事の反響を集める `collect_reach.py`（[update-reach](../update-reach/SKILL.md)）、X の写真を取り込む `collect_photos.py`（[update-photos](../update-photos/SKILL.md)）、あいさつの図形を作る `make_greetings.py` |
+| CI | `.github/workflows/` | PR と `main` への push で `make test` と `make check` を流す（`check.yml`）。`Site/` を公開する（`deploy.yml`） |
 | 公開の設定 | `wrangler.jsonc` | Cloudflare Workers の dev と本番（ADR 0014） |
 | 意思決定 | `Docs/adr/` | 長く残る判断と理由 |
 | 自前のスキル | `.apm/skills/` | エージェントが使う手順の正本 |

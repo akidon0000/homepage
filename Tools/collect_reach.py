@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""登壇・記事の反響（Qiita・note のいいね、はてなブックマーク数、Speaker Deck の閲覧数）を集めて Glass/src/reach.json に書く。
+"""登壇・記事の反響（Qiita・note のいいね、はてなブックマーク数、Speaker Deck の閲覧数）を集めて Site/src/reach.json に書く。
 
 公開されている API だけを使う。0 や取れなかった分は書かない。
 使い方: python3 Tools/collect_reach.py
@@ -12,8 +12,8 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-CONTENT = ROOT / "Glass/src/content.ts"
-OUT = ROOT / "Glass/src/reach.json"
+CONTENT = ROOT / "Site/src/content.ts"
+OUT = ROOT / "Site/src/reach.json"
 
 
 def get_json(url: str):
