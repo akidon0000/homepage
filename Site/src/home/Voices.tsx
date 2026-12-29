@@ -1,8 +1,8 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
-import { ACTIVITY, FEATURED, UI, type Lang, type Row } from '../content'
+import { ACTIVITY, FEATURED, langOf, UI, type Lang, type Row } from '../content'
 import reachData from '../reach.json'
-import { PanelTitle } from './parts'
+import { PanelTitle, SURFACE, TextLink } from './parts'
 
 // 反響の数字は Tools/collect_reach.py が reach.json に書く（取れなかった分、0 の分は出さない）
 const reach: Record<string, { likes?: number; bookmarks?: number; views?: number }> = reachData
@@ -26,12 +26,18 @@ function rowNote(row: Row, lang: Lang): string {
 function LinkList({ rows, lang }: { rows: Row[]; lang: Lang }) {
   return (
     <ul className="list-disc space-y-3 pl-5 marker:text-neutral-400">
-      {rows.map((x) => (
-        <li key={`${x.href}|${x.title}`} className="pl-1 leading-snug">
-          <a href={x.href} target="_blank" rel="noreferrer" className="text-[16px] font-medium text-[#0a6cff] underline-offset-2 hover:underline">{x.title}</a>
-          <span className="mt-0.5 block text-[12px] text-neutral-500">{rowNote(x, lang)}</span>
-        </li>
-      ))}
+      {rows.map((x) => {
+        const note = rowNote(x, lang)
+        return (
+          <li key={`${x.href}|${x.title}`} className="pl-1 leading-snug">
+            <TextLink href={x.href} lang={langOf(x.title)} className="text-[16px] font-medium">{x.title}</TextLink>
+            <span className="mt-0.5 block text-[12px] text-neutral-600">
+              <span lang={langOf(note)}>{note}</span>
+              {x.deck && <> ・ <TextLink href={x.deck} className="font-medium whitespace-nowrap">{UI[lang].deck}<span className="sr-only">（<span lang={langOf(x.title)}>{x.title}</span>）</span></TextLink></>}
+            </span>
+          </li>
+        )
+      })}
     </ul>
   )
 }
@@ -43,12 +49,15 @@ function LinkList({ rows, lang }: { rows: Row[]; lang: Lang }) {
 export function Voices({ lang }: { lang: Lang }) {
   const t = UI[lang]
   const [open, setOpen] = useState(false)
+  const more = useRef<HTMLDivElement>(null)
+  // 開いた行はボタンより上に入る。読み飛ばさないよう、開いたら最初の行へフォーカスを移す
+  useEffect(() => { if (open) more.current?.querySelector('a')?.focus({ preventScroll: true }) }, [open])
   return (
-    <div className="space-y-4 rounded-[28px] bg-white/75 p-5 backdrop-blur sm:p-6">
+    <div className={`space-y-4 ${SURFACE} p-6`}>
       <PanelTitle>{t.voices}</PanelTitle>
       <LinkList rows={FEATURED_ROWS} lang={lang} />
-      {open && <div className="swap border-t border-neutral-900/10 pt-4"><LinkList rows={OTHER_ROWS} lang={lang} /></div>}
-      <button type="button" aria-expanded={open} onClick={() => setOpen(!open)} className="text-[14px] font-medium text-[#0a6cff] transition-opacity hover:opacity-70">
+      {open && <div ref={more} className="swap border-t border-neutral-900/10 pt-4"><LinkList rows={OTHER_ROWS} lang={lang} /></div>}
+      <button type="button" aria-expanded={open} onClick={() => setOpen(!open)} className="text-[14px] font-medium text-link transition-opacity hover:opacity-70">
         {open ? t.voiceLess : `${t.voiceMore}（${OTHER_ROWS.length}）`}
       </button>
     </div>

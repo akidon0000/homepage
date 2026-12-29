@@ -6,6 +6,12 @@
 @theme {
   --font-sans: system-ui, 'Hiragino Sans', 'Noto Sans JP', sans-serif;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  /* あちこちで使う色。部品には、値ではなく名前（paper など）で書く。地の色のほかは、青の 1 色にそろえる */
+  --color-paper: #f4f2ee;
+  /* フォーカスの輪。ガラスの部品の青と同じ */
+  --color-focus: #3291ff;
+  /* 白い地の上の文字とリンク。読める濃さ（4.5:1 以上）の青 */
+  --color-link: #0060e6;
 }
 
 html {
@@ -18,7 +24,7 @@ body {
   text-rendering: optimizeLegibility;
 }
 body {
-  background: #f4f2ee;
+  background: var(--color-paper);
   color: #111;
 }
 
@@ -32,9 +38,10 @@ body {
   90% { opacity: 1; filter: blur(0); transform: none; }
   100% { opacity: 0; filter: blur(14px); transform: scale(1.03) translateY(-6px); }
 }
-/* あいさつの背景の写真。ぼかして、ゆっくり拡大する（端がぼけで欠けないよう、大きめに置く） */
-.hello-backdrop { filter: blur(28px) saturate(1.6) brightness(1.1); transform: scale(1.2); animation: backdrop-zoom 24s ease-in-out infinite alternate; }
-@keyframes backdrop-zoom { to { transform: scale(1.45) translate(-2%, 1%); } }
+/* あいさつの背景の写真。ぼかして、ゆっくり拡大する（端がぼけで欠けないよう、大きめに置く）。
+   画面の 4 分の 1 の大きさで 7px ぼかし、4 倍に広げる。見た目は画面の大きさで 28px ぼかすのと同じで、ぼかす画素は 16 分の 1 */
+.hello-backdrop { filter: blur(7px) saturate(1.6) brightness(1.1); transform: scale(4.8); animation: backdrop-zoom 24s ease-in-out infinite alternate; }
+@keyframes backdrop-zoom { to { transform: scale(5.8) translate(-2%, 1%); } }
 .rise {
   animation: rise 0.9s var(--ease-out) both;
   animation-delay: var(--d, 0ms);
@@ -44,13 +51,13 @@ body {
   to { opacity: 1; transform: none; filter: blur(0); }
 }
 
-/* ---------- ホームの入り（横から順に流れ込む） ---------- */
+/* ---------- ホームの入り（波と同じ向き、左から順に流れ込む） ---------- */
 .enter-x {
   animation: enter-x 1.1s var(--ease-out) both;
   animation-delay: var(--d, 0ms);
 }
 @keyframes enter-x {
-  from { opacity: 0; transform: translateX(80px); filter: blur(10px); }
+  from { opacity: 0; transform: translateX(-80px); filter: blur(10px); }
   to { opacity: 1; transform: none; filter: blur(0); }
 }
 

@@ -15,6 +15,8 @@ const EDGE_BLUR = [
 export function EdgeBlur() {
   return (
     <div aria-hidden data-glass-skip className="pointer-events-none absolute inset-0 -z-10">
+      {/* 線で区切らず、地の色を下へ向かって消す。カードが、上のバーの下へ溶けていく。濃くすると、上のガラスのボタンの後ろが白く消えるので、薄く保つ */}
+      <div className="absolute inset-0 bg-gradient-to-b from-paper/55 via-paper/35 to-transparent" />
       {EDGE_BLUR.map((l) => (
         <div
           key={l.px}
@@ -26,15 +28,24 @@ export function EdgeBlur() {
   )
 }
 
-/** 背景の写真の壁。ページと一緒にスクロールし、それ自体は動かない（ガラスが後ろの絵を使い回せて、ちらつかない）。上に白いもやを掛けて文字を読みやすくする */
+/**
+ * 壁に並べる写真。広い画面でもページの終わりまで届くよう、10 周分にする。
+ * もや越しなので、小さい版（長い辺が約 360px。写真は X か note にある）で足りる。大きい版だと、ガラスが後ろの絵を撮るときの展開が重く、ホームに入る瞬間に止まる。
+ */
+const WALL = Array.from({ length: 10 }, () => TRIPS.map((x) => x.photo.replace('name=medium', 'name=360x360').replace('width=800', 'width=360'))).flat()
+
+/**
+ * 背景の写真の壁。ページと一緒にスクロールし、それ自体は動かない（ガラスが後ろの絵を使い回せて、ちらつかない）。上に白いもやを掛けて文字を読みやすくする。
+ * もやは、写真の色が見える濃さにとどめる。濃くすると、ガラスの後ろが白一色になり、曲がりも縁も見えなくなる。
+ * crossOrigin を付けると、ガラスはこの写真をそのまま使える。付けないと、同じ写真をもう一度読んで展開する。
+ */
 export function PhotoWall() {
-  const photos = [...TRIPS, ...TRIPS, ...TRIPS, ...TRIPS]
   return (
     <div aria-hidden className="pointer-events-none absolute inset-0 -z-0 overflow-hidden">
-      <div className="grid grid-cols-[repeat(auto-fill,minmax(150px,1fr))] gap-4 p-4 opacity-90">
-        {photos.map((x, n) => <img key={x.photo + n} src={x.photo} alt="" loading="lazy" className="aspect-[3/4] w-full rounded-[28px] object-cover" />)}
+      <div className="grid grid-cols-[repeat(auto-fill,minmax(150px,1fr))] gap-4 p-4 opacity-90 sm:grid-cols-[repeat(auto-fill,minmax(240px,1fr))]">
+        {WALL.map((src, n) => <img key={n} src={src} crossOrigin="anonymous" alt="" loading="lazy" className="aspect-[3/4] w-full rounded-[28px] object-cover" />)}
       </div>
-      <div className="absolute inset-0 bg-[#f4f2ee]/[.86]" />
+      <div className="absolute inset-0 bg-paper/[.74]" />
     </div>
   )
 }

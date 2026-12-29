@@ -11,5 +11,5 @@ export function watchViewport(read: () => void): () => void {
   return () => { window.removeEventListener('scroll', on); window.removeEventListener('resize', on); if (raf) cancelAnimationFrame(raf) }
 }
 
-/** X に投稿した画像の URL。id は画像の id */
-export const xImage = (id: string, size: 'small' | 'large') => `https://pbs.twimg.com/media/${id}?format=jpg&name=${size}`
+/** X に投稿した画像の URL。id は画像の id。長い辺は、360x360 が 360px、small が 680px。ぼかしやもや越しに見せるものは 360x360 で足りる */
+export const xImage = (id: string, size: '360x360' | 'small' | 'large') => `https://pbs.twimg.com/media/${id}?format=jpg&name=${size}`

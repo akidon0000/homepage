@@ -21,7 +21,8 @@ serve:
 build:
 	cd Site && npm ci && npm run build
 
-# Site/dist を公開する（ADR 0014、0015）。ふだんは GitHub Actions が流す。ENV は dev か production。DRY=1 で、送らずに設定だけ確かめる。
+# Site/dist を公開する（ADR 0014、0015）。ふだんは GitHub Actions が流す。ENV は dev か production。DRY=1 で、送らずに設定だけ確かめる。dev だけ、角に DEV の帯が出る。
+deploy: export VITE_DEPLOY_ENV = $(ENV)
 deploy: build
 	@case "$(ENV)" in dev|production) ;; *) echo "ENV=dev か ENV=production を付ける"; exit 1;; esac
 	npx --yes wrangler@4.177.0 deploy --env $(ENV) $(if $(DRY),--dry-run)
