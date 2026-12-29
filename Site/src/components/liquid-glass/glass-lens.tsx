@@ -58,7 +58,8 @@ function cornerOf(el: Element, w: number, h: number) {
 
 const svgCache = new WeakMap<Element, Map<string, HTMLImageElement>>()
 
-function drawSvg(ctx: CanvasRenderingContext2D, el: SVGSVGElement, color: string, x: number, y: number, w: number, h: number, redraw: () => void) {
+/** The icon `el` in `color` as an image, loading it on first use. */
+function svgImage(el: SVGSVGElement, color: string, w: number, h: number, redraw?: () => void) {
   let byColor = svgCache.get(el)
   if (!byColor) svgCache.set(el, (byColor = new Map()))
   let img = byColor.get(color)
@@ -70,11 +71,18 @@ function drawSvg(ctx: CanvasRenderingContext2D, el: SVGSVGElement, color: string
     clone.setAttribute('height', String(h))
     clone.style.color = color
     img = new Image()
-    img.onload = redraw
+    if (redraw) img.onload = redraw
     img.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(new XMLSerializer().serializeToString(clone))}`
     byColor.set(color, img)
   }
+  return img
+}
+
+function drawSvg(ctx: CanvasRenderingContext2D, el: SVGSVGElement, color: string, x: number, y: number, w: number, h: number, redraw: () => void) {
+  const img = svgImage(el, color, w, h, redraw)
   if (img.complete && img.naturalWidth) ctx.drawImage(img, x, y, w, h)
+  // LOCAL PATCH: still loading — draw once it is here, also when it was asked for ahead of time (no onload yet).
+  else img.onload = redraw
 }
 
 const visible = (c: string) => !!c && c !== 'transparent' && !/rgba\(.*,\s*0\)$/.test(c) && !/\/\s*0\)$/.test(c)
@@ -493,8 +501,25 @@ export function GlassLens({ value, orientation, disabled = false }: GlassLensPro
       target = next
       engine.wake()
     }
-    syncRef.current = sync
-    sync(false)
+    // LOCAL PATCH: load every icon (hidden ones too) before the lens needs it: an image that is
+    // still loading is simply missing from the lens, and the icon blinks out as the lens travels.
+    const warm = () => {
+      const chosen = root.querySelector('[data-glass-highlight]')?.parentElement
+      if (!chosen) return
+      const selected = getComputedStyle(chosen).color
+      root.querySelectorAll<SVGSVGElement>('svg').forEach((el) => {
+        const r = el.getBoundingClientRect()
+        if (r.width < 1 || r.height < 1) return
+        for (const c of new Set([selected, through(getComputedStyle(el).color)])) svgImage(el, c, r.width, r.height)
+      })
+    }
+    syncRef.current = (slide) => {
+      sync(slide)
+      warm()
+    }
+    syncRef.current(false)
+    // The colours may change after that (a theme, the page behind): once they have arrived.
+    root.addEventListener('transitionend', warm)
 
     // Press, drag, release. The pointer is not captured: a tap still clicks the option.
     let downX = 0
@@ -631,6 +656,7 @@ export function GlassLens({ value, orientation, disabled = false }: GlassLensPro
       mo.disconnect()
       root.removeEventListener('pointerdown', onDown)
       root.removeEventListener('keydown', onKey, { capture: true })
+      root.removeEventListener('transitionend', warm)
       root.removeEventListener('dragstart', onDragStart)
       removeEventListener('pointermove', onMove)
       removeEventListener('pointerup', onUp)
