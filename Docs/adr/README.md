@@ -26,6 +26,7 @@
 | 0013 | 自己紹介にも、「徳島大学生の7割以上」だけは割合を出してよい | Superseded | 例外は about.html のこの言い回しだけ。ADR 0009 の例外に足す | [0013-allow-share-phrase-in-about.md](0013-allow-share-phrase-in-about.md) |
 | 0014 | Site/ を Cloudflare Workers で公開し、dev と本番を分ける | Accepted | `main` で dev、`v*` のタグで本番。dev は Access で許可した人だけに見せる | [0014-publish-site-on-cloudflare-workers.md](0014-publish-site-on-cloudflare-workers.md) |
 | 0015 | ガラスの UI のサイトを Site/ に置き換えて公開する | Accepted | `Glass/` を `Site/` に改名し、`Site/dist/` を公開する。タイル型の決まりと検査はやめる | [0015-publish-glass-site-as-site.md](0015-publish-glass-site-as-site.md) |
+| 0016 | あいさつの波は、引き寄せの動きを外し、シェーダーを先に作ってから出す | Accepted | 波が出るところで止まった原因と直し方。止まりは、キャッシュが空の Safari を録画して調べる | [0016-start-wave-without-gather.md](0016-start-wave-without-gather.md) |
 
 ### 状態
 

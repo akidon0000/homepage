@@ -1,28 +1,59 @@
-import { HugeiconsIcon } from '@hugeicons/react'
-import { Airplane01Icon, Calendar01Icon, HammerIcon, UserIcon } from '@hugeicons/core-free-icons'
 import { useEffect, useRef, useState, type RefObject } from 'react'
 
 import { GlassLayer, GlassLens, type GlassOptics } from '@/components/liquid-glass'
 
 import { watchViewport } from '../browser'
 import { UI, type Lang } from '../content'
-import { FILLED_TAB_ICON } from './TabIcons'
+import { TabIcon } from './TabIcons'
 import { TABS, type Tab } from './tabs'
 
-// タブバーのアイコン（iOS のタブバーと同じく、アイコンと言葉を並べる）
-const TAB_ICON = { me: UserIcon, work: Calendar01Icon, make: HammerIcon, trip: Airplane01Icon }
+/** ガラスの後ろの絵をぼかす強さ（px）。16 以上にすると、面に細い横すじが出る */
+const BAR_BLUR = 12
+
+/**
+ * タブバーのガラス。面は一様に強くぼかし、後ろの形は消して色だけを残す。曲がりは縁だけにわずかに残す（文字や写真の形が縁に映り込むと、うるさくなる）。
+ * color はガラスの色、rim は縁の細い光の線の濃さ。
+ */
+const glass = (color: string, rim: number): GlassOptics => ({
+  tintColor: color,
+  borderColor: '#ffffff',
+  borderAlpha: rim,
+  borderWidth: 1,
+  outlineAlpha: 0,
+  bendMode: 'edge',
+  refraction: 0.5,
+  dispersion: 0,
+  magnify: 0,
+  frostMix: 1,
+  frostEdge: 1,
+  saturation: 1.7,
+  light: 0,
+  cursorLight: false,
+  shadow: 0,
+})
+
+// 明るい所と写真の上は白いガラスに黒い文字、暗い所の上は黒いガラスに白い文字。sheen は、面の上から下への薄い光沢。
+// highlight は選ばれた所で、面より一段だけ沈む（黒いガラスでは浮く）カプセル。色味は内側の影で重ねる。レンズは着くときに、背景色だけを透明度を無視して塗る（影は見ない）ので、背景色は、できあがりに近い色にする
+const WHITE_GLASS = {
+  ink: 'text-neutral-900',
+  sheen: 'bg-[linear-gradient(to_bottom,rgba(255,255,255,.38),rgba(255,255,255,.06)_55%,rgba(255,255,255,.14))]',
+  highlight: 'bg-[rgba(222,222,226,.2)] shadow-[inset_0_0_0_999px_rgba(20,20,30,.09)]',
+  optics: glass('#ffffff', 0.85),
+}
+const BLACK_GLASS = {
+  ink: 'text-white',
+  sheen: 'bg-[linear-gradient(to_bottom,rgba(255,255,255,.12),rgba(255,255,255,0)_60%)]',
+  highlight: 'bg-[rgba(92,92,96,.2)] shadow-[inset_0_0_0_999px_rgba(255,255,255,.17)]',
+  optics: glass('#161616', 0.32),
+}
 
 /** タブバーの後ろの明るさ。写真などの明るさがまちまちの所は mixed */
 type Tone = 'light' | 'mixed' | 'dark'
-// iOS 26 のタブバーに寄せる: 面は一枚のすりガラス。縁は細い白い線だけで、外側にぼかしの輪は付けない。選ばれた所は、ぼかさず、わずかに沈める。
-// 写真や暗い所の上では、白を少し濃くして、どの色の上でも読めるようにする
-const ON_LIGHT = { bar: 'bg-white/45 shadow-[inset_0_0_16px_rgba(255,255,255,.6),inset_0_-1px_2px_rgba(0,0,0,.07)]', highlight: 'bg-[rgba(120,120,128,.16)] shadow-[inset_0_0_0_1px_rgba(255,255,255,.35)]' }
-const ON_PHOTO = { bar: 'bg-white/60 shadow-[inset_0_0_16px_rgba(255,255,255,.6),inset_0_-1px_2px_rgba(0,0,0,.08)]', highlight: 'bg-[rgba(70,76,110,.24)] shadow-[inset_0_0_0_1px_rgba(255,255,255,.25)]' }
-/** 後ろの明るさごとの、面と選ばれた所の見た目。tint はガラスの白さ */
-const SKIN: Record<Tone, { bar: string; highlight: string; tint: number }> = {
-  light: { ...ON_LIGHT, tint: 0.3 },
-  mixed: { ...ON_PHOTO, tint: 0.5 },
-  dark: { ...ON_PHOTO, tint: 1 },
+/** 後ろの明るさごとの見た目。bar は描画できるまでの面、tint はガラスの濃さ（文字が 4.5:1 以上で読める濃さ） */
+const SKIN: Record<Tone, typeof WHITE_GLASS & { bar: string; tint: number }> = {
+  light: { ...WHITE_GLASS, bar: 'bg-white/50', tint: 0.42 },
+  mixed: { ...WHITE_GLASS, bar: 'bg-white/55', tint: 0.52 },
+  dark: { ...BLACK_GLASS, bar: 'bg-[#161616]/60', tint: 0.62 },
 }
 
 /**
@@ -47,83 +78,51 @@ function useToneBehind(ref: RefObject<HTMLElement | null>): Tone {
   return tone
 }
 
-/** タブバーのガラス。録画の iOS に合わせて、後ろの絵は縁で曲がり、面は白っぽく、細い明るい縁の線が回る */
-const BAR_SHADOW = '0 10px 30px rgba(0, 0, 0, 0.13)'
-const BAR_OPTICS: GlassOptics = {
-  // radial: 縁から中心へ吸い付く。曲がりを大きくして、縁に入ったばかりの絵が折り返して（上下が反転して）映るようにする
-  bendMode: 'radial',
-  borderColor: '#ffffff',
-  borderAlpha: 0.7,
-  borderWidth: 1,
-  outlineAlpha: 0,
-  // 縁の帯は、ぼかさずくっきり曲げる。中央だけをぼかす（録画の iOS は、縁に入った文字がくっきり歪み、中央では柔らかく読める）
-  frostMix: 0.9,
-  frostEdge: 0,
-  clearBlur: 1.2,
-  clearBlurEdge: 0.3,
-  saturation: 1,
-  refraction: 1.6,
-  // 縁から 8px は、縁の外の絵を縁で折り返して（上下反転して）見せる。その内側は、反転せずそのまま
-  fold: 8,
-  bendDepth: 0.6,
-  bendCurve: 10,
-  dispersion: 0,
-  magnify: 0,
-  light: 0,
-  cursorLight: false,
-  shadow: 0,
-}
-
 /**
  * 下のタブバー。iOS と同じく、アイコンの下に言葉を置く縦並びにする。
  * GlassTabs は項目の高さが固定なので、自前の並びに、ガラスのレンズ（GlassLens）だけを付ける。
  * レンズの決まり: 入れ物は relative isolate で data-glass-host、最初の子が GlassLens、項目は role="tab"、選ばれた項目の中に data-glass-highlight。
+ * 中身はページの中の目次なので、読み上げには aria-current の付いたボタンとして見せる。リンク（a）にはしない。iPhone の Safari が、長押しとドラッグをリンクのプレビューに取り、レンズが動かなくなる。レンズが探す role="tab" は、読み上げから隠した見た目の側（aria-hidden）にだけ付ける。
  */
 export function TabBar({ tab, go, lang }: { tab: Tab; go: (t: Tab) => void; lang: Lang }) {
   const t = UI[lang]
   const ref = useRef<HTMLDivElement>(null)
   const skin = SKIN[useToneBehind(ref)]
-  const move = (from: number, step: number) => {
-    const next = TABS[(from + step + TABS.length) % TABS.length]
-    go(next)
-    requestAnimationFrame(() => document.getElementById(`tab-${next}`)?.focus())
-  }
   return (
-    <div className="relative w-full max-w-[400px]">
-      {/* 面は本物のガラス（GlassLayer）。縁で後ろの絵が曲がる。描画できるまで、と WebGL2 が無いときは、CSS の面が代わりに出る */}
-      <div ref={ref} data-glass-host="" className={`relative isolate rounded-full backdrop-blur-[6px] backdrop-brightness-[1.05] backdrop-saturate-[1.3] transition-[background-color] duration-300 ${skin.bar}`}>
-        {/* ガラスの層は、入れ物の最初の子 */}
-        <GlassLayer material="clear" tint={skin.tint} blur={6} swell={false} slack={{ y: 16 }} optics={import.meta.env.DEV ? { ...BAR_OPTICS, ...(window as unknown as { __BAR?: GlassOptics }).__BAR } : BAR_OPTICS} />
-        <span aria-hidden className="pointer-events-none absolute inset-0 rounded-[inherit]" style={{ zIndex: -2, boxShadow: BAR_SHADOW }} />
-        <div role="tablist" aria-label={t.pages} data-glass-host="" className="relative isolate flex w-full items-center rounded-full p-1">
-          <GlassLens value={tab} />
-          {TABS.map((v, i) => {
-            const selected = v === tab
-            const Filled = FILLED_TAB_ICON[v]
-            return (
-              <button
-                key={v}
-                id={`tab-${v}`}
-                type="button"
+    // 面は本物のガラス（GlassLayer。入れ物の最初の子に置く）。描画できるまで、と WebGL2 が無いときは、この入れ物の CSS の面が代わりに出る
+    <div ref={ref} data-glass-host="" className={`relative isolate w-full max-w-[400px] rounded-full backdrop-blur-[12px] backdrop-saturate-[1.7] transition-[background-color] duration-300 ${skin.bar}`}>
+      <GlassLayer material="clear" tint={skin.tint} blur={BAR_BLUR} swell={false} slack={{ y: 16 }} optics={skin.optics} />
+      <span aria-hidden className="pointer-events-none absolute inset-0 -z-2 rounded-[inherit] shadow-[0_8px_28px_rgba(0,0,0,.16),0_1px_3px_rgba(0,0,0,.08)]" />
+      <span aria-hidden className={`pointer-events-none absolute inset-0 rounded-[inherit] ${skin.sheen}`} />
+      <div data-glass-host="" className="relative isolate flex w-full items-center rounded-full p-1.5">
+        <GlassLens value={tab} />
+        {TABS.map((v) => {
+          const selected = v === tab
+          return (
+            <button
+              key={v}
+              type="button"
+              aria-label={t.tabs[v]}
+              aria-current={selected ? 'location' : undefined}
+              onClick={() => go(v)}
+              className="flex min-w-0 flex-1 cursor-pointer rounded-full outline-none focus-visible:ring-2 focus-visible:ring-focus"
+            >
+              <span
+                aria-hidden
                 role="tab"
-                aria-selected={selected}
-                tabIndex={selected ? 0 : -1}
-                onClick={() => go(v)}
-                onKeyDown={(e) => {
-                  if (e.key === 'ArrowRight') { e.preventDefault(); move(i, 1) }
-                  if (e.key === 'ArrowLeft') { e.preventDefault(); move(i, -1) }
-                }}
-                className={`relative inline-flex min-w-0 flex-1 cursor-pointer flex-col items-center justify-center gap-1 rounded-full py-1.5 text-[10px] leading-none font-semibold whitespace-nowrap transition-colors duration-200 outline-none select-none focus-visible:ring-2 focus-visible:ring-[#3291FF] sm:text-[11px] [&_svg]:size-[26px] [&_svg]:shrink-0 [[data-glass-moving]_&]:transition-none ${
-                  selected ? 'text-neutral-900 [[data-glass-traveling]_&]:text-neutral-500' : 'text-neutral-800 hover:text-neutral-900'
-                }`}
+                className={`relative inline-flex w-full flex-col items-center justify-center gap-1 rounded-full py-1.5 text-[11px] leading-none font-medium whitespace-nowrap transition-colors duration-300 select-none [&_svg]:size-[26px] [&_svg]:shrink-0 [[data-glass-moving]_&]:transition-none ${skin.ink}`}
               >
-                {selected && <span aria-hidden data-glass-highlight="" className={`absolute inset-0 rounded-full ${skin.highlight} [[data-glass-moving]_&]:opacity-0`} />}
-                <span className="relative z-20 flex">{selected ? <Filled /> : <HugeiconsIcon icon={TAB_ICON[v]} />}</span>
+                {selected && <span data-glass-highlight="" className={`absolute inset-0 rounded-full ${skin.highlight} [[data-glass-moving]_&]:opacity-0`} />}
+                {/* 線と塗りつぶしは、両方を常に置いて見せる方を切り替える。差し替えると、レンズが新しい絵を読み込むまでアイコンが消える */}
+                <span className="relative z-20 grid *:flex *:[grid-area:1/1]">
+                  <span className={selected ? 'invisible' : ''}><TabIcon tab={v} filled={false} /></span>
+                  <span className={selected ? '' : 'invisible'}><TabIcon tab={v} filled /></span>
+                </span>
                 <span className="relative z-20">{t.tabs[v]}</span>
-              </button>
-            )
-          })}
-        </div>
+              </span>
+            </button>
+          )
+        })}
       </div>
     </div>
   )

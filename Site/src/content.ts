@@ -1,5 +1,7 @@
 // サイトに載せる中身。公開している事実だけを書く。
 export type Lang = 'ja' | 'en'
+/** 題名などの、画面の言語とは限らない文字の言語。読み上げの声を合わせるために lang に付ける */
+export const langOf = (text: string): Lang => (/[\u3040-\u30ff\u4e00-\u9fff]/.test(text) ? 'ja' : 'en')
 
 export const PROFILE = {
   name: { ja: 'Dan Akiyama', en: 'Dan Akiyama' },
@@ -38,8 +40,13 @@ export const ABOUT: Record<Lang, string[]> = {
 export const UI = {
   ja: {
     tabs: { me: 'わたし', work: '活動', make: 'つくる', trip: '旅' },
+    title: 'Dan Akiyama（Akihiro Matsuyama、あきどん）のページ',
     pages: 'ページ',
-    replay: 'akidon、最初のあいさつをもう一度',
+    top: 'akidon、ページの先頭へ',
+    replay: '最初のあいさつをもう一度',
+    start: 'スライドしてはじめる',
+    language: '言語',
+    links: 'リンク',
     coffee: 'コーヒーをおごる（GitHub Sponsors）',
     switchLang: 'English にする',
     avatar: 'あきどんの写真',
@@ -47,23 +54,31 @@ export const UI = {
     timeline: '歩みをたどる',
     past: '昔',
     now: '今',
+    year: '年',
     yearArrows: ['前の年', '次の年'],
     voices: '登壇と記事',
     kinds: { talk: '登壇', article: '記事', press: '取材', staff: 'スタッフ', organizer: '運営' },
     voiceMore: 'ほかも見る',
     voiceLess: '閉じる',
+    deck: 'スライド',
+    makeArrows: ['前の作品', '次の作品'],
     photoArrows: ['前の写真', '次の写真'],
+    photo: '写真',
     viewerArrows: ['新しい写真', '古い写真'],
     viewOnX: 'X の投稿を見る',
     close: '閉じる',
-    follow: 'スライドして X でつながる',
-    following: 'X を開きます',
+    follow: 'X でつながる',
     github: 'GitHub で見る',
   },
   en: {
     tabs: { me: 'Me', work: 'Events', make: 'Make', trip: 'Trips' },
+    title: 'Dan Akiyama (Akihiro Matsuyama · Akidon)',
     pages: 'Pages',
-    replay: 'akidon, replay the greeting',
+    top: 'akidon, back to top',
+    replay: 'Replay the greeting',
+    start: 'Slide to start',
+    language: 'Language',
+    links: 'Links',
     coffee: 'Buy me a coffee (GitHub Sponsors)',
     switchLang: '日本語にする',
     avatar: 'Photo of Akidon',
@@ -71,17 +86,20 @@ export const UI = {
     timeline: 'Follow the journey',
     past: 'Old',
     now: 'New',
-    yearArrows: ['Previous', 'Next'],
+    year: 'Year',
+    yearArrows: ['Previous year', 'Next year'],
     voices: 'Talks & writing',
     kinds: { talk: 'Talk', article: 'Article', press: 'Press', staff: 'Staff', organizer: 'Organizer' },
     voiceMore: 'Show more',
     voiceLess: 'Show less',
-    photoArrows: ['Previous', 'Next'],
+    deck: 'Slides',
+    makeArrows: ['Previous apps', 'Next apps'],
+    photoArrows: ['Previous photos', 'Next photos'],
+    photo: 'Photo',
     viewerArrows: ['Newer', 'Older'],
     viewOnX: 'View on X',
     close: 'Close',
-    follow: 'Slide to follow on X',
-    following: 'Opening X',
+    follow: 'Follow on X',
     github: 'View on GitHub',
   },
 } as const
@@ -115,7 +133,7 @@ export const EVENTS: Duty[] = [
 ]
 
 // 登壇・記事・取材。公開されているものだけ。日付は公開日（登壇は資料の公開日）。各グループは新しい順。
-// href は開く先（イベントのページがあればそこ）。deck は資料の Speaker Deck で、views を数えるのに使う
+// href は開く先（イベントのページがあればそこ）。deck は資料の Speaker Deck で、行に「スライド」のリンクを付け、views を数えるのにも使う
 export type Item = { date: string; title: string; source: string; href: string; deck?: string }
 export type VoiceGroup = 'conference' | 'meetup' | 'tech' | 'other' | 'press'
 export const VOICES: { id: VoiceGroup; items: Item[] }[] = [

@@ -1,10 +1,10 @@
-// 下のタブバーの、選ばれたときの塗りつぶしのアイコン。
-// 線のアイコン（Hugeicons）と同じ図形データから作るので、向き、大きさ、形は線のときと変わらない。
+// 下のタブバーのアイコン。ふだんは線（Hugeicons）、選ばれたら塗りつぶし。
+// 塗りつぶしは、線と同じ図形データから作るので、向き、大きさ、形は線のときと変わらない。
 // 閉じた図形だけを塗りつぶし、細い線は太らせ、中の細かい線は塗りから抜く（iOS の「fill」の記号と同じ考え方）。
 // 無料のアイコンのセットには、塗りつぶし版がないため。
-import type { IconSvgElement } from '@hugeicons/react'
+import { HugeiconsIcon, type IconSvgElement } from '@hugeicons/react'
 import { Airplane01Icon, Calendar01Icon, HammerIcon, UserIcon } from '@hugeicons/core-free-icons'
-import { createElement, type JSX, type ReactNode } from 'react'
+import { createElement, type ReactNode } from 'react'
 
 import type { Tab } from './tabs'
 
@@ -54,9 +54,7 @@ function Filled({ id, spec }: { id: string; spec: Spec }) {
   )
 }
 
-export const FILLED_TAB_ICON: Record<Tab, () => JSX.Element> = {
-  me: () => <Filled id="me" spec={SPEC.me} />,
-  work: () => <Filled id="work" spec={SPEC.work} />,
-  make: () => <Filled id="make" spec={SPEC.make} />,
-  trip: () => <Filled id="trip" spec={SPEC.trip} />,
+export function TabIcon({ tab, filled }: { tab: Tab; filled: boolean }) {
+  const spec = SPEC[tab]
+  return filled ? <Filled id={tab} spec={spec} /> : <HugeiconsIcon icon={spec.icon} />
 }
